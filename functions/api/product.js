@@ -31,7 +31,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Classe énergétique G, consommation SDR/HDR et indice de réparabilité repris de la fiche E.Leclerc et de l'étiquette énergie Samsung. Indice de durabilité non indiqué pour cette référence."
   },
   "8806097322672": {
-    ean: "8806097322672", found: true,
+    ean: "8806097322672", schemaVersion: 2, found: true,
     name: "Samsung The Frame TV 65 pouces QLED 4K (2025)",
     brand: "Samsung", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -49,7 +49,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Caractéristiques reprises en priorité de la fiche E.Leclerc et complétées avec la documentation fabricant."
   },
   "8806099121037": {
-    ean: "8806099121037", found: true,
+    ean: "8806099121037", schemaVersion: 2, found: true,
     name: "Samsung Neo QLED 65 pouces 4K QN72H (2026)",
     brand: "Samsung", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -67,7 +67,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Caractéristiques recoupées avec la documentation fabricant. Vérifiez la référence exacte avant impression."
   },
   "6942351431710": {
-    ean: "6942351431710", found: true,
+    ean: "6942351431710", schemaVersion: 2, found: true,
     name: "Hisense 65E7S - TV QLED 4K UHD 65 pouces",
     brand: "Hisense", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -489,11 +489,19 @@ async function lookupLeclerc(ean, apiKey) {
   if (!response.ok) return { error: firstText(raw.error, "Erreur de recherche E.Leclerc (HTTP " + response.status + ").") };
   let product = makeLeclercProduct(raw, ean);
   if (!product) return { notFound: true };
+  const productType = normalizeTechLabel(product.category + " " + product.name);
+  const energyLabelApplicable = /\\b(tv|tele|television|ecran|moniteur|smartphone|tablette|tablet|refrigerateur|frigo|congelateur|lave linge|lave vaisselle|seche linge|four|oven|climatiseur|air conditioner|chauffage|ventilateur|lampe|ampoule|source lumineuse|pneu|tyre)\\b/.test(productType);
+  const durabilityApplicable = /\\b(tv|tele|television|lave linge|washing machine)\\b/.test(productType);
+  const frRepairabilityApplicable = /ordinateur portable|laptop|tondeuse|lave vaisselle|aspirateur|nettoyeur haute pression/.test(productType);
+  const euRepairabilityApplicable = /smartphone|tablette|tablet/.test(productType);
+  const missingMandatoryMeta =
+    (energyLabelApplicable && !product.energyClass) ||
+    (durabilityApplicable && product.durabilityIndex == null && product.repairabilityIndex == null) ||
+    (frRepairabilityApplicable && product.repairabilityIndex == null) ||
+    (euRepairabilityApplicable && !product.repairabilityClass);
   const shouldEnrich = !product.image ||
     !product.specs || product.specs.length < 6 ||
-    !product.energyClass ||
-    (product.category && /tele|tv|television|lave-linge|smartphone|tablette/i.test(product.category) &&
-      product.repairabilityIndex == null && product.durabilityIndex == null && !product.repairabilityClass);
+    missingMandatoryMeta;
   if (shouldEnrich) {
     product = await enrichWithLeclercPage(product, apiKey);
   }
