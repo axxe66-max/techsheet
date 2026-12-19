@@ -228,3 +228,9 @@ Implementation note: the current fixed templates are enforced by the API mapping
 - French accented words such as `Résolution` and `Taux de rafraîchissement` are now respected as boundaries when splitting E.Leclerc descriptions. This prevents screen and audio text from swallowing the next characteristic. Schema v28.
 
 - Dynamic E.Leclerc products now trigger page enrichment when fewer than 5 of 6 technical slots are populated; the JS-rendered browser fallback also runs until at least 5 slots are filled. This trades more Piloterr credits for fewer incomplete product sheets. Crawler cost is 1 credit and browser rendering is 2 credits per successful request according to Piloterr documentation. Schema v29.
+
+## Brand logos in product sheets
+- The PDF now shows a compact brand logo and readable wordmark above the product title in the top-left area, next to the product image.
+- Recognized brands use Simple Icons SVG assets when available (`https://cdn.simpleicons.org/:icon_slug`). If unavailable, the tool falls back to the brand website favicon. The brand name remains printed if no image can be retrieved.
+- The image proxy allow-list includes only the Simple Icons CDN and Google favicon hosts for this feature. SVG is accepted only from `cdn.simpleicons.org` and rasterized to PNG in the browser before PDF embedding.
+- Brand resolution uses explicit brand metadata first, then a recognizable brand name in the product title or brand/system specification fields.
