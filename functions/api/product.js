@@ -2,7 +2,7 @@ const VERIFIED_PRODUCTS = {
 
   "0199274055424": {
     ean: "0199274055424",
-    schemaVersion: 13,
+    schemaVersion: 14,
     found: true,
     name: "IdeaPad Slim 3 15AMN8 15,6 pouces",
     brand: "Lenovo",
@@ -36,7 +36,7 @@ const VERIFIED_PRODUCTS = {
 
   "8806097855040": {
     ean: "8806097855040",
-    schemaVersion: 13,
+    schemaVersion: 14,
     found: true,
     name: "Galaxy Tab A11+ 128 Go Wi-Fi Gris Anthracite",
     brand: "Samsung",
@@ -68,7 +68,7 @@ const VERIFIED_PRODUCTS = {
 
   "6939093020425": {
     ean: "6939093020425",
-    schemaVersion: 13,
+    schemaVersion: 14,
     found: true,
     name: "Redmi Note 17 5G 256 Go Noir",
     brand: "Xiaomi",
@@ -100,7 +100,7 @@ const VERIFIED_PRODUCTS = {
   },
   "8806097642671": {
     ean: "8806097642671",
-    schemaVersion: 13,
+    schemaVersion: 14,
     found: true,
     name: "Samsung Galaxy A17 5G noir 128 Go",
     brand: "Samsung",
@@ -134,7 +134,7 @@ const VERIFIED_PRODUCTS = {
 
   "8718863051726": {
     ean: "8718863051726",
-    schemaVersion: 13,
+    schemaVersion: 14,
     found: true,
     name: "TV PHILIPS Ambilight 139 cm 4K 55PUS8001 HDR10+ Dolby Atmos et DTS:X",
     brand: "Philips",
@@ -167,7 +167,7 @@ const VERIFIED_PRODUCTS = {
 
   "6942351429359": {
     ean: "6942351429359",
-    schemaVersion: 13,
+    schemaVersion: 14,
     found: true,
     name: "Hisense SMART TV Full HD 40A4S 40 pouces",
     brand: "Hisense",
@@ -200,7 +200,7 @@ const VERIFIED_PRODUCTS = {
   },
   "8806094908114": {
     ean: "8806094908114",
-    schemaVersion: 13,
+    schemaVersion: 14,
     found: true,
     name: "Samsung TQ65Q80CAT 65 pouces QLED 4K UHD",
     brand: "Samsung",
@@ -230,7 +230,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Classe énergétique G, consommation SDR/HDR et indice de réparabilité repris de la fiche E.Leclerc et de l'étiquette énergie Samsung. Indice de durabilité non indiqué pour cette référence."
   },
   "8806097322672": {
-    ean: "8806097322672", schemaVersion: 13, found: true,
+    ean: "8806097322672", schemaVersion: 14, found: true,
     name: "Samsung The Frame TV 65 pouces QLED 4K (2025)",
     brand: "Samsung", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -248,7 +248,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Caractéristiques reprises en priorité de la fiche E.Leclerc et complétées avec la documentation fabricant."
   },
   "8806099121037": {
-    ean: "8806099121037", schemaVersion: 13, found: true,
+    ean: "8806099121037", schemaVersion: 14, found: true,
     name: "Samsung Neo QLED 65 pouces 4K QN72H (2026)",
     brand: "Samsung", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -266,7 +266,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Caractéristiques recoupées avec la documentation fabricant. Vérifiez la référence exacte avant impression."
   },
   "6942351431710": {
-    ean: "6942351431710", schemaVersion: 13, found: true,
+    ean: "6942351431710", schemaVersion: 14, found: true,
     name: "Hisense 65E7S - TV QLED 4K UHD 65 pouces",
     brand: "Hisense", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -324,20 +324,20 @@ function familyFrom(text) {
     .trim();
 
   // Consumer electronics and IT: keep tokens explicit to avoid incidental matches.
-  if (/\b(tv|tele|televiseur|television|smartphone|telephone mobile|telephone portable|iphone|galaxy|redmi|xiaomi|tablette|tablettes|tablet|ipad|ordinateur|pc|informatique|laptop|notebook|chromebook|xiaomi pad|redmi pad|oneplus pad|honor pad|matepad|audio|casque|ecouteurs?|enceinte|barre de son|console|moniteur|ecran|imprimante|appareil photo|camera|drone|gaming|multimedia)\b/.test(value)) {
+  if (/\b(tv|tele|televiseur|television|smartphone|telephone|iphone|galaxy|redmi|xiaomi|tablette|tablettes|tablet|ipad|ordinateur|pc|informatique|laptop|notebook|chromebook|xiaomi pad|redmi pad|oneplus pad|honor pad|matepad|lenovo tab|surface pro|surface go|audio|casque|ecouteurs?|enceinte|barre de son|console|moniteur|ecran|imprimante|appareil photo|camera|drone|video projecteur|projecteur|gaming|multimedia|clavier|souris|webcam|disque dur|cle usb|carte memoire|hub usb|station d accueil|peripherique)\b/.test(value)) {
     return "multimedia";
   }
 
   // Culture, games and stationery must be checked before seasonal keywords.
-  if (/\b(livre|livres|roman|romans|musique|cd|dvd|blu ray|papeterie|jeu de societe|jeux de societe|jouet|jouets|puzzle|puzzles|lego|figurine|figurines|loisirs creatifs|instrument de musique)\b/.test(value)) {
+  if (/\b(culture|livre|livres|roman|romans|musique|cd|dvd|blu ray|papeterie|jeu de societe|jeux de societe|jouet|jouets|puzzle|puzzles|lego|figurine|figurines|loisirs creatifs|instrument de musique)\b/.test(value)) {
     return "culture";
   }
 
-  if (/\b(jardin|piscine|barbecue|plancha|brasero|chauffage|radiateur|ventilateur|climatiseur|brumisateur|noel|ete|camping|parasol|pergola|tondeuse|mobilier de jardin|glaciere|ski|sports d hiver)\b/.test(value)) {
+  if (/\b(bazar saisonnier|saisonnier|jardin|piscine|barbecue|plancha|brasero|chauffage|radiateur|ventilateur|climatiseur|brumisateur|noel|ete|camping|parasol|pergola|tondeuse|mobilier de jardin|glaciere|ski|sports d hiver)\b/.test(value)) {
     return "bazar-saisonnier";
   }
 
-  if (/\b(maison|cuisine|electromenager|aspirateur|lave linge|lave vaisselle|refrigerateur|frigo|congelateur|four|micro onde|robot de cuisine|machine a cafe|cafetiere|bouilloire|grille pain|rangement|outil|outillage|bricolage|perceuse|visseuse|eclairage|lampe|ampoule|decoration|nettoyeur|fer a repasser|repassage|couture|ustensile)\b/.test(value)) {
+  if (/\b(bazar permanent|maison|cuisine|electromenager|aspirateur|lave linge|lave vaisselle|refrigerateur|frigo|congelateur|four|micro onde|robot de cuisine|machine a cafe|cafetiere|bouilloire|grille pain|rangement|outil|outillage|bricolage|perceuse|visseuse|eclairage|lampe|ampoule|decoration|nettoyeur|fer a repasser|repassage|couture|ustensile)\b/.test(value)) {
     return "bazar-permanent";
   }
 
@@ -917,7 +917,7 @@ function makeLeclercProduct(raw, ean) {
 
   return {
     ean,
-    schemaVersion: 13,
+    schemaVersion: 14,
     found: true,
     name: cleanTitle || title,
     brand,
@@ -1331,7 +1331,7 @@ function mapDatakick(item, ean) {
     if (typeof feature === "string") add("Détail", feature);
   });
   return {
-    ean, schemaVersion: 13, found: true, name,
+    ean, schemaVersion: 14, found: true, name,
     brand: firstText(item.brand_name, item.brand, item.manufacturer),
     category: "", family: "autre", warranty: "", sparePartsDuration: "",
     image: imageCandidate(item.images || item.image || item.thumbnail),
@@ -1449,7 +1449,7 @@ export async function onRequestGet({ request, env }) {
   if (verified) {
     const normalizedVerified = {
       ...verified,
-      schemaVersion: 13,
+      schemaVersion: 14,
       specs: canonicalizeProductSpecs(verified.specs, verified.name, verified.category)
     };
     const catalogStatus = await storeProduct(db, normalizedVerified, "catalogue-vérifié");
@@ -1460,7 +1460,7 @@ export async function onRequestGet({ request, env }) {
   if (db) {
     try {
       const cachedProduct = await readCachedProduct(db, ean);
-      if (cachedProduct && cachedProduct.schemaVersion >= 13 &&
+      if (cachedProduct && cachedProduct.schemaVersion >= 14 &&
           meaningfulSpecCount(cachedProduct.specs) >= 3) {
         return json(cachedProduct, 200, 86400);
       }
@@ -1480,7 +1480,7 @@ export async function onRequestGet({ request, env }) {
       if (transientCachedFailure) {
         await db.prepare("DELETE FROM lookup_cache WHERE ean = ?").bind(ean).run();
       } else if (cachedLookup && (cachedLookup.status !== 200 ||
-          (cachedLookup.data && cachedLookup.data.schemaVersion >= 13 &&
+          (cachedLookup.data && cachedLookup.data.schemaVersion >= 14 &&
            meaningfulSpecCount(cachedLookup.data.specs) >= 3))) {
         return json(cachedLookup.data, cachedLookup.status, 300);
       }
