@@ -65,6 +65,19 @@ document.addEventListener('DOMContentLoaded', () => {
     return wrapper;
   }
 
+  function formatIndexInput(value) {
+    if (value === null || value === undefined || value === '') return '';
+    const raw = typeof value === 'object' ? (value.score ?? value.value ?? '') : value;
+    return String(raw).replace('.', ',');
+  }
+
+  function parseIndexInput(value) {
+    const match = String(value || '').replace(',', '.').match(/(?:^|[^0-9])([0-9]{1,2}(?:\.[0-9]+)?)/);
+    if (!match) return null;
+    const number = Number(match[1]);
+    return Number.isFinite(number) && number >= 0 && number <= 10 ? number : null;
+  }
+
   function renderProducts() {
     results.replaceChildren();
     emptyState.hidden = products.length > 0;
@@ -131,6 +144,30 @@ document.addEventListener('DOMContentLoaded', () => {
       row.append(familyWrap, createField('GARANTIE', product.warranty, 'Ex. : 2 ans', value => product.warranty = value));
       card.append(row);
 
+      const indexRow = document.createElement('div');
+      indexRow.className = 'field-row';
+      indexRow.append(
+        createField('INDICE DE DURABILITÉ /10', formatIndexInput(product.durabilityIndex), 'Ex. : 7,6', value => product.durabilityIndex = parseIndexInput(value)),
+        createField('INDICE DE RÉPARABILITÉ /10', formatIndexInput(product.repairabilityIndex), 'Ex. : 8,2', value => product.repairabilityIndex = parseIndexInput(value))
+      );
+      card.append(indexRow);
+
+      const energyRow = document.createElement('div');
+      energyRow.className = 'field-row';
+      energyRow.append(
+        createField('CLASSE ÉNERGÉTIQUE', product.energyClass, 'A à G', value => product.energyClass = value.trim().toUpperCase()),
+        createField('CONSOMMATION ÉNERGÉTIQUE', product.energyConsumption, 'Ex. : 112 kWh/1000h', value => product.energyConsumption = value)
+      );
+      card.append(energyRow);
+
+      const repairabilityRow = document.createElement('div');
+      repairabilityRow.className = 'field-row';
+      repairabilityRow.append(
+        createField('CLASSE DE RÉPARABILITÉ UE', product.repairabilityClass, 'A à E', value => product.repairabilityClass = value.trim().toUpperCase()),
+        createField('PIÈCES DÉTACHÉES', product.sparePartsDuration, 'Ex. : 7 ans', value => product.sparePartsDuration = value)
+      );
+      card.append(repairabilityRow);
+
       const specLabel = document.createElement('label');
       specLabel.textContent = 'CARACTÉRISTIQUES (UNE PAR LIGNE)';
       const specArea = document.createElement('textarea');
@@ -152,6 +189,24 @@ document.addEventListener('DOMContentLoaded', () => {
           link.textContent = source.label;
           sourceRow.append(link);
         });
+        if (product.energyLabelUrl) {
+          const labelLink = document.createElement('a');
+          labelLink.href = product.energyLabelUrl;
+          labelLink.target = '_blank';
+          labelLink.rel = 'noopener noreferrer';
+          labelLink.textContent = 'Étiquette énergie';
+          sourceRow.append(document.createTextNode(' · '), labelLink);
+        }
+        card.append(sourceRow);
+      } else if (product.energyLabelUrl) {
+        const sourceRow = document.createElement('div');
+        sourceRow.className = 'source-links';
+        const labelLink = document.createElement('a');
+        labelLink.href = product.energyLabelUrl;
+        labelLink.target = '_blank';
+        labelLink.rel = 'noopener noreferrer';
+        labelLink.textContent = 'Voir l’étiquette énergie';
+        sourceRow.append(labelLink);
         card.append(sourceRow);
       }
       if (product.notice) addText(card, 'p', 'lookup-note', product.notice);
@@ -180,6 +235,13 @@ document.addEventListener('DOMContentLoaded', () => {
       product.family = data.family || 'autre';
       product.warranty = data.warranty || '';
       product.image = data.image || '';
+      product.durabilityIndex = data.durabilityIndex ?? null;
+      product.repairabilityIndex = data.repairabilityIndex ?? null;
+      product.repairabilityClass = data.repairabilityClass || '';
+      product.energyClass = data.energyClass || '';
+      product.energyConsumption = data.energyConsumption || '';
+      product.energyLabelUrl = data.energyLabelUrl || '';
+      product.sparePartsDuration = data.sparePartsDuration || '';
       product.specs = Array.isArray(data.specs)
         ? data.specs.map(spec => spec.label + ' : ' + spec.value).join('\n')
         : '';
@@ -247,92 +309,235 @@ document.addEventListener('DOMContentLoaded', () => {
     doc.text(lines, x, y);
   }
 
-  function drawProductPage(doc, product, index) {
+  function scoreColor(score) {
+    if (score >= 8.5) return [38, 135, 80];
+    if (score >= 7) return [111, 168, 71];
+    if (score >= 5) return [220, 184, 45];
+    if (score >= 3) return [231, 139, 43];
+    return [196, 74, 62];
+  }
+
+  function energyColor(letter) {
+    const colors = {
+      A: [0, 132, 61], B: [80, 170, 35], C: [180, 203, 0],
+      D: [248, 210, 0], E: [245, 160, 0], F: [232, 105, 0], G: [210, 35, 40]
+    };
+    return colors[String(letter || '').toUpperCase()] || [120, 132, 146];
+  }
+
+  function drawEnvironmentalCard(doc, x, y, width, label, value, type, detail = '') {
+    doc.setFillColor(247, 249, 252);
+    doc.setDrawColor(225, 232, 240);
+    doc.roundedRect(x, y, width, 11.5, 1.2, 1.2, 'FD');
+    doc.setTextColor(93, 110, 131);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(4.4);
+    doc.text(label.toUpperCase(), x + 1.8, y + 3);
+
+    if (type === 'energy') {
+      const color = energyColor(value);
+      doc.setFillColor(...color);
+      doc.roundedRect(x + 1.8, y + 4.1, 6, 5.6, 0.8, 0.8, 'F');
+      doc.setTextColor(255, 255, 255);
+      doc.setFontSize(8);
+      doc.text(String(value || '?'), x + 4.8, y + 8.2, { align: 'center' });
+      if (detail) {
+        doc.setTextColor(57, 72, 91);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(4.0);
+        addWrappedText(doc, detail, x + 9, y + 6.4, width - 10.5, 4.2, 2);
+      }
+    } else {
+      const score = parseIndexInput(value);
+      const color = score === null ? [120, 132, 146] : scoreColor(score);
+      doc.setTextColor(...color);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8);
+      const display = score === null ? String(value || '—') : score.toFixed(1).replace('.', ',') + '/10';
+      doc.text(display, x + 1.8, y + 9.1);
+      doc.setDrawColor(...color);
+      doc.setLineWidth(0.7);
+      doc.line(x + 1.8, y + 10.2, x + width - 1.8, y + 10.2);
+      doc.setLineWidth(0.2);
+      if (detail) {
+        doc.setTextColor(93, 110, 131);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(3.8);
+        doc.text(detail, x + width - 1.8, y + 9.0, { align: 'right' });
+      }
+    }
+  }
+
+  async function loadProductImage(imageUrl) {
+    if (!imageUrl) return null;
+    try {
+      const response = await fetch('/api/image?url=' + encodeURIComponent(imageUrl), { cache: 'force-cache' });
+      if (!response.ok) return null;
+      const blob = await response.blob();
+      const dataUrl = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+      const type = blob.type.toLowerCase();
+      const format = type.includes('png') ? 'PNG' : type.includes('webp') ? 'WEBP' : 'JPEG';
+      return { data: dataUrl, format };
+    } catch (error) {
+      console.warn('Image produit non intégrée au PDF :', error);
+      return null;
+    }
+  }
+
+  function drawProductPage(doc, product, index, imageData) {
     const pageW = 105;
     const margin = 8;
     const familyName = (families.find(item => item[0] === product.family) || families[4])[1];
     const specs = parseSpecs(product.specs);
+    const title = product.name.trim() || 'Désignation à renseigner';
+
+    // Header inspired by the E.Leclerc store-sheet model.
     doc.setFillColor(16, 35, 63);
-    doc.rect(0, 0, pageW, 13, 'F');
+    doc.rect(0, 0, pageW, 12, 'F');
     doc.setTextColor(255, 255, 255);
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(11);
-    doc.text('TECHSHEET', margin, 8.5);
+    doc.setFontSize(10);
+    doc.text('E.LECLERC', margin, 8);
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(7);
-    doc.text('FICHE PRODUIT', pageW - margin, 8.5, { align: 'right' });
+    doc.setFontSize(6.5);
+    doc.text('FICHE PRODUIT', pageW - margin, 8, { align: 'right' });
 
+    // Product title and photograph sit side by side, like the supplied store example.
     doc.setTextColor(24, 39, 59);
     doc.setFont('helvetica', 'bold');
-    addWrappedText(doc, product.name.trim() || 'Désignation à renseigner', margin, 25, pageW - margin * 2, 14, 2);
+    addWrappedText(doc, title, margin, 21, 60, 10.5, 3);
+
+    const photoX = 75;
+    const photoY = 15;
+    const photoW = 22;
+    const photoH = 26;
+    doc.setFillColor(255, 255, 255);
+    doc.setDrawColor(222, 229, 237);
+    doc.roundedRect(photoX, photoY, photoW, photoH, 1.5, 1.5, 'FD');
+    if (imageData) {
+      try {
+        doc.addImage(imageData.data, imageData.format, photoX + 1, photoY + 1, photoW - 2, photoH - 2, undefined, 'FAST');
+      } catch (error) {
+        doc.setTextColor(130, 144, 161);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(4.5);
+        doc.text('PHOTO', photoX + photoW / 2, photoY + 14, { align: 'center' });
+      }
+    } else {
+      doc.setTextColor(130, 144, 161);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(4.5);
+      doc.text('PHOTO PRODUIT', photoX + photoW / 2, photoY + 14, { align: 'center' });
+    }
 
     doc.setFillColor(235, 242, 250);
-    doc.roundedRect(margin, 37, 39, 7, 2, 2, 'F');
+    doc.roundedRect(margin, 42, 40, 6.5, 1.5, 1.5, 'F');
     doc.setTextColor(54, 94, 143);
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(6.5);
-    doc.text(familyName.toUpperCase(), margin + 3, 41.6);
+    doc.setFontSize(5.8);
+    doc.text(familyName.toUpperCase(), margin + 2.5, 46.2);
     doc.setDrawColor(218, 227, 238);
-    doc.line(margin, 49, pageW - margin, 49);
+    doc.line(margin, 52, pageW - margin, 52);
 
     doc.setTextColor(49, 68, 91);
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(7);
-    doc.text('CARACTÉRISTIQUES', margin, 56);
-    const colGap = 4;
+    doc.setFontSize(6.5);
+    doc.text('CARACTÉRISTIQUES', margin, 57);
+    const colGap = 3;
     const colW = (pageW - margin * 2 - colGap) / 2;
-    const rowH = 16;
+    const rowH = 11.5;
     for (let i = 0; i < 6; i++) {
       const col = i % 2;
       const row = Math.floor(i / 2);
       const x = margin + col * (colW + colGap);
-      const y = 60 + row * (rowH + 3);
+      const y = 60 + row * (rowH + 2);
       doc.setFillColor(242, 246, 251);
-      doc.roundedRect(x, y, colW, rowH, 1.5, 1.5, 'F');
+      doc.roundedRect(x, y, colW, rowH, 1.2, 1.2, 'F');
       if (specs[i]) {
         doc.setTextColor(91, 112, 137);
         doc.setFont('helvetica', 'bold');
-        doc.setFontSize(5.8);
-        doc.text(specs[i].label.toUpperCase(), x + 3, y + 5);
+        doc.setFontSize(5.1);
+        doc.text(specs[i].label.toUpperCase(), x + 2.5, y + 3.8);
         doc.setTextColor(25, 43, 66);
         doc.setFont('helvetica', 'normal');
-        addWrappedText(doc, specs[i].value, x + 3, y + 10, colW - 6, 7.2, 2);
+        addWrappedText(doc, specs[i].value, x + 2.5, y + 8.0, colW - 5, 6.1, 2);
       } else {
         doc.setTextColor(142, 153, 167);
         doc.setFont('helvetica', 'normal');
-        doc.setFontSize(5.4);
-        doc.text('À COMPLÉTER', x + 3, y + 9);
+        doc.setFontSize(4.8);
+        doc.text('À COMPLÉTER', x + 2.5, y + 7);
       }
     }
 
+    // Display only sourced indicators that apply to the product category.
+    const indicators = [];
+    if (product.durabilityIndex !== null && product.durabilityIndex !== undefined && product.durabilityIndex !== '') {
+      indicators.push({ label: 'DURABILITÉ', value: product.durabilityIndex, type: 'score' });
+    }
+    if (product.repairabilityIndex !== null && product.repairabilityIndex !== undefined && product.repairabilityIndex !== '') {
+      indicators.push({ label: 'RÉPARABILITÉ', value: product.repairabilityIndex, type: 'score' });
+    }
+    if (product.repairabilityClass) {
+      indicators.push({ label: 'RÉPARABILITÉ UE', value: product.repairabilityClass, type: 'energy' });
+    }
+    if (product.energyClass) {
+      indicators.push({
+        label: 'ÉNERGIE',
+        value: product.energyClass,
+        type: 'energy',
+        detail: product.energyConsumption || ''
+      });
+    }
+    if (indicators.length > 0) {
+      const count = Math.min(indicators.length, 4);
+      const gap = 2;
+      const width = (pageW - margin * 2 - gap * (count - 1)) / count;
+      indicators.slice(0, 4).forEach((item, i) => {
+        drawEnvironmentalCard(doc, margin + i * (width + gap), 101, width, item.label, item.value, item.type, item.detail || '');
+      });
+    }
+
+    // Legal warranty and spare-parts duration.
     doc.setFillColor(247, 249, 252);
-    doc.roundedRect(margin, 118, pageW - margin * 2, 9, 1.5, 1.5, 'F');
+    doc.roundedRect(margin, 116, pageW - margin * 2, 7.5, 1.2, 1.2, 'F');
     doc.setTextColor(69, 87, 109);
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(6);
-    doc.text('GARANTIE', margin + 3, 123.5);
+    doc.setFontSize(5.7);
+    doc.text('GARANTIE LÉGALE', margin + 2.5, 120.8);
     doc.setFont('helvetica', 'normal');
     doc.setTextColor(35, 52, 74);
-    doc.setFontSize(7);
-    doc.text(product.warranty.trim() || 'Voir conditions du fabricant', margin + 24, 123.5);
+    doc.setFontSize(6.3);
+    doc.text(product.warranty.trim() || 'Voir conditions du fabricant', margin + 31, 120.8);
+
+    if (product.sparePartsDuration) {
+      doc.setTextColor(67, 82, 101);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(5.2);
+      doc.text('Disponibilité des pièces détachées : ' + product.sparePartsDuration, margin, 128.5);
+    }
 
     const canvas = document.createElement('canvas');
     window.JsBarcode(canvas, product.ean, {
       format: 'EAN13', width: 2, height: 38, displayValue: false, margin: 0,
       lineColor: '#14263d', background: '#ffffff'
     });
-    doc.addImage(canvas.toDataURL('image/png'), 'PNG', margin, 130, 39, 9);
+    doc.addImage(canvas.toDataURL('image/png'), 'PNG', margin, 132, 36, 8);
     doc.setTextColor(35, 52, 74);
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(7);
+    doc.setFontSize(6.8);
     doc.text(product.ean, margin, 144);
     doc.setFont('helvetica', 'normal');
     doc.setTextColor(135, 147, 162);
-    doc.setFontSize(5.5);
+    doc.setFontSize(5.2);
     doc.text('FICHE ' + String(index + 1).padStart(2, '0'), pageW - margin, 144, { align: 'right' });
   }
 
-  function downloadPdf() {
+  async function downloadPdf() {
     try {
       if (!products.length) {
         setStatus('Ajoutez au moins une fiche avant de télécharger le PDF.', true);
@@ -342,16 +547,21 @@ document.addEventListener('DOMContentLoaded', () => {
         setStatus('Les modules PDF ne sont pas chargés. Vérifiez votre connexion puis rechargez la page.', true);
         return;
       }
+      downloadBtn.disabled = true;
+      setStatus('Préparation du PDF et récupération des photos produits…');
+      const images = await Promise.all(products.map(product => loadProductImage(product.image)));
       const doc = new window.jspdf.jsPDF({ orientation: 'portrait', unit: 'mm', format: [105, 148], compress: true });
       products.forEach((product, index) => {
         if (index > 0) doc.addPage([105, 148], 'portrait');
-        drawProductPage(doc, product, index);
+        drawProductPage(doc, product, index, images[index]);
       });
       doc.save('TechSheet-fiches-A6.pdf');
       setStatus(products.length + ' fiche(s) exportée(s) dans un PDF A6.');
     } catch (error) {
       console.error('TechSheet - erreur PDF :', error);
       setStatus('La création du PDF a échoué. Rechargez la page et réessayez.', true);
+    } finally {
+      downloadBtn.disabled = products.length === 0;
     }
   }
 
