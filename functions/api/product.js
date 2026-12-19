@@ -237,7 +237,7 @@ function normalizeTechLabel(value) {
   return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 }
 
-function parseLeclercProductPage(html, ean) {
+function parseLeclercProductPage(html, ean, productTitle = "") {
   const lines = leclercHtmlLines(html);
   if (!lines.length) return { specs: [], warranty: "" };
 
@@ -288,7 +288,7 @@ function parseLeclercProductPage(html, ean) {
   const warrantyPair = normalizedPairs.find(pair => pair.key.includes("garantie"));
   if (warrantyPair) warranty = warrantyPair.value;
 
-  const tvCategory = /tele|tv|television|ecran|moniteur/.test(lines.slice(0, start + 1).join(" ").toLowerCase());
+  const tvCategory = /\\b(tv|tele|téléviseur|television)\\b/i.test(productTitle);
   if (tvCategory) {
     add("Taille écran", find(/taille.*(ecran|pouces)|diagonale/));
     add("Technologie", find(/technologie hd|type de television|technologie de dalle|type d'ecran/));
@@ -335,7 +335,7 @@ async function enrichWithLeclercPage(product, apiKey) {
       : firstText(body.html, body.content, body.page_source, body.source, body.data);
     if (!html) return product;
 
-    const parsed = parseLeclercProductPage(html, product.ean);
+    const parsed = parseLeclercProductPage(html, product.ean, product.name + " " + product.category);
     if (parsed.specs.length) {
       product.specs = parsed.specs;
       if (!product.warranty && parsed.warranty) product.warranty = parsed.warranty;
