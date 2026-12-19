@@ -222,3 +222,5 @@ Implementation note: the current fixed templates are enforced by the API mapping
 - Added a verified regression record for TCL 65QLED810L, EAN 5901292531300, based on the E.Leclerc product page and TCL product-family documentation.
 - The D1 schema threshold was bumped to v25 to bypass previous incomplete cached mappings.
 - TV canonical slots (`Fluidité / HDR` and `Smart TV / système`) now survive the second normalization pass; the enrichment notice counts genuinely populated fields instead of six fixed placeholders. Schema v26.
+
+- TV description parsing now keeps the screen technology, detailed HDR formats and audio features in their correct separate slots. Tuner data is cleaned before being added to Connectique. Schema v27.
