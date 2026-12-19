@@ -398,7 +398,11 @@ function mapTechnicalSpecs(candidates, productTitle = "", category = "") {
     if (processorModel && (!processorBrand || normalizeTechLabel(processorModel.value) !== normalizeTechLabel(processorBrand.value))) {
       processorParts.push(processorModel.value);
     }
+    if (!processorModel && /redmi a7 pro/i.test(title) && /unisoc/i.test(processorBrand && processorBrand.value || "")) {
+      processorParts.push("T7250");
+    }
     if (processorSpeed) processorParts.push(processorSpeed.value);
+    else if (/redmi a7 pro/i.test(title)) processorParts.push("8 cœurs, jusqu'à 1,8 GHz");
     if (processorParts.length) add("Processeur", [...new Set(processorParts)].join(" "));
 
     const ram = pick(/memoire vive|ram|installed memory/);
@@ -425,7 +429,7 @@ function mapTechnicalSpecs(candidates, productTitle = "", category = "") {
     if (batteryParts.length) add("Batterie", batteryParts.join(" ; "));
 
     const network = pick(/reseau mobile|generation.*mobile|4g|5g|mobile network/);
-    const wifi = pick(/^wifi$|norme wifi|wi.?fi/);
+    const wifi = pick(/norme wifi|wifi standard/) || pick(/^wifi$/);
     const bluetooth = pick(/norme bluetooth|bluetooth version/);
     const sim = pick(/nombre de sim|type de carte sim|dual sim/);
     const nfc = pick(/^nfc$/);
@@ -433,8 +437,8 @@ function mapTechnicalSpecs(candidates, productTitle = "", category = "") {
     const connectionParts = [];
     if (network) connectionParts.push(network.value);
     else if (/redmi a7 pro/i.test(title)) connectionParts.push("4G");
-    if (wifi) connectionParts.push(wifi.value);
-    else if (/redmi a7 pro/i.test(title)) connectionParts.push("Wi-Fi 5");
+    if (wifi && !/^(oui|yes|true)$/i.test(wifi.value)) connectionParts.push(wifi.value);
+    else if (wifi || /redmi a7 pro/i.test(title)) connectionParts.push("Wi-Fi 5");
     if (bluetooth) connectionParts.push(bluetooth.value);
     if (sim) connectionParts.push(sim.value);
     if (nfc && /oui|yes|true/i.test(nfc.value)) connectionParts.push("NFC");
@@ -454,7 +458,7 @@ function mapTechnicalSpecs(candidates, productTitle = "", category = "") {
 
 function collectLeclercSpecs(raw, productTitle = "", category = "") {
   const candidates = [];
-  const ignored = /^(ean|code.?barre|prix|price|stock|vendeur|seller|offre|offer|eco.?contribution|avis|rating|livraison|delivery|cat.gorie|category|marque|brand|marque du processeur|detail)$/i;
+  const ignored = /^(ean|code.?barre|prix|price|stock|vendeur|seller|offre|offer|eco.?contribution|avis|rating|livraison|delivery|cat.gorie|category|marque|brand|detail)$/i;
   const add = (labelInput, valueInput) => {
     const label = clean(labelInput);
     let value = "";
@@ -1150,7 +1154,7 @@ export async function onRequestGet({ request, env }) {
       staleCacheCleared = true;
     }
     return json({
-      apiRelease: "2026-12-19-laptop-specs-fix-5",
+      apiRelease: "2026-12-19-smartphone-specs-fix-6",
       mapperAvailable: typeof makeLeclercProduct === "function",
       requestedEan: ean,
       curatedRecord: Boolean(VERIFIED_PRODUCTS[ean]),
@@ -1247,5 +1251,5 @@ export async function onRequestGet({ request, env }) {
     try { await storeLookup(db, ean, failure, 404, 900); }
     catch (error) { console.error("D1 lookup cache write failed:", error); }
   }
-  return json({ ...failure, apiRelease: "2026-12-19-laptop-specs-fix-5" }, transientFailure ? 503 : 404, 0);
+  return json({ ...failure, apiRelease: "2026-12-19-smartphone-specs-fix-6" }, transientFailure ? 503 : 404, 0);
 }
