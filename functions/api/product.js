@@ -2,7 +2,7 @@ const VERIFIED_PRODUCTS = {
 
   "5901292531300": {
     ean: "5901292531300",
-    schemaVersion: 28,
+    schemaVersion: 29,
     found: true,
     name: "TV TCL 4K QD-Mini LED 65QLED810L",
     brand: "TCL",
@@ -34,7 +34,7 @@ const VERIFIED_PRODUCTS = {
   },
   "4711474426161": {
     ean: "4711474426161",
-    schemaVersion: 28,
+    schemaVersion: 29,
     found: true,
     name: "Acer Swift Lite 16",
     brand: "Acer",
@@ -65,7 +65,7 @@ const VERIFIED_PRODUCTS = {
   },
   "0199274055424": {
     ean: "0199274055424",
-    schemaVersion: 28,
+    schemaVersion: 29,
     found: true,
     name: "IdeaPad Slim 3 15AMN8 15,6 pouces",
     brand: "Lenovo",
@@ -99,7 +99,7 @@ const VERIFIED_PRODUCTS = {
 
   "8806097855040": {
     ean: "8806097855040",
-    schemaVersion: 28,
+    schemaVersion: 29,
     found: true,
     name: "Galaxy Tab A11+ 128 Go Wi-Fi Gris Anthracite",
     brand: "Samsung",
@@ -131,7 +131,7 @@ const VERIFIED_PRODUCTS = {
 
   "0195951378718": {
     ean: "0195951378718",
-    schemaVersion: 28,
+    schemaVersion: 29,
     found: true,
     name: "AirPods 5",
     brand: "Apple",
@@ -163,7 +163,7 @@ const VERIFIED_PRODUCTS = {
   },
   "6932554405632": {
     ean: "6932554405632",
-    schemaVersion: 28,
+    schemaVersion: 29,
     found: true,
     name: "Xiaomi Redmi Note 14 5G 8 Go / 256 Go Midnight Black",
     brand: "Xiaomi",
@@ -195,7 +195,7 @@ const VERIFIED_PRODUCTS = {
   },
   "6939093020425": {
     ean: "6939093020425",
-    schemaVersion: 28,
+    schemaVersion: 29,
     found: true,
     name: "Redmi Note 17 5G 256 Go Noir",
     brand: "Xiaomi",
@@ -227,7 +227,7 @@ const VERIFIED_PRODUCTS = {
   },
   "8806097642671": {
     ean: "8806097642671",
-    schemaVersion: 28,
+    schemaVersion: 29,
     found: true,
     name: "Samsung Galaxy A17 5G noir 128 Go",
     brand: "Samsung",
@@ -261,7 +261,7 @@ const VERIFIED_PRODUCTS = {
 
   "8718863051726": {
     ean: "8718863051726",
-    schemaVersion: 28,
+    schemaVersion: 29,
     found: true,
     name: "TV PHILIPS Ambilight 139 cm 4K 55PUS8001 HDR10+ Dolby Atmos et DTS:X",
     brand: "Philips",
@@ -294,7 +294,7 @@ const VERIFIED_PRODUCTS = {
 
   "6942351429359": {
     ean: "6942351429359",
-    schemaVersion: 28,
+    schemaVersion: 29,
     found: true,
     name: "Hisense SMART TV Full HD 40A4S 40 pouces",
     brand: "Hisense",
@@ -327,7 +327,7 @@ const VERIFIED_PRODUCTS = {
   },
   "8806094908114": {
     ean: "8806094908114",
-    schemaVersion: 28,
+    schemaVersion: 29,
     found: true,
     name: "Samsung TQ65Q80CAT 65 pouces QLED 4K UHD",
     brand: "Samsung",
@@ -357,7 +357,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Classe énergétique G, consommation SDR/HDR et indice de réparabilité repris de la fiche E.Leclerc et de l'étiquette énergie Samsung. Indice de durabilité non indiqué pour cette référence."
   },
   "8806097322672": {
-    ean: "8806097322672", schemaVersion: 28, found: true,
+    ean: "8806097322672", schemaVersion: 29, found: true,
     name: "Samsung The Frame TV 65 pouces QLED 4K (2025)",
     brand: "Samsung", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -375,7 +375,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Caractéristiques reprises en priorité de la fiche E.Leclerc et complétées avec la documentation fabricant."
   },
   "8806099121037": {
-    ean: "8806099121037", schemaVersion: 28, found: true,
+    ean: "8806099121037", schemaVersion: 29, found: true,
     name: "Samsung Neo QLED 65 pouces 4K QN72H (2026)",
     brand: "Samsung", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -393,7 +393,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Caractéristiques recoupées avec la documentation fabricant. Vérifiez la référence exacte avant impression."
   },
   "6942351431710": {
-    ean: "6942351431710", schemaVersion: 28, found: true,
+    ean: "6942351431710", schemaVersion: 29, found: true,
     name: "Hisense 65E7S - TV QLED 4K UHD 65 pouces",
     brand: "Hisense", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -1227,7 +1227,7 @@ function makeLeclercProduct(raw, ean) {
 
   return {
     ean,
-    schemaVersion: 28,
+    schemaVersion: 29,
     found: true,
     name: cleanTitle || title,
     brand,
@@ -1592,7 +1592,7 @@ async function enrichWithLeclercPage(product, apiKey) {
 
     // Use a browser-rendered page only when the static crawler did not expose
     // enough technical attributes. Rendering is more expensive, so it is conditional.
-    if (!parsed || meaningfulSpecCount(parsed.specs) < 3) {
+    if (!parsed || meaningfulSpecCount(parsed.specs) < 5) {
       const rendered = await fetchPageWithPiloterr("/v2/website/rendering", source, apiKey, { waitSeconds: 2 });
       if (rendered.ok && rendered.html) {
         const renderedParsed = parseLeclercProductPage(rendered.html, product.ean, product.name + " " + product.category);
@@ -1620,9 +1620,9 @@ async function enrichWithLeclercPage(product, apiKey) {
     if (!product.repairabilityClass && parsed.repairabilityClass) product.repairabilityClass = parsed.repairabilityClass;
     if (!product.image && parsed.image) product.image = parsed.image;
 
-    product.notice = meaningfulSpecCount(product.specs) >= 3
+    product.notice = meaningfulSpecCount(product.specs) >= 5
       ? "Fiche E.Leclerc enrichie. Vérifiez les caractéristiques et les informations réglementaires avant impression."
-      : "La page E.Leclerc a été lue, mais les caractéristiques restent incomplètes. Complétez la fiche avant impression.";
+      : "La page E.Leclerc a été lue, mais certaines caractéristiques restent incomplètes. Complétez la fiche avant impression.";
   } catch (error) {
     console.warn("E.Leclerc page enrichment failed:", error);
     product.notice = "Produit identifié sur E.Leclerc. Les caractéristiques détaillées n'ont pas pu être récupérées automatiquement.";
@@ -1683,7 +1683,7 @@ async function lookupLeclerc(ean, apiKey) {
     (frRepairabilityApplicable && product.repairabilityIndex == null) ||
     (euRepairabilityApplicable && !product.repairabilityClass);
   const shouldEnrich = !product.image ||
-    meaningfulSpecCount(product.specs) < 3 ||
+    meaningfulSpecCount(product.specs) < 5 ||
     missingMandatoryMeta;
 
   if (shouldEnrich) {
@@ -1714,7 +1714,7 @@ function mapDatakick(item, ean) {
     if (typeof feature === "string") add("Détail", feature);
   });
   return {
-    ean, schemaVersion: 28, found: true, name,
+    ean, schemaVersion: 29, found: true, name,
     brand: firstText(item.brand_name, item.brand, item.manufacturer),
     category: "", family: "autre", warranty: "", sparePartsDuration: "",
     image: imageCandidate(item.images || item.image || item.thumbnail),
@@ -1775,7 +1775,7 @@ async function storeProduct(db, product, source) {
 function withCatalogStatus(product, catalogStatus) {
   return {
     ...product,
-    apiRelease: "2026-12-19-universal-leclerc-extraction-fix-v28",
+    apiRelease: "2026-12-19-universal-leclerc-extraction-fix-v29",
     catalog: catalogStatus
   };
 }
@@ -1813,7 +1813,7 @@ export async function onRequestGet({ request, env }) {
       staleCacheCleared = true;
     }
     return json({
-      apiRelease: "2026-12-19-universal-leclerc-extraction-fix-v28",
+      apiRelease: "2026-12-19-universal-leclerc-extraction-fix-v29",
       mapperAvailable: typeof makeLeclercProduct === "function",
       requestedEan: ean,
       curatedRecord: Boolean(VERIFIED_PRODUCTS[ean]),
@@ -1832,7 +1832,7 @@ export async function onRequestGet({ request, env }) {
   if (verified) {
     const normalizedVerified = {
       ...verified,
-      schemaVersion: 28,
+      schemaVersion: 29,
       specs: canonicalizeProductSpecs(verified.specs, verified.name, verified.category)
     };
     const catalogStatus = await storeProduct(db, normalizedVerified, "catalogue-vérifié");
@@ -1843,7 +1843,7 @@ export async function onRequestGet({ request, env }) {
   if (db) {
     try {
       const cachedProduct = await readCachedProduct(db, ean);
-      if (cachedProduct && cachedProduct.schemaVersion >= 28 &&
+      if (cachedProduct && cachedProduct.schemaVersion >= 29 &&
           meaningfulSpecCount(cachedProduct.specs) >= 3) {
         return json(cachedProduct, 200, 86400);
       }
@@ -1863,7 +1863,7 @@ export async function onRequestGet({ request, env }) {
       if (transientCachedFailure) {
         await db.prepare("DELETE FROM lookup_cache WHERE ean = ?").bind(ean).run();
       } else if (cachedLookup && (cachedLookup.status !== 200 ||
-          (cachedLookup.data && cachedLookup.data.schemaVersion >= 28 &&
+          (cachedLookup.data && cachedLookup.data.schemaVersion >= 29 &&
            meaningfulSpecCount(cachedLookup.data.specs) >= 3))) {
         return json(cachedLookup.data, cachedLookup.status, 300);
       }
@@ -1915,5 +1915,5 @@ export async function onRequestGet({ request, env }) {
     try { await storeLookup(db, ean, failure, 404, 900); }
     catch (error) { console.error("D1 lookup cache write failed:", error); }
   }
-  return json({ ...failure, apiRelease: "2026-12-19-universal-leclerc-extraction-fix-v28" }, transientFailure ? 503 : 404, 0);
+  return json({ ...failure, apiRelease: "2026-12-19-universal-leclerc-extraction-fix-v29" }, transientFailure ? 503 : 404, 0);
 }
