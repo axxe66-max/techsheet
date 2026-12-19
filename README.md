@@ -214,3 +214,10 @@ Implementation note: the current fixed templates are enforced by the API mapping
 - The laptop mapper now handles Intel Core i3-N-series nomenclature (for example Core i3-N355), combines manufacturer/model/clock/core count, and accepts GPU manufacturer fields from Acer-style technical specifications.
 - Verified fields: 16-inch IPS WUXGA 1920×1200 screen, Intel Core 3 N355 octa-core at 1.90 GHz, 8 GB LPDDR5, 512 GB M.2 PCIe SSD, integrated Intel Graphics, Windows 11 Home, Wi-Fi 6 and Bluetooth 5.0.
 - E.Leclerc lists repairability 6.8/10, legal warranty 2 years and spare parts availability as No.
+## Universal E.Leclerc extraction correction (schema v25)
+- The crawler now requests `return_page_source=true` to obtain raw HTML; this is supported by Piloterr's Website Crawler documentation.
+- The rendering fallback is now activated based on the number of genuinely populated technical slots (`meaningfulSpecCount`), not the length of the fixed six-slot array. Previously `specs.length` was always six, so rendering was never triggered even when all slots were `À compléter`.
+- The E.Leclerc parser now checks the full page and every `Caractéristiques` section, then combines distinct attribute pairs. It no longer selects only the last matching section, which could be an empty duplicate for mobile/desktop markup.
+- The TV mapper recognises common E.Leclerc labels including screen size, technology HD, compatible HDR, refresh rate, total audio power, Smart TV, Wi-Fi, Bluetooth, CI+ and tuner data; it also uses the product description for HDR/audio/OS detail.
+- Added a verified regression record for TCL 65QLED810L, EAN 5901292531300, based on the E.Leclerc product page and TCL product-family documentation.
+- The D1 schema threshold was bumped to v25 to bypass previous incomplete cached mappings.
