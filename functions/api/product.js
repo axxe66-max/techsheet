@@ -321,7 +321,7 @@ function mapTechnicalSpecs(candidates, productTitle = "", category = "") {
     const cores = pick(/nombre.*coeur|nombre.*core|cpu cores/);
     const processorName = processor ? processor.value : (processorFamily ? processorFamily.value : "");
     if (processorName) {
-      const coreText = cores ? cores.value : "";
+      const coreText = cores ? cores.value.replace(/coeurs?/i, "cœurs") : "";
       add("Processeur", processorName + (coreText ? " - " + coreText : ""));
     }
 
