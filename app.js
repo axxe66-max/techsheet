@@ -27,11 +27,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function getCodes() {
-    return [...new Set(input.value.split(/[\s,;]+/).map(code => code.trim()).filter(Boolean))];
+    return [...new Set(input.value.split(/[\\s,;]+/).map(code => code.trim()).filter(Boolean))];
   }
 
   function isValidEan13(code) {
-    if (!/^\d{13}$/.test(code)) return false;
+    if (!/^\\d{13}$/.test(code)) return false;
     const sum = code.slice(0, 12).split('').reduce((total, digit, index) => {
       return total + Number(digit) * (index % 2 === 0 ? 1 : 3);
     }, 0);
@@ -41,6 +41,14 @@ document.addEventListener('DOMContentLoaded', () => {
   function updateCount() {
     const count = getCodes().length;
     countLabel.textContent = count + (count > 1 ? ' codes' : ' code');
+  }
+
+  function addText(parent, tag, className, value) {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    el.textContent = value;
+    parent.append(el);
+    return el;
   }
 
   function createField(labelText, value, placeholder, onInput) {
@@ -68,21 +76,34 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const head = document.createElement('div');
       head.className = 'product-card-head';
-      const ean = document.createElement('span');
-      ean.className = 'product-ean';
-      ean.textContent = product.ean;
-      const remove = document.createElement('button');
+      const ean = addText(head, 'span', 'product-ean', product.ean);
+      const remove = addText(head, 'button', 'remove-btn', '×');
       remove.type = 'button';
-      remove.className = 'remove-btn';
-      remove.textContent = '×';
       remove.setAttribute('aria-label', 'Supprimer le produit ' + product.ean);
       remove.addEventListener('click', () => {
         products.splice(index, 1);
         renderProducts();
         setStatus('Produit supprimé.');
       });
-      head.append(ean, remove);
       card.append(head);
+
+      if (product.image) {
+        const image = document.createElement('img');
+        image.className = 'product-image';
+        image.src = product.image;
+        image.alt = product.name || 'Photo du produit';
+        image.loading = 'lazy';
+        image.onerror = () => image.remove();
+        card.append(image);
+      }
+
+      if (product.loading) {
+        addText(card, 'p', 'lookup-note', 'Recherche du produit à partir de son EAN…');
+      } else if (product.lookupError) {
+        addText(card, 'p', 'lookup-note lookup-error', product.lookupError);
+      } else if (product.found) {
+        addText(card, 'p', 'lookup-note lookup-success', 'Produit identifié automatiquement');
+      }
 
       card.append(createField('DÉSIGNATION DU PRODUIT', product.name, 'Nom commercial du produit', value => product.name = value));
 
@@ -98,7 +119,7 @@ document.addEventListener('DOMContentLoaded', () => {
         option.textContent = labelText;
         familySelect.append(option);
       });
-      familySelect.value = product.family;
+      familySelect.value = product.family || 'autre';
       familySelect.addEventListener('change', () => product.family = familySelect.value);
       familyWrap.append(familyLabel, familySelect);
       row.append(familyWrap, createField('GARANTIE', product.warranty, 'Ex. : 2 ans', value => product.warranty = value));
@@ -107,60 +128,109 @@ document.addEventListener('DOMContentLoaded', () => {
       const specLabel = document.createElement('label');
       specLabel.textContent = 'CARACTÉRISTIQUES (UNE PAR LIGNE)';
       const specArea = document.createElement('textarea');
-      specArea.placeholder = 'Ex. : Puissance : 1 200 W\nConnectivité : Bluetooth\nCompatibilité : iOS et Android';
-      specArea.value = product.specs;
+      specArea.placeholder = 'Ex. : Puissance : 1 200 W\\nConnectivité : Bluetooth\\nCompatibilité : iOS et Android';
+      specArea.value = product.specs || '';
       specArea.addEventListener('input', () => product.specs = specArea.value);
       card.append(specLabel, specArea);
+
+      if (product.sources && product.sources.length) {
+        const sourceRow = document.createElement('div');
+        sourceRow.className = 'source-links';
+        const sourceLabel = addText(sourceRow, 'span', '', 'Sources : ');
+        product.sources.forEach((source, sourceIndex) => {
+          if (sourceIndex) sourceRow.append(document.createTextNode(' · '));
+          const link = document.createElement('a');
+          link.href = source.url;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.textContent = source.label;
+          sourceRow.append(link);
+        });
+        card.append(sourceRow);
+      } else if (product.notice) {
+        addText(card, 'p', 'lookup-note', product.notice);
+      }
+
       results.append(card);
     });
   }
 
-  function addProducts() {
+  async function lookupProduct(product) {
+    product.loading = true;
+    renderProducts();
     try {
-      const codes = getCodes();
-      if (!codes.length) {
-        setStatus('Saisissez un code EAN-13, puis cliquez sur « Préparer les fiches ».', true);
-        input.focus();
-        return;
+      const response = await fetch('/api/product?ean=' + encodeURIComponent(product.ean), {
+        headers: { 'Accept': 'application/json' }
+      });
+      const data = await response.json();
+      if (!response.ok || !data.found) {
+        product.lookupError = data.error || 'Produit non trouvé dans la base consultée. Vous pouvez renseigner la fiche manuellement.';
+        product.loading = false;
+        renderProducts();
+        return false;
       }
-
-      const invalid = codes.filter(code => !isValidEan13(code));
-      if (invalid.length) {
-        setStatus('Code EAN-13 invalide : ' + invalid.join(', ') + '. Vérifiez les 13 chiffres.', true);
-        return;
-      }
-
-      const existing = new Set(products.map(product => product.ean));
-      const added = codes.filter(code => !existing.has(code));
-      added.forEach(ean => products.push({
-        ean,
-        name: '',
-        family: 'autre',
-        warranty: '',
-        specs: ''
-      }));
-
+      product.name = data.name || product.name;
+      product.brand = data.brand || '';
+      product.family = data.family || 'autre';
+      product.warranty = data.warranty || '';
+      product.image = data.image || '';
+      product.specs = Array.isArray(data.specs)
+        ? data.specs.map(spec => spec.label + ' : ' + spec.value).join('\\n')
+        : '';
+      product.sources = Array.isArray(data.sources) ? data.sources : [];
+      product.notice = data.notice || '';
+      product.found = true;
+      product.loading = false;
       renderProducts();
-      input.value = '';
-      updateCount();
-      setStatus(added.length
-        ? added.length + ' fiche(s) ajoutée(s). Complétez les informations ci-dessous.'
-        : 'Ces codes EAN sont déjà présents dans la liste.');
-      if (products.length) {
-        results.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
+      return true;
     } catch (error) {
-      console.error('TechSheet - erreur pendant l’ajout :', error);
-      setStatus('Une erreur a empêché l’ajout. Rechargez la page et réessayez.', true);
+      console.error('TechSheet - recherche EAN :', error);
+      product.loading = false;
+      product.lookupError = 'La recherche automatique est indisponible. Vérifiez votre connexion ou complétez la fiche manuellement.';
+      renderProducts();
+      return false;
     }
   }
 
+  async function addProducts() {
+    const codes = getCodes();
+    if (!codes.length) {
+      setStatus('Saisissez un code EAN-13, puis cliquez sur « Préparer les fiches ».', true);
+      input.focus();
+      return;
+    }
+    const invalid = codes.filter(code => !isValidEan13(code));
+    if (invalid.length) {
+      setStatus('Code EAN-13 invalide : ' + invalid.join(', ') + '. Vérifiez les 13 chiffres.', true);
+      return;
+    }
+
+    const existing = new Set(products.map(product => product.ean));
+    const added = codes.filter(code => !existing.has(code)).map(ean => ({
+      ean, name: '', family: 'autre', warranty: '', specs: '', loading: true
+    }));
+    if (!added.length) {
+      setStatus('Ces codes EAN sont déjà présents dans la liste.');
+      return;
+    }
+    products.push(...added);
+    input.value = '';
+    updateCount();
+    renderProducts();
+    setStatus('Recherche automatique de ' + added.length + ' produit(s)…');
+
+    const outcomes = await Promise.all(added.map(product => lookupProduct(product)));
+    const found = outcomes.filter(Boolean).length;
+    const notFound = outcomes.length - found;
+    if (found && !notFound) setStatus(found + ' produit(s) identifié(s). Vérifiez les informations et téléchargez le PDF.');
+    else if (found) setStatus(found + ' produit(s) identifié(s), ' + notFound + ' non trouvé(s).');
+    else setStatus('Aucun produit identifié automatiquement. Les fiches restent modifiables manuellement.', true);
+  }
+
   function parseSpecs(text) {
-    return text.split('\n').map(line => line.trim()).filter(Boolean).slice(0, 6).map(line => {
-      const match = line.match(/^([^:：]{1,24})\s*[:：]\s*(.+)$/);
-      return match
-        ? { label: match[1].trim(), value: match[2].trim() }
-        : { label: 'DÉTAIL', value: line };
+    return (text || '').split('\\n').map(line => line.trim()).filter(Boolean).slice(0, 6).map(line => {
+      const match = line.match(/^([^:：]{1,24})\\s*[:：]\\s*(.+)$/);
+      return match ? { label: match[1].trim(), value: match[2].trim() } : { label: 'DÉTAIL', value: line };
     });
   }
 
@@ -260,12 +330,7 @@ document.addEventListener('DOMContentLoaded', () => {
         setStatus('Les modules PDF ne sont pas chargés. Vérifiez votre connexion puis rechargez la page.', true);
         return;
       }
-      const doc = new window.jspdf.jsPDF({
-        orientation: 'portrait',
-        unit: 'mm',
-        format: [105, 148],
-        compress: true
-      });
+      const doc = new window.jspdf.jsPDF({ orientation: 'portrait', unit: 'mm', format: [105, 148], compress: true });
       products.forEach((product, index) => {
         if (index > 0) doc.addPage([105, 148], 'portrait');
         drawProductPage(doc, product, index);
@@ -284,5 +349,4 @@ document.addEventListener('DOMContentLoaded', () => {
   updateCount();
   renderProducts();
   setStatus('Application prête. Saisissez un EAN-13 puis cliquez sur « Préparer les fiches ».');
-  console.info('TechSheet est prêt.');
 });
