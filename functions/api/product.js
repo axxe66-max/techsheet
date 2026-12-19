@@ -422,14 +422,14 @@ function mapTechnicalSpecs(candidates, productTitle = "", category = "") {
     };
 
     const screenInches = pickExact(
-      /^taille de l ecran \(en pouces\)$/,
-      /^taille de l ecran.*pouces$/,
+      /^taille de l['’]ecran \(en pouces\)$/,
+      /^taille de l['’]ecran.*pouces$/,
       /^taille ecran.*pouces$/,
       /^screen size.*inch/
     );
     const screenCm = pickExact(
-      /^taille de l ecran \(en cm\)$/,
-      /^taille de l ecran.*cm$/,
+      /^taille de l['’]ecran \(en cm\)$/,
+      /^taille de l['’]ecran.*cm$/,
       /^taille ecran.*cm$/
     );
     let screenValue = "";
@@ -442,8 +442,8 @@ function mapTechnicalSpecs(candidates, productTitle = "", category = "") {
       }
     }
 
-    const technology = pickExact(/^technologie d ecran$/, /^type d ecran$/);
-    const resolution = pickExact(/^resolution d ecran \(en pixels\)$/, /^resolution ecran$/, /^screen resolution$/);
+    const technology = pickExact(/^technologie d['’]ecran$/, /^type d['’]ecran$/);
+    const resolution = pickExact(/^resolution d['’]ecran \(en pixels\)$/, /^resolution d['’]ecran$/, /^resolution ecran$/, /^screen resolution$/);
     const refresh = pickExact(/^taux de rafraichissement$/, /^frequence de rafraichissement$/, /^refresh rate$/);
     const displayParts = [];
     if (technology) displayParts.push(technology.value);
