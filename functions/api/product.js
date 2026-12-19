@@ -1,4 +1,37 @@
 const VERIFIED_PRODUCTS = {
+  "8718863051726": {
+    ean: "8718863051726",
+    schemaVersion: 2,
+    found: true,
+    name: "TV PHILIPS Ambilight 139 cm 4K 55PUS8001 HDR10+ Dolby Atmos et DTS:X",
+    brand: "Philips",
+    category: "Téléviseur",
+    family: "multimedia",
+    warranty: "2 ans",
+    sparePartsDuration: "10 ans",
+    image: "https://media.e.leclerc/8718863051726_1?fit=fit&fmt=webP&hei=450&op_sharpen=1&qlt=85&resmode=bilin&trim=0.5%2Cwhites&wid=450",
+    energyClass: "F",
+    energyConsumption: "77 kWh/1000 h (SDR) ; 76 kWh/1000 h (HDR)",
+    energyLabelUrl: "https://eprel.ec.europa.eu/screen/product/electronicdisplays/2607077?navigatingFrom=qr",
+    repairabilityIndex: null,
+    durabilityIndex: 7.6,
+    repairabilityClass: "",
+    specs: [
+      { label: "Écran", value: "LED 4K UHD 55 pouces (139 cm), Ambilight 3 côtés" },
+      { label: "Résolution", value: "3840 × 2160 pixels" },
+      { label: "Fluidité", value: "60 Hz natif" },
+      { label: "Smart TV", value: "Titan OS, AmbiScape, Matter et AirPlay" },
+      { label: "Audio", value: "20 W (2 × 10 W), Dolby Atmos et DTS:X" },
+      { label: "Connectique", value: "3 HDMI, 2 USB, Wi-Fi, Bluetooth 5.2 et Ethernet" }
+    ],
+    sources: [
+      { label: "E.Leclerc - fiche produit", url: "https://www.e.leclerc/fp/tv-philips-ambilight-139-cm-4k-55pus8001-hdr10-dolby-atmos-et-dts-x-8718863051726" },
+      { label: "Philips - fiche technique officielle", url: "https://www.documents.philips.com/assets/20260507/ad2843e16abc495b88c1b443008d9365.pdf" },
+      { label: "EPREL - étiquette énergie officielle", url: "https://eprel.ec.europa.eu/screen/product/electronicdisplays/2607077?navigatingFrom=qr" }
+    ],
+    notice: "Fiche E.Leclerc : indice de durabilité 7,6/10, garantie légale 2 ans et disponibilité des pièces détachées 10 ans. Classe énergie F et consommations SDR/HDR vérifiées sur la documentation Philips et EPREL."
+  },
+
   "8806094908114": {
     ean: "8806094908114",
     schemaVersion: 2,
