@@ -79,7 +79,7 @@ const VERIFIED_PRODUCTS = {
     image: "https://media.e.leclerc/6942351429359_1?fit=fit&fmt=webP&hei=450&op_sharpen=1&qlt=85&resmode=bilin&trim=0.5%2Cwhites&wid=450",
     energyClass: "F",
     energyConsumption: "39 kWh/1000 h (SDR) ; 50 kWh/1000 h (HDR)",
-    energyLabelUrl: "https://eprel.ec.europa.eu/",
+    energyLabelUrl: "",
     repairabilityIndex: null,
     durabilityIndex: 7.6,
     repairabilityClass: "",
@@ -925,7 +925,7 @@ export async function onRequestGet({ request, env }) {
       staleCacheCleared = true;
     }
     return json({
-      apiRelease: "2026-12-19-makeleclercproduct-fix-3",
+      apiRelease: "2026-12-19-durability-score-fix-4",
       mapperAvailable: typeof makeLeclercProduct === "function",
       requestedEan: ean,
       curatedRecord: Boolean(VERIFIED_PRODUCTS[ean]),
@@ -1021,5 +1021,5 @@ export async function onRequestGet({ request, env }) {
     try { await storeLookup(db, ean, failure, 404, 900); }
     catch (error) { console.error("D1 lookup cache write failed:", error); }
   }
-  return json({ ...failure, apiRelease: "2026-12-19-makeleclercproduct-fix-3" }, transientFailure ? 503 : 404, 0);
+  return json({ ...failure, apiRelease: "2026-12-19-durability-score-fix-4" }, transientFailure ? 503 : 404, 0);
 }
