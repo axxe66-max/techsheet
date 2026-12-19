@@ -467,13 +467,129 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  function drawProductPage(doc, product, index, imageData) {
+
+  const brandLogoCache = new Map();
+  const brandIcons = {
+    apple: 'apple', samsung: 'samsung', xiaomi: 'xiaomi', acer: 'acer',
+    lenovo: 'lenovo', sony: 'sony', lg: 'lg', hp: 'hp', asus: 'asus',
+    dell: 'dell', msi: 'msi', microsoft: 'microsoft', google: 'google',
+    huawei: 'huawei', honor: 'honor', oppo: 'oppo', oneplus: 'oneplus',
+    motorola: 'motorola', panasonic: 'panasonic', bosch: 'bosch',
+    canon: 'canon', epson: 'epson', brother: 'brother', jbl: 'jbl',
+    bose: 'bose', garmin: 'garmin', gopro: 'gopro', dji: 'dji',
+    nintendo: 'nintendo', playstation: 'playstation', dyson: 'dyson',
+    rowenta: 'rowenta', electrolux: 'electrolux', whirlpool: 'whirlpool',
+    haier: 'haier', tefal: 'tefal', delonghi: 'delonghi', krups: 'krups'
+  };
+  const brandDomains = {
+    apple: 'apple.com', samsung: 'samsung.com', xiaomi: 'mi.com',
+    acer: 'acer.com', lenovo: 'lenovo.com', sony: 'sony.com',
+    philips: 'philips.com', tcl: 'tcl.com', hisense: 'hisense.com',
+    lg: 'lg.com', hp: 'hp.com', asus: 'asus.com', dell: 'dell.com',
+    msi: 'msi.com', microsoft: 'microsoft.com', google: 'google.com',
+    huawei: 'huawei.com', honor: 'honor.com', oppo: 'oppo.com',
+    oneplus: 'oneplus.com', motorola: 'motorola.com', panasonic: 'panasonic.com',
+    bosch: 'bosch.com', canon: 'canon-europe.com', epson: 'epson.eu',
+    brother: 'brother.eu', jbl: 'jbl.com', bose: 'bose.com',
+    garmin: 'garmin.com', gopro: 'gopro.com', dji: 'dji.com',
+    nintendo: 'nintendo.com', playstation: 'playstation.com',
+    dyson: 'dyson.com', rowenta: 'rowenta.fr', electrolux: 'electrolux.fr',
+    whirlpool: 'whirlpool.fr', haier: 'haier-europe.com', tefal: 'tefal.fr',
+    delonghi: 'delonghi.com', krups: 'krups.fr'
+  };
+  const knownBrandNames = [
+    'PlayStation', 'Microsoft', 'Panasonic', 'Electrolux', 'Motorola',
+    'Samsung', 'Philips', 'Hisense', 'Xiaomi', 'Lenovo', 'Nintendo',
+    'DeLonghi', 'Rowenta', 'Whirlpool', 'Brother', 'Huawei', 'OnePlus',
+    'Google', 'Apple', 'Acer', 'Asus', 'Sony', 'Bosch', 'Canon',
+    'Epson', 'Tefal', 'Krups', 'Garmin', 'GoPro', 'Dyson', 'Haier',
+    'Honor', 'Oppo', 'JBL', 'Bose', 'TCL', 'MSI', 'Dell', 'AOC',
+    'Thomson', 'Grundig', 'Essentielb'
+  ];
+
+  function normalizeBrandKey(value) {
+    return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase().replace(/[^a-z0-9]/g, '');
+  }
+
+  function resolveProductBrand(product) {
+    const direct = String(product.brand || '').trim();
+    if (direct) return direct;
+    const usefulSpecs = parseSpecs(product.specs)
+      .filter(spec => /marque|fabricant|systeme|smart tv/i.test(spec.label))
+      .map(spec => spec.value).join(' ');
+    const source = String(product.name || '') + ' ' + usefulSpecs;
+    for (const brand of knownBrandNames) {
+      const phrase = brand.replace(/ /g, '\\s+');
+      const pattern = new RegExp('(^|[^a-z0-9])' + phrase + '([^a-z0-9]|$)', 'i');
+      if (pattern.test(source)) return brand;
+    }
+    return '';
+  }
+
+  function getBrandLogoCandidates(brand) {
+    const key = normalizeBrandKey(brand);
+    const candidates = [];
+    const slug = brandIcons[key];
+    if (slug) candidates.push('https://cdn.simpleicons.org/' + slug + '?viewbox=auto&size=128');
+    const domain = brandDomains[key];
+    if (domain) candidates.push('https://www.google.com/s2/favicons?domain=' + encodeURIComponent(domain) + '&sz=128');
+    return candidates;
+  }
+
+  async function loadBrandLogo(brand) {
+    const key = normalizeBrandKey(brand);
+    if (!key) return null;
+    if (brandLogoCache.has(key)) return brandLogoCache.get(key);
+
+    const task = (async () => {
+      for (const logoUrl of getBrandLogoCandidates(brand)) {
+        let objectUrl = '';
+        try {
+          const response = await fetch('/api/image?url=' + encodeURIComponent(logoUrl), { cache: 'force-cache' });
+          if (!response.ok) continue;
+          const blob = await response.blob();
+          objectUrl = URL.createObjectURL(blob);
+          const image = new Image();
+          const loaded = await new Promise((resolve, reject) => {
+            image.onload = () => resolve(true);
+            image.onerror = reject;
+            image.src = objectUrl;
+          });
+          if (!loaded || !image.naturalWidth || !image.naturalHeight) continue;
+          const canvas = document.createElement('canvas');
+          canvas.width = image.naturalWidth;
+          canvas.height = image.naturalHeight;
+          const context = canvas.getContext('2d');
+          if (!context) continue;
+          context.clearRect(0, 0, canvas.width, canvas.height);
+          context.drawImage(image, 0, 0);
+          return {
+            data: canvas.toDataURL('image/png'),
+            format: 'PNG',
+            width: canvas.width,
+            height: canvas.height
+          };
+        } catch (error) {
+          console.warn('Logo de marque indisponible :', brand, error);
+        } finally {
+          if (objectUrl) URL.revokeObjectURL(objectUrl);
+        }
+      }
+      return null;
+    })();
+
+    brandLogoCache.set(key, task);
+    return task;
+  }
+
+  function drawProductPage(doc, product, index, imageData, brandLogoData) {
     const pageW = 105;
     const margin = 8;
     const familyName = (families.find(item => item[0] === product.family) || families[4])[1];
     const specs = parseSpecs(product.specs);
     const title = product.name.trim() || 'Désignation à renseigner';
-    const brand = String(product.brand || '').trim();
+    const brand = resolveProductBrand(product);
 
     // Header inspired by the E.Leclerc store-sheet model.
     doc.setFillColor(16, 35, 63);
@@ -499,16 +615,16 @@ document.addEventListener('DOMContentLoaded', () => {
       doc.setFontSize(titleFont);
       allTitleLines = doc.splitTextToSize(title, titleMaxWidth);
     }
-    let titleLines = allTitleLines.slice(0, 3);
-    if (allTitleLines.length > 3 && titleLines.length === 3) {
-      let lastLine = titleLines[2];
+    let titleLines = allTitleLines.slice(0, 2);
+    if (allTitleLines.length > 2 && titleLines.length === 2) {
+      let lastLine = titleLines[1];
       while (lastLine && doc.getTextWidth(lastLine + "...") > titleMaxWidth) {
         lastLine = lastLine.slice(0, -1).trimEnd();
       }
-      titleLines[2] = lastLine + "...";
+      titleLines[1] = lastLine + "...";
     }
     doc.setFontSize(titleFont);
-    doc.text(titleLines, margin, 20, { lineHeightFactor: 1.05 });
+    doc.text(titleLines, margin, 26, { lineHeightFactor: 1.05 });
 
     const photoY = 15;
     const photoW = 22;
@@ -539,26 +655,37 @@ document.addEventListener('DOMContentLoaded', () => {
       doc.text('PHOTO PRODUIT', photoX + photoW / 2, photoY + 13, { align: 'center' });
     }
 
-    // Brand badge + family badge, using the formerly empty space above the divider.
-    let badgeX = margin;
+    // Brand logo + readable wordmark in the formerly empty upper-left area.
     if (brand) {
-      const brandLabel = brand.toUpperCase();
+      let wordmarkX = margin;
+      if (brandLogoData) {
+        const logoBox = 7.5;
+        const ratio = Math.min(logoBox / brandLogoData.width, logoBox / brandLogoData.height);
+        const logoW = brandLogoData.width * ratio;
+        const logoH = brandLogoData.height * ratio;
+        const logoX = margin + (logoBox - logoW) / 2;
+        const logoY = 14.5 + (logoBox - logoH) / 2;
+        try {
+          doc.addImage(brandLogoData.data, brandLogoData.format, logoX, logoY, logoW, logoH, undefined, 'FAST');
+          wordmarkX = margin + logoBox + 2;
+        } catch (error) {
+          console.warn('Logo non intégré au PDF :', brand, error);
+        }
+      }
       doc.setFont('helvetica', 'bold');
-      doc.setFontSize(5.2);
-      const brandWidth = Math.min(30, Math.max(19, doc.getTextWidth(brandLabel) + 5));
-      doc.setFillColor(236, 241, 248);
-      doc.roundedRect(badgeX, 37, brandWidth, 6, 1.2, 1.2, 'F');
-      doc.setTextColor(54, 75, 103);
-      doc.text(brandLabel, badgeX + 2.5, 40.9);
-      badgeX += brandWidth + 2;
+      doc.setFontSize(6.2);
+      doc.setTextColor(65, 83, 106);
+      doc.text(brand.toUpperCase(), wordmarkX, 19.8);
     }
+
+    // Family badge remains below the title.
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(5.1);
     const familyWidth = Math.min(43, Math.max(28, doc.getTextWidth(familyName.toUpperCase()) + 5));
     doc.setFillColor(235, 242, 250);
-    doc.roundedRect(badgeX, 37, familyWidth, 6, 1.2, 1.2, 'F');
+    doc.roundedRect(margin, 37, familyWidth, 6, 1.2, 1.2, 'F');
     doc.setTextColor(54, 94, 143);
-    doc.text(familyName.toUpperCase(), badgeX + 2.5, 40.9);
+    doc.text(familyName.toUpperCase(), margin + 2.5, 40.9);
 
     doc.setDrawColor(218, 227, 238);
     doc.line(margin, 46, pageW - margin, 46);
@@ -682,7 +809,10 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       downloadBtn.disabled = true;
       setStatus('Préparation du PDF et récupération des photos produits…');
-      const images = await Promise.all(products.map(product => loadProductImage(product.image)));
+      const media = await Promise.all(products.map(async product => ({
+        image: await loadProductImage(product.image),
+        logo: await loadBrandLogo(resolveProductBrand(product))
+      })));
       const size = paperSizes[paperFormat.value] || paperSizes.A6;
       const scale = size.width / 105;
       const doc = new window.jspdf.jsPDF({
@@ -694,7 +824,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const scaledDoc = createScaledPdfDocument(doc, scale);
       products.forEach((product, index) => {
         if (index > 0) doc.addPage([size.width, size.height], 'portrait');
-        drawProductPage(scaledDoc, product, index, images[index]);
+        drawProductPage(scaledDoc, product, index, media[index].image, media[index].logo);
       });
       doc.save('TechSheet-fiches-' + paperFormat.value + '.pdf');
       setStatus(products.length + ' fiche(s) exportée(s) dans un PDF ' + paperFormat.value + '.');
