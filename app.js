@@ -6,13 +6,20 @@ document.addEventListener('DOMContentLoaded', () => {
   const results = document.getElementById('results');
   const emptyState = document.getElementById('emptyState');
   const status = document.getElementById('status');
+  const paperFormat = document.getElementById('paperFormat');
+  const formatTag = document.getElementById('formatTag');
 
-  if (!input || !countLabel || !generateBtn || !downloadBtn || !results || !emptyState || !status) {
+  if (!input || !countLabel || !generateBtn || !downloadBtn || !results || !emptyState || !status || !paperFormat || !formatTag) {
     console.error('TechSheet: un élément HTML requis est introuvable.');
     return;
   }
 
   const products = [];
+  const paperSizes = {
+    A6: { width: 105, height: 148, label: 'A6 · 105 × 148 mm' },
+    A5: { width: 148, height: 210, label: 'A5 · 148 × 210 mm' },
+    A4: { width: 210, height: 297, label: 'A4 · 210 × 297 mm' }
+  };
   const families = [
     ['multimedia', 'Multimedia'],
     ['bazar-permanent', 'Bazar permanent'],
@@ -24,6 +31,12 @@ document.addEventListener('DOMContentLoaded', () => {
   function setStatus(message, error = false) {
     status.textContent = message;
     status.style.color = error ? '#b54d4d' : '#68788e';
+  }
+
+  function updateFormatPresentation() {
+    const selected = paperSizes[paperFormat.value] || paperSizes.A6;
+    formatTag.textContent = selected.label;
+    setStatus('Le PDF contiendra une page par produit au format ' + paperFormat.value + '.');
   }
 
   function getCodes() {
@@ -168,8 +181,10 @@ document.addEventListener('DOMContentLoaded', () => {
       );
       card.append(repairabilityRow);
 
+      addText(card, 'p', 'edit-note', 'Vous pouvez corriger les informations ci-dessous avant export. Vos modifications seront reprises dans le PDF et ne changeront pas le catalogue commun.');
+
       const specLabel = document.createElement('label');
-      specLabel.textContent = 'CARACTÉRISTIQUES (UNE PAR LIGNE)';
+      specLabel.textContent = 'CARACTÉRISTIQUES TECHNIQUES — MODIFIABLES (UNE PAR LIGNE)';
       const specArea = document.createElement('textarea');
       specArea.placeholder = 'Ex. : Puissance : 1 200 W\nConnectivité : Bluetooth\nCompatibilité : iOS et Android';
       specArea.value = product.specs || '';
@@ -407,6 +422,47 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  function createScaledPdfDocument(doc, scale) {
+    return new Proxy(doc, {
+      get(target, property) {
+        if (property === 'rect') {
+          return (x, y, width, height, style) => target.rect(x * scale, y * scale, width * scale, height * scale, style);
+        }
+        if (property === 'roundedRect') {
+          return (x, y, width, height, rx, ry, style) => target.roundedRect(
+            x * scale, y * scale, width * scale, height * scale, rx * scale, ry * scale, style
+          );
+        }
+        if (property === 'line') {
+          return (x1, y1, x2, y2) => target.line(x1 * scale, y1 * scale, x2 * scale, y2 * scale);
+        }
+        if (property === 'text') {
+          return (text, x, y, options) => target.text(text, x * scale, y * scale, options);
+        }
+        if (property === 'addImage') {
+          return (...args) => {
+            const scaled = args.slice();
+            for (const index of [2, 3, 4, 5]) {
+              if (typeof scaled[index] === 'number') scaled[index] *= scale;
+            }
+            return target.addImage(...scaled);
+          };
+        }
+        if (property === 'setFontSize') {
+          return size => target.setFontSize(size * scale);
+        }
+        if (property === 'setLineWidth') {
+          return width => target.setLineWidth(width * scale);
+        }
+        if (property === 'splitTextToSize') {
+          return (text, width, options) => target.splitTextToSize(text, width * scale, options);
+        }
+        const value = Reflect.get(target, property, target);
+        return typeof value === 'function' ? value.bind(target) : value;
+      }
+    });
+  }
+
   function drawProductPage(doc, product, index, imageData) {
     const pageW = 105;
     const margin = 8;
@@ -576,13 +632,21 @@ document.addEventListener('DOMContentLoaded', () => {
       downloadBtn.disabled = true;
       setStatus('Préparation du PDF et récupération des photos produits…');
       const images = await Promise.all(products.map(product => loadProductImage(product.image)));
-      const doc = new window.jspdf.jsPDF({ orientation: 'portrait', unit: 'mm', format: [105, 148], compress: true });
-      products.forEach((product, index) => {
-        if (index > 0) doc.addPage([105, 148], 'portrait');
-        drawProductPage(doc, product, index, images[index]);
+      const size = paperSizes[paperFormat.value] || paperSizes.A6;
+      const scale = size.width / 105;
+      const doc = new window.jspdf.jsPDF({
+        orientation: 'portrait',
+        unit: 'mm',
+        format: [size.width, size.height],
+        compress: true
       });
-      doc.save('TechSheet-fiches-A6.pdf');
-      setStatus(products.length + ' fiche(s) exportée(s) dans un PDF A6.');
+      const scaledDoc = createScaledPdfDocument(doc, scale);
+      products.forEach((product, index) => {
+        if (index > 0) doc.addPage([size.width, size.height], 'portrait');
+        drawProductPage(scaledDoc, product, index, images[index]);
+      });
+      doc.save('TechSheet-fiches-' + paperFormat.value + '.pdf');
+      setStatus(products.length + ' fiche(s) exportée(s) dans un PDF ' + paperFormat.value + '.');
     } catch (error) {
       console.error('TechSheet - erreur PDF :', error);
       setStatus('La création du PDF a échoué. Rechargez la page et réessayez.', true);
@@ -592,9 +656,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   input.addEventListener('input', updateCount);
+  paperFormat.addEventListener('change', updateFormatPresentation);
   generateBtn.addEventListener('click', addProducts);
   downloadBtn.addEventListener('click', downloadPdf);
   updateCount();
   renderProducts();
+  updateFormatPresentation();
   setStatus('Application prête. Saisissez un EAN-13 puis cliquez sur « Préparer les fiches ».');
 });
