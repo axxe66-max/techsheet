@@ -288,7 +288,7 @@ function parseLeclercProductPage(html, ean, productTitle = "") {
   const warrantyPair = normalizedPairs.find(pair => pair.key.includes("garantie"));
   if (warrantyPair) warranty = warrantyPair.value;
 
-  const tvCategory = /\\b(tv|tele|téléviseur|television)\\b/i.test(productTitle);
+  const tvCategory = /\b(tv|tele|téléviseur|television)\b/i.test(productTitle);
   if (tvCategory) {
     add("Taille écran", find(/taille.*(ecran|pouces)|diagonale/));
     add("Technologie", find(/technologie hd|type de television|technologie de dalle|type d'ecran/));
