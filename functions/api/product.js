@@ -37,7 +37,7 @@ function json(data, status = 200, maxAge = 3600) {
 }
 
 function isValidEan13(code) {
-  if (!/^\\d{13}$/.test(code)) return false;
+  if (!/^\d{13}$/.test(code)) return false;
   const sum = code.slice(0, 12).split("").reduce((total, digit, index) => {
     return total + Number(digit) * (index % 2 === 0 ? 1 : 3);
   }, 0);
