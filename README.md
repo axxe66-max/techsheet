@@ -221,3 +221,4 @@ Implementation note: the current fixed templates are enforced by the API mapping
 - The TV mapper recognises common E.Leclerc labels including screen size, technology HD, compatible HDR, refresh rate, total audio power, Smart TV, Wi-Fi, Bluetooth, CI+ and tuner data; it also uses the product description for HDR/audio/OS detail.
 - Added a verified regression record for TCL 65QLED810L, EAN 5901292531300, based on the E.Leclerc product page and TCL product-family documentation.
 - The D1 schema threshold was bumped to v25 to bypass previous incomplete cached mappings.
+- TV canonical slots (`Fluidité / HDR` and `Smart TV / système`) now survive the second normalization pass; the enrichment notice counts genuinely populated fields instead of six fixed placeholders. Schema v26.
