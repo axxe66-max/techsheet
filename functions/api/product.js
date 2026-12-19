@@ -226,7 +226,7 @@ function leclercHtmlLines(html) {
     .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
     .replace(/<!--[\s\S]*?-->/g, " ")
     .replace(/<(?:br|hr)\b[^>]*>/gi, "\n")
-    .replace(/<\/(?:div|p|li|tr|td|th|dt|dd|h[1-6]|section|article|ul|ol|table|main|header|footer)\s*>/gi, "\n")
+    .replace(/<\/(?:div|p|li|tr|td|th|dt|dd|span|strong|label|h[1-6]|section|article|ul|ol|table|main|header|footer)\s*>/gi, "\n")
     .replace(/<[^>]+>/g, " "))
     .split(/\n+/)
     .map(line => line.replace(/\s+/g, " ").trim())
@@ -291,13 +291,18 @@ function parseLeclercProductPage(html, ean, productTitle = "") {
   const tvCategory = /\b(tv|tele|téléviseur|television)\b/i.test(productTitle);
   if (tvCategory) {
     add("Taille écran", find(/taille.*(ecran|pouces)|diagonale/));
-    add("Technologie", find(/technologie hd|type de television|technologie de dalle|type d'ecran/));
+    add("Technologie", find(/type de television|technologie de dalle|type d'ecran/));
     add("Résolution", find(/resolution native|resolution|definition/));
     add("Fluidité", find(/frequence de rafraichissement|frequence native|frequence/));
     add("Smart TV", find(/smart tv|systeme d'exploitation/));
     add("HDR", find(/compatible hdr|hdr/));
     add("Audio", find(/puissance totale|puissance son|nombre de haut-parleurs|dolby atmos/));
-    add("Connectique", find(/connectivite sans fil|wifi|bluetooth|nombre entrees hdmi|prises hdmi/));
+    const wifi = find(/connectivite sans fil|wifi/);
+    const bluetooth = find(/bluetooth/);
+    const hdmi = find(/nombre.*hdmi|prises hdmi/);
+    const connection = [wifi && ("Wi-Fi : " + wifi.value), bluetooth && ("Bluetooth : " + bluetooth.value), hdmi && (hdmi.value + " HDMI")]
+      .filter(Boolean).join(" ; ");
+    if (connection) add("Connectique", { value: connection });
     add("Réparabilité", find(/indice de reparabilite/));
     add("Classe énergétique", find(/classe d'efficacite energetique|classe energetique/));
   } else {
