@@ -88,3 +88,36 @@ Après avoir configuré le binding `TECHSHEET_DB` et déployé le projet, ouvrir
 `https://techsheet.pages.dev/api/health`
 
 La réponse doit indiquer `"ok": true`, `"d1Configured": true` et `"tablesAccessible": true`. Ce point de contrôle ne renvoie aucune donnée produit, seulement l'état des deux tables et leurs compteurs.
+
+
+## Photo, énergie, réparabilité et durabilité sur les fiches A6
+
+Les champs suivants sont facultatifs dans le modèle produit et sont imprimés seulement lorsqu'une valeur source est disponible :
+
+- Photo produit (\`image\`) : le site E.Leclerc est la source prioritaire. La fiche récupère l'image principale depuis les données produit ou les métadonnées de la page. Pour le PDF, \`/api/image\` sert de proxy sécurisé aux domaines d'images E.Leclerc/Filerobot et aux domaines fabricants autorisés.
+- Classe énergétique A-G (\`energyClass\`) et consommation (\`energyConsumption\`).
+- Indice français de réparabilité sur 10 (\`repairabilityIndex\`).
+- Indice français de durabilité sur 10 (\`durabilityIndex\`).
+- Classe européenne de réparabilité A-E (\`repairabilityClass\`) pour les catégories dont l'étiquette énergie européenne comporte cette information.
+- Disponibilité des pièces détachées (\`sparePartsDuration\`).
+- Lien vers l'étiquette énergie (\`energyLabelUrl\`).
+
+Les champs sont également modifiables manuellement dans l'interface lorsqu'une source fiable les fournit, et les liens de provenance restent visibles.
+
+## Règles d'affichage : ne pas appliquer un indice à tous les produits
+
+Les obligations dépendent de la famille et de la réglementation applicable au modèle :
+
+- **Indice français de durabilité /10** : téléviseurs depuis le 8 janvier 2025 et lave-linge depuis le 8 avril 2025. Il remplace l'indice de réparabilité français pour ces familles.
+- **Indice français de réparabilité /10** : ordinateurs portables, tondeuses à gazon électriques, lave-vaisselle, aspirateurs et nettoyeurs haute-pression.
+- **Smartphones et tablettes** : l'étiquette énergie européenne applicable depuis le 20 juin 2025 comporte une classe européenne de réparabilité A-E. L'ancien affichage français de l'indice de réparabilité des téléphones mobiles a été abrogé en juillet 2025.
+- **Classe énergétique** : uniquement les catégories couvertes par l'étiquetage énergétique européen (par exemple téléviseurs/écrans, réfrigérateurs, lave-linge, lave-vaisselle, sèche-linge, smartphones/tablettes et sources lumineuses). Elle ne concerne pas automatiquement tous les produits électriques ou électroniques.
+
+Sources réglementaires à maintenir à jour :
+- Ministère de la Transition écologique - indice de réparabilité : https://www.ecologie.gouv.fr/politiques-publiques/indice-reparabilite
+- Ministère de la Transition écologique - indice de durabilité : https://www.ecologie.gouv.fr/politiques-publiques/indice-durabilite
+- Commission européenne - catégories d'étiquetage énergétique : https://energy-efficient-products.ec.europa.eu/product-list_en
+- Commission européenne - classe de réparabilité dans EPREL : https://energy-efficient-products.ec.europa.eu/news/repairability-information-eprel-which-information-can-you-find-2026-12-01_en
+- Légifrance - abrogation de l'ancien indice français des smartphones : https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000051849718
+
+Le PDF ne calcule jamais un indice ou une classe réglementaire : il restitue uniquement une donnée fournie par E.Leclerc, le fabricant ou une source officielle identifiée. Une valeur manquante reste absente de la fiche jusqu'à vérification.
