@@ -2,7 +2,7 @@ const VERIFIED_PRODUCTS = {
 
   "0199274055424": {
     ean: "0199274055424",
-    schemaVersion: 12,
+    schemaVersion: 13,
     found: true,
     name: "IdeaPad Slim 3 15AMN8 15,6 pouces",
     brand: "Lenovo",
@@ -36,7 +36,7 @@ const VERIFIED_PRODUCTS = {
 
   "8806097855040": {
     ean: "8806097855040",
-    schemaVersion: 12,
+    schemaVersion: 13,
     found: true,
     name: "Galaxy Tab A11+ 128 Go Wi-Fi Gris Anthracite",
     brand: "Samsung",
@@ -68,7 +68,7 @@ const VERIFIED_PRODUCTS = {
 
   "6939093020425": {
     ean: "6939093020425",
-    schemaVersion: 12,
+    schemaVersion: 13,
     found: true,
     name: "Redmi Note 17 5G 256 Go Noir",
     brand: "Xiaomi",
@@ -100,7 +100,7 @@ const VERIFIED_PRODUCTS = {
   },
   "8806097642671": {
     ean: "8806097642671",
-    schemaVersion: 12,
+    schemaVersion: 13,
     found: true,
     name: "Samsung Galaxy A17 5G noir 128 Go",
     brand: "Samsung",
@@ -134,7 +134,7 @@ const VERIFIED_PRODUCTS = {
 
   "8718863051726": {
     ean: "8718863051726",
-    schemaVersion: 12,
+    schemaVersion: 13,
     found: true,
     name: "TV PHILIPS Ambilight 139 cm 4K 55PUS8001 HDR10+ Dolby Atmos et DTS:X",
     brand: "Philips",
@@ -167,7 +167,7 @@ const VERIFIED_PRODUCTS = {
 
   "6942351429359": {
     ean: "6942351429359",
-    schemaVersion: 12,
+    schemaVersion: 13,
     found: true,
     name: "Hisense SMART TV Full HD 40A4S 40 pouces",
     brand: "Hisense",
@@ -200,7 +200,7 @@ const VERIFIED_PRODUCTS = {
   },
   "8806094908114": {
     ean: "8806094908114",
-    schemaVersion: 12,
+    schemaVersion: 13,
     found: true,
     name: "Samsung TQ65Q80CAT 65 pouces QLED 4K UHD",
     brand: "Samsung",
@@ -230,7 +230,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Classe énergétique G, consommation SDR/HDR et indice de réparabilité repris de la fiche E.Leclerc et de l'étiquette énergie Samsung. Indice de durabilité non indiqué pour cette référence."
   },
   "8806097322672": {
-    ean: "8806097322672", schemaVersion: 12, found: true,
+    ean: "8806097322672", schemaVersion: 13, found: true,
     name: "Samsung The Frame TV 65 pouces QLED 4K (2025)",
     brand: "Samsung", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -248,7 +248,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Caractéristiques reprises en priorité de la fiche E.Leclerc et complétées avec la documentation fabricant."
   },
   "8806099121037": {
-    ean: "8806099121037", schemaVersion: 12, found: true,
+    ean: "8806099121037", schemaVersion: 13, found: true,
     name: "Samsung Neo QLED 65 pouces 4K QN72H (2026)",
     brand: "Samsung", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -266,7 +266,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Caractéristiques recoupées avec la documentation fabricant. Vérifiez la référence exacte avant impression."
   },
   "6942351431710": {
-    ean: "6942351431710", schemaVersion: 12, found: true,
+    ean: "6942351431710", schemaVersion: 13, found: true,
     name: "Hisense 65E7S - TV QLED 4K UHD 65 pouces",
     brand: "Hisense", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -284,24 +284,7 @@ const VERIFIED_PRODUCTS = {
     ],
     notice: "Caractéristiques recoupées avec la documentation fabricant."
   },
-  "8806099121037": {
-    ean: "8806099121037", found: true,
-    name: "Samsung Neo QLED 65 pouces 4K QN72H (2026)",
-    brand: "Samsung", category: "Téléviseur", family: "multimedia",
-    warranty: "2 ans", image: "",
-    specs: [
-      { label: "Écran", value: "65 pouces (163 cm), Neo QLED" },
-      { label: "Image", value: "4K UHD 3840 × 2160, Quantum Mini LED et Quantum Dot" },
-      { label: "Fluidité", value: "50 Hz natif, DLG 120 Hz" },
-      { label: "Processeur", value: "NQ4 AI" },
-      { label: "Smart TV", value: "Tizen, Samsung Vision AI" },
-      { label: "Connectivité", value: "3 HDMI, 2 USB-A, Wi-Fi 5, Bluetooth 5.3" }
-    ],
-    sources: [
-      { label: "Samsung - fiche officielle", url: "https://www.samsung.com/fr/tvs/qled-tv/qn72h-65-inch-neo-qled-4k-mini-led-smart-tv-tq65qn72hauxxc/" }
-    ],
-    notice: "Caractéristiques recoupées avec la documentation fabricant."
-  }
+  
 };
 
 function json(data, status = 200, maxAge = 3600) {
@@ -335,11 +318,29 @@ function firstText(...values) {
 }
 
 function familyFrom(text) {
-  const value = (text || "").toLowerCase();
-  if (/télé|tv|smartphone|tablette|tablettes|tablet|ipad|galaxy\s*tab|\btab\s*a\d|ordinateur|pc|audio|multim.dia|console|écran/.test(value)) return "multimedia";
-  if (/jardin|piscine|barbecue|chauffage|ventilat|noël|été/.test(value)) return "bazar-saisonnier";
-  if (/livre|musique|dvd|papeterie|jeu de société/.test(value)) return "culture";
-  if (/maison|cuisine|rangement|outil|bricolage/.test(value)) return "bazar-permanent";
+  const value = normalizeTechLabel(text)
+    .replace(/[^a-z0-9]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  // Consumer electronics and IT: keep tokens explicit to avoid incidental matches.
+  if (/\b(tv|tele|televiseur|television|smartphone|telephone mobile|telephone portable|iphone|galaxy|redmi|xiaomi|tablette|tablettes|tablet|ipad|pad|ordinateur|pc|informatique|laptop|notebook|chromebook|audio|casque|ecouteurs?|enceinte|barre de son|console|moniteur|ecran|imprimante|appareil photo|camera|drone|gaming|multimedia)\b/.test(value)) {
+    return "multimedia";
+  }
+
+  // Culture, games and stationery must be checked before seasonal keywords.
+  if (/\b(livre|livres|roman|romans|musique|cd|dvd|blu ray|papeterie|jeu de societe|jeux de societe|jouet|jouets|puzzle|puzzles|lego|figurine|figurines|loisirs creatifs|instrument de musique)\b/.test(value)) {
+    return "culture";
+  }
+
+  if (/\b(jardin|piscine|barbecue|plancha|brasero|chauffage|radiateur|ventilateur|climatiseur|brumisateur|noel|ete|camping|parasol|pergola|tondeuse|mobilier de jardin|glaciere|ski|sports d hiver)\b/.test(value)) {
+    return "bazar-saisonnier";
+  }
+
+  if (/\b(maison|cuisine|electromenager|aspirateur|lave linge|lave vaisselle|refrigerateur|frigo|congelateur|four|micro onde|robot de cuisine|machine a cafe|cafetiere|bouilloire|grille pain|rangement|outil|outillage|bricolage|perceuse|visseuse|eclairage|lampe|ampoule|decoration|nettoyeur|fer a repasser|repassage|couture|ustensile)\b/.test(value)) {
+    return "bazar-permanent";
+  }
+
   return "autre";
 }
 
@@ -364,6 +365,17 @@ function cleanProductTitle(title, brand = "", category = "") {
     const resolution = original.match(/\b(4K|8K|Full HD|HD)\b/i);
     const parts = [type && type[1].toUpperCase(), resolution && resolution[1], model && model[1].toUpperCase()].filter(Boolean);
     if (parts.length >= 2) return parts.join(" ");
+  }
+
+  if (/tablette|tablet|ipad|galaxy\s*tab|xiaomi\s*pad|redmi\s*pad|oneplus\s*pad|honor\s*pad|matepad|lenovo\s*tab/.test(kind)) {
+    let short = original.replace(/^(?:tablette|tablet)\s+/i, "").trim();
+    if (brand) {
+      const brandPosition = short.toLowerCase().indexOf(brand.toLowerCase());
+      if (brandPosition >= 0) short = (short.slice(0, brandPosition) + short.slice(brandPosition + brand.length)).trim();
+    }
+    const model = short.match(/\b(?:Galaxy\s+Tab|Redmi\s+Pad|Xiaomi\s+Pad|OnePlus\s+Pad|Honor\s+Pad|MatePad|iPad)\s*[A-Z0-9+ -]{1,24}/i);
+    if (model) short = model[0].replace(/\s+/g, " ").trim();
+    return short.length > 58 ? short.slice(0, 55).trim() + "..." : short;
   }
 
   if (/smartphone|telephone mobile|iphone|galaxy|redmi|xiaomi/.test(kind)) {
@@ -440,9 +452,12 @@ function mapTechnicalSpecs(candidates, productTitle = "", category = "") {
   };
 
   const isTV = /\b(tv|tele|televiseur|television|smart tv)\b/.test(kind);
-  const isLaptop = /ordinateur portable|pc portable|laptop|macbook|notebook/.test(kind);
-  const isTablet = /tablette|tablettes|tablet|ipad|galaxy\s*tab|\btab\s*a\d/.test(kind);
-  const isPhone = !isTablet && /smartphone|telephone mobile|iphone|galaxy|redmi|xiaomi/.test(kind);
+  const isDesktop = /pc de bureau|ordinateur de bureau|ordinateur fixe|tour pc|mini pc|desktop|all in one|tout en un/.test(kind);
+  const isLaptop = !isDesktop && /ordinateur portable|pc portable|laptop|macbook|notebook|chromebook/.test(kind);
+  const isTablet = /tablette|tablettes|tablet|ipad|galaxy\s*tab|\btab\s*[a-z0-9]|xiaomi\s*pad|redmi\s*pad|oneplus\s*pad|honor\s*pad|huawei\s*matepad|matepad|lenovo\s*tab|amazon\s*fire\s*(?:hd\s*)?(?:tablet|tab)/.test(kind);
+  const isPhone = !isTablet && /smartphone|telephone mobile|telephone portable|\biphone\b|\bgalaxy\b|\bredmi\b|\bxiaomi\b|\bpixel\b|\boneplus\b/.test(kind);
+  const isMonitor = !isTV && /moniteur|monitor|ecran pc|ecran ordinateur|ecran informatique/.test(kind);
+  const isAudio = /casque|ecouteur|enceinte|barre de son|soundbar|haut parleur|speaker|micro casque|earbuds|headphones/.test(kind);
 
   // Standard smartphone template: always the same six selling criteria, in the same order.
   if (isPhone) {
@@ -639,6 +654,52 @@ function mapTechnicalSpecs(candidates, productTitle = "", category = "") {
     );
   }
 
+  // Standard desktop-computer template.
+  if (isDesktop) {
+    const format = pick(/^format$/, /^type de pc$/, /^type d ordinateur$/, /^type de boitier$/);
+    const processor = pick(/^processeur$/, /^modele du processeur$/, /^modele processeur$/, /^processor model$/);
+    const ram = pick(/^memoire vive$/, /^memoire vive ram$/, /^ram$/);
+    const storage = pick(/^stockage$/, /^capacite de stockage$/, /^capacite ssd$/, /^disque dur$/, /^ssd$/);
+    const graphics = pick(/^graphismes$/, /^carte graphique$/, /^gpu$/, /^processeur graphique$/);
+    const system = pick(/^systeme d exploitation$/, /^systeme connectivite$/, /^connectivite$/, /^os$/);
+    return slot(
+      ["Format", "Processeur", "Mémoire vive", "Stockage", "Graphismes", "Système / connectivité"],
+      [format, processor, ram ? withUnit(ram, "Go") : "", storage, graphics, system]
+    );
+  }
+
+  // Standard monitor template.
+  if (isMonitor) {
+    const screenSize = pick(/^taille ecran$/, /^taille de l ecran en pouces$/, /^diagonale$/);
+    const technology = pick(/^technologie$/, /^type de dalle$/, /^technologie ecran$/);
+    const screen = [technology, screenSize ? withUnit(screenSize, "pouces") : ""].filter(Boolean).join(" ; ");
+    const resolution = pick(/^resolution$/, /^resolution native$/, /^resolution ecran$/);
+    const refresh = pick(/^frequence$/, /^frequence native$/, /^taux de rafraichissement$/);
+    const response = pick(/^temps de reponse$/, /^response time$/);
+    const image = [refresh ? withUnit(refresh, "Hz") : "", response ? withUnit(response, "ms") : ""].filter(Boolean).join(" ; ");
+    const imageQuality = pick(/^hdr$/, /^luminosite$/, /^contraste$/, /^luminosite hdr$/);
+    const connections = pick(/^connectique$/, /^connectivite$/, /^ports$/);
+    const ergonomics = pick(/^reglages du pied$/, /^ergonomie$/, /^haut parleurs$/, /^audio$/);
+    return slot(
+      ["Écran", "Résolution", "Fluidité / temps de réponse", "HDR / luminosité", "Connectique", "Ergonomie / audio"],
+      [screen, resolution, image, imageQuality, connections, ergonomics]
+    );
+  }
+
+  // Standard audio-product template for headphones, earbuds, speakers and soundbars.
+  if (isAudio) {
+    const type = pick(/^type$/, /^format$/, /^type de produit$/);
+    const sound = pick(/^audio$/, /^puissance audio$/, /^puissance sonore$/, /^haut parleurs$/, /^transducteurs$/, /^diametre des haut parleurs$/);
+    const noise = pick(/^reduction de bruit active$/, /^reduction du bruit$/, /^reduction de bruit$/, /^microphone$/, /^micro$/);
+    const battery = pick(/^autonomie$/, /^autonomie batterie$/, /^capacite batterie$/, /^batterie$/);
+    const connections = pick(/^connectivite$/, /^norme bluetooth$/, /^bluetooth$/, /^wifi$/, /^connectique$/, /^usb$/);
+    const resistance = pick(/^indice de protection$/, /^etancheite$/, /^resistance a l eau$/, /^compatibilite$/, /^compatible avec$/);
+    return slot(
+      ["Type / format", "Son", "Réduction du bruit / micro", "Autonomie / recharge", "Connectivité", "Résistance / compatibilité"],
+      [type, sound, noise, battery, connections, resistance]
+    );
+  }
+
   // Standard television template.
   if (isTV) {
     const screenExisting = pick(/^ecran$/);
@@ -646,7 +707,7 @@ function mapTechnicalSpecs(candidates, productTitle = "", category = "") {
     const technology = pick(/^technologie$/, /^technologie ecran$/, /^type de dalle$/);
     const screen = screenExisting || [technology, diagonal ? withUnit(diagonal, "pouces") : ""].filter(Boolean).join(" ; ");
     const resolution = pick(/^resolution$/, /^definition$/, /^image$/, /^resolution native$/);
-    const motion = pick(/^fluidite hdr$/, /^fluidite$/, /^frequence$/, /^frequence native$/);
+    const motion = pick(/^fluidite hdr$/, /^fluidite$/, /^frequence$/, /^frequence native$/, /^jeu video$/, /^fluidite jeux?$/);
     const hdr = pick(/^hdr$/, /^formats hdr$/);
     const motionHdr = motion && hdr ? motion + " ; " + hdr : (motion || hdr);
     const smart = pick(/^smart tv$/, /^systeme smart tv$/, /^systeme d exploitation$/, /^os$/);
@@ -856,7 +917,7 @@ function makeLeclercProduct(raw, ean) {
 
   return {
     ean,
-    schemaVersion: 12,
+    schemaVersion: 13,
     found: true,
     name: cleanTitle || title,
     brand,
@@ -1064,7 +1125,7 @@ function parsePagePairs(lines, start = 0, end = lines.length) {
       const key = normalizeTechLabel(line);
       const next = String(lines[i + 1] || "").trim();
       const likelyLabel =
-        /^(taille|technologie|type|resolution|frequence|smart tv|systeme|compatible hdr|hdr|nombre|puissance|connectivite|wifi|wi fi|bluetooth|hdmi|usb|ethernet|audio|marque|modele|reference|classe|consommation|indice|disponibilite|garantie|pieces detachees)/.test(key);
+        /^(taille|technologie|type|resolution|frequence|smart tv|systeme|compatible hdr|hdr|nombre|puissance|processeur|processor|memoire|ram|stockage|ssd|disque dur|capacite|appareil photo|appareils photo|camera|batterie|autonomie|graphique|gpu|carte|connectivite|wifi|wi fi|bluetooth|hdmi|usb|ethernet|audio|marque|modele|reference|classe|consommation|indice|disponibilite|garantie|pieces detachees|format|poids|dimensions|compatibilite)/.test(key);
       if (likelyLabel) add(line, next);
     }
   }
@@ -1270,7 +1331,7 @@ function mapDatakick(item, ean) {
     if (typeof feature === "string") add("Détail", feature);
   });
   return {
-    ean, schemaVersion: 12, found: true, name,
+    ean, schemaVersion: 13, found: true, name,
     brand: firstText(item.brand_name, item.brand, item.manufacturer),
     category: "", family: "autre", warranty: "", sparePartsDuration: "",
     image: imageCandidate(item.images || item.image || item.thumbnail),
@@ -1331,7 +1392,7 @@ async function storeProduct(db, product, source) {
 function withCatalogStatus(product, catalogStatus) {
   return {
     ...product,
-    apiRelease: "2026-12-19-pc-portable-template-fix-v12",
+    apiRelease: "2026-12-19-catalogue-audit-fix-v13",
     catalog: catalogStatus
   };
 }
@@ -1369,7 +1430,7 @@ export async function onRequestGet({ request, env }) {
       staleCacheCleared = true;
     }
     return json({
-      apiRelease: "2026-12-19-pc-portable-template-fix-v12",
+      apiRelease: "2026-12-19-catalogue-audit-fix-v13",
       mapperAvailable: typeof makeLeclercProduct === "function",
       requestedEan: ean,
       curatedRecord: Boolean(VERIFIED_PRODUCTS[ean]),
@@ -1388,7 +1449,7 @@ export async function onRequestGet({ request, env }) {
   if (verified) {
     const normalizedVerified = {
       ...verified,
-      schemaVersion: 12,
+      schemaVersion: 13,
       specs: canonicalizeProductSpecs(verified.specs, verified.name, verified.category)
     };
     const catalogStatus = await storeProduct(db, normalizedVerified, "catalogue-vérifié");
@@ -1399,7 +1460,7 @@ export async function onRequestGet({ request, env }) {
   if (db) {
     try {
       const cachedProduct = await readCachedProduct(db, ean);
-      if (cachedProduct && cachedProduct.schemaVersion >= 12 &&
+      if (cachedProduct && cachedProduct.schemaVersion >= 13 &&
           meaningfulSpecCount(cachedProduct.specs) >= 3) {
         return json(cachedProduct, 200, 86400);
       }
@@ -1419,7 +1480,7 @@ export async function onRequestGet({ request, env }) {
       if (transientCachedFailure) {
         await db.prepare("DELETE FROM lookup_cache WHERE ean = ?").bind(ean).run();
       } else if (cachedLookup && (cachedLookup.status !== 200 ||
-          (cachedLookup.data && cachedLookup.data.schemaVersion >= 12 &&
+          (cachedLookup.data && cachedLookup.data.schemaVersion >= 13 &&
            meaningfulSpecCount(cachedLookup.data.specs) >= 3))) {
         return json(cachedLookup.data, cachedLookup.status, 300);
       }
@@ -1471,5 +1532,5 @@ export async function onRequestGet({ request, env }) {
     try { await storeLookup(db, ean, failure, 404, 900); }
     catch (error) { console.error("D1 lookup cache write failed:", error); }
   }
-  return json({ ...failure, apiRelease: "2026-12-19-pc-portable-template-fix-v12" }, transientFailure ? 503 : 404, 0);
+  return json({ ...failure, apiRelease: "2026-12-19-catalogue-audit-fix-v13" }, transientFailure ? 503 : 404, 0);
 }
