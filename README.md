@@ -226,3 +226,5 @@ Implementation note: the current fixed templates are enforced by the API mapping
 - TV description parsing now keeps the screen technology, detailed HDR formats and audio features in their correct separate slots. Tuner data is cleaned before being added to Connectique. Schema v27.
 
 - French accented words such as `Résolution` and `Taux de rafraîchissement` are now respected as boundaries when splitting E.Leclerc descriptions. This prevents screen and audio text from swallowing the next characteristic. Schema v28.
+
+- Dynamic E.Leclerc products now trigger page enrichment when fewer than 5 of 6 technical slots are populated; the JS-rendered browser fallback also runs until at least 5 slots are filled. This trades more Piloterr credits for fewer incomplete product sheets. Crawler cost is 1 credit and browser rendering is 2 credits per successful request according to Piloterr documentation. Schema v29.
