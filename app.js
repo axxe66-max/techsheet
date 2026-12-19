@@ -665,10 +665,15 @@ document.addEventListener('DOMContentLoaded', () => {
         setStatus('Ajoutez au moins une fiche avant de télécharger le PDF.', true);
         return;
       }
-      const productsWithoutSpecs = products.filter(product => parseSpecs(product.specs).length === 0);
+      const productsWithoutSpecs = products.filter(product => {
+        const filledSpecs = parseSpecs(product.specs).filter(spec =>
+          spec.value && !/^à compléter$|^non communiqué$/i.test(spec.value.trim())
+        );
+        return filledSpecs.length === 0;
+      });
       if (productsWithoutSpecs.length) {
         const codes = productsWithoutSpecs.map(product => product.ean).join(', ');
-        setStatus('Fiche(s) sans caractéristiques : ' + codes + '. Complétez au moins une caractéristique avant l’export.', true);
+        setStatus('Fiche(s) sans caractéristiques : ' + codes + '. Renseignez au moins une caractéristique avant l’export.', true);
         return;
       }
       if (!window.jspdf || !window.jspdf.jsPDF || !window.JsBarcode) {
