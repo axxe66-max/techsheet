@@ -11,7 +11,12 @@ function allowedImageHost(host) {
     value === "hisense.com" ||
     value.endsWith(".hisense.com") ||
     value === "apple.com" ||
-    value.endsWith(".apple.com");
+    value.endsWith(".apple.com") ||
+    value === "cdn.simpleicons.org" ||
+    value === "www.google.com" ||
+    value === "google.com" ||
+    value === "gstatic.com" ||
+    value.endsWith(".gstatic.com");
 }
 
 export async function onRequestGet({ request }) {
@@ -41,8 +46,11 @@ export async function onRequestGet({ request }) {
 
     const upstreamType = (upstream.headers.get("content-type") || "").split(";")[0].toLowerCase();
     const type = upstreamType === "image/pjpeg" ? "image/jpeg" : upstreamType;
-    if (!["image/jpeg", "image/png", "image/webp"].includes(type)) {
-      return new Response("Le contenu récupéré n'est pas une image.", { status: 415 });
+    if (
+      !["image/jpeg", "image/png", "image/webp", "image/svg+xml"].includes(type) ||
+      (type === "image/svg+xml" && finalUrl.hostname !== "cdn.simpleicons.org")
+    ) {
+      return new Response("Le contenu récupéré n'est pas une image autorisée.", { status: 415 });
     }
 
     const buffer = await upstream.arrayBuffer();
