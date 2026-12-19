@@ -94,3 +94,49 @@ footer{display:flex;justify-content:space-between;color:#748297;font-size:11px}
 .product-card label { line-height: 1.3; }
 .source-links { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; }
 .source-links a { overflow-wrap: anywhere; }
+
+
+/* Choix du format papier et corrections manuelles */
+.format-controls {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 14px;
+  margin: -12px 0 18px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fbfcfe;
+}
+.format-controls > div { min-width: 150px; flex: 0 0 52%; }
+.format-controls label { margin: 0 0 6px; font-size: 10px; }
+.format-controls select {
+  width: 100%;
+  height: 36px;
+  padding: 7px 10px;
+  border: 1px solid #dce4ee;
+  border-radius: 7px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 12px;
+}
+.format-controls p {
+  margin: 0 0 2px;
+  color: #8190a3;
+  font-size: 10px;
+  line-height: 1.4;
+}
+.edit-note {
+  margin: 12px 0 7px;
+  color: #59718c;
+  font-size: 10px;
+  line-height: 1.45;
+  background: #f2f6fb;
+  border-left: 3px solid #6f91b8;
+  border-radius: 4px;
+  padding: 8px 10px;
+}
+@media(max-width:420px) {
+  .format-controls { align-items: stretch; flex-direction: column; }
+  .format-controls > div { flex-basis: auto; }
+}
