@@ -140,3 +140,10 @@ Le PDF ne calcule jamais un indice ou une classe réglementaire : il restitue un
 - The title and photo area uses a tighter vertical layout, with the family/brand badges directly beneath.
 - Warranty text is wrapped inside a taller bordered card (up to three lines), preventing long legal wording from extending outside the page.
 - A5 and A4 export inherit the same improved layout proportionally.
+
+
+## Laptop titles and technical-field prioritization
+- The product headline is shortened to the actual model and screen size (for example, "MacBook Air 13,6 pouces"); brand and technical data are not repeated in the heading.
+- For laptops, TechSheet prioritizes screen size, native resolution, processor model/core count, RAM, SSD capacity, then system/connectivity or graphics.
+- Generic labels such as "Marque du processeur" and "Détail" are filtered from the six printed characteristic slots.
+- Product/D1 cache schema is versioned to force old, unstructured cards to be looked up again after this mapping change.
