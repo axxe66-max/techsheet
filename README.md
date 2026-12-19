@@ -48,11 +48,15 @@ Documentation officielle : https://developers.cloudflare.com/pages/functions/bin
 
 La clé n'est utilisée que côté serveur ; elle ne doit jamais être ajoutée aux fichiers publics du site.
 
-Documentation de l'API E.Leclerc Product : https://docs.piloterr.com/eleclerc-product
+À la première recherche d'un EAN inconnu, TechSheet effectue deux étapes Piloterr :
+- **E.Leclerc Product** : identifie le produit par EAN, renvoie son titre, sa marque, son image et le lien de la fiche. https://docs.piloterr.com/eleclerc-product
+- **Website Crawler** : récupère le HTML de la fiche E.Leclerc (paramètre `return_page_source=true`) afin d'en extraire les caractéristiques techniques. https://docs.piloterr.com/website-crawler
+
+L'endpoint Product seul ne restitue pas toutes les caractéristiques techniques dans son schéma documenté. Le Crawler constitue donc la deuxième étape nécessaire. Chaque appel réussi consomme des crédits Piloterr ; le catalogue D1 évite de répéter ces étapes pour les EAN déjà enregistrés.
 
 ## Coûts et limites à connaître
 
-- Piloterr facture 1 crédit par appel E.Leclerc Product. Le catalogue D1 évite de refaire cet appel pour les EAN déjà enregistrés. Les tarifs et quotas de crédits dépendent de l'offre Piloterr : https://docs.piloterr.com/billing/plans-and-pricing
+- Les appels Piloterr consomment des crédits selon l'endpoint et l'offre active. Vérifier la tarification du compte avant un traitement en volume : https://docs.piloterr.com/billing/plans-and-pricing
 - Cloudflare D1 offre sur le plan Workers Free 5 millions de lignes lues par jour, 100 000 lignes écrites par jour et 5 Go de stockage total. Ce sont des quotas d'usage de la base, distincts d'un plafond de recherches EAN : https://developers.cloudflare.com/d1/platform/pricing/
 - Datakick est un secours contributif, avec une couverture incomplète. Les données doivent être vérifiées avant impression.
 
