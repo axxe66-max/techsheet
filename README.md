@@ -224,3 +224,5 @@ Implementation note: the current fixed templates are enforced by the API mapping
 - TV canonical slots (`Fluidité / HDR` and `Smart TV / système`) now survive the second normalization pass; the enrichment notice counts genuinely populated fields instead of six fixed placeholders. Schema v26.
 
 - TV description parsing now keeps the screen technology, detailed HDR formats and audio features in their correct separate slots. Tuner data is cleaned before being added to Connectique. Schema v27.
+
+- French accented words such as `Résolution` and `Taux de rafraîchissement` are now respected as boundaries when splitting E.Leclerc descriptions. This prevents screen and audio text from swallowing the next characteristic. Schema v28.
