@@ -133,3 +133,10 @@ Le PDF ne calcule jamais un indice ou une classe réglementaire : il restitue un
 
 
 <!-- Cloudflare Pages redeploy trigger: verify API release 2026-12-19-makeleclercproduct-fix-2 at /api/health. -->
+
+
+## A6 PDF layout refinements
+- The product brand is editable in the product card and printed as a compact badge beside the product family.
+- The title and photo area uses a tighter vertical layout, with the family/brand badges directly beneath.
+- Warranty text is wrapped inside a taller bordered card (up to three lines), preventing long legal wording from extending outside the page.
+- A5 and A4 export inherit the same improved layout proportionally.
