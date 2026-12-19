@@ -1,7 +1,40 @@
 const VERIFIED_PRODUCTS = {
+
+  "8806097855040": {
+    ean: "8806097855040",
+    schemaVersion: 10,
+    found: true,
+    name: "Galaxy Tab A11+ 128 Go Wi-Fi Gris Anthracite",
+    brand: "Samsung",
+    category: "Tablette tactile",
+    family: "multimedia",
+    warranty: "2 ans",
+    sparePartsDuration: "7 ans",
+    image: "https://media.e.leclerc/8806097855040_1?fit=fit&fmt=webP&hei=450&op_sharpen=1&qlt=85&resmode=bilin&trim=0.5%2Cwhites&wid=450",
+    energyClass: "E",
+    energyConsumption: "",
+    energyLabelUrl: "",
+    repairabilityIndex: null,
+    durabilityIndex: null,
+    repairabilityClass: "",
+    specs: [
+      { label: "Écran", value: "TFT 11 pouces WUXGA (1920 × 1200 pixels), 90 Hz" },
+      { label: "Processeur", value: "MediaTek octa-core, jusqu'à 2,5 GHz" },
+      { label: "Mémoire / stockage", value: "6 Go RAM ; 128 Go ; microSD jusqu'à 2 To" },
+      { label: "Appareils photo", value: "Arrière 8 MP ; avant 5 MP" },
+      { label: "Batterie", value: "7 040 mAh ; charge jusqu'à 25 W ; jusqu'à 15 h de lecture vidéo" },
+      { label: "Connectivité", value: "Wi-Fi 5, Bluetooth 5.3, USB-C 2.0, GPS et prise jack 3,5 mm" }
+    ],
+    sources: [
+      { label: "E.Leclerc - fiche produit", url: "https://www.e.leclerc/fp/samsung-galaxy-tab-a11-128go-2025-wifi-gris-anthracite-8806097855040" },
+      { label: "Samsung France - fiche technique officielle", url: "https://www.samsung.com/fr/tablets/galaxy-tab-a/galaxy-tab-a11-plus-gray-128gb-wi-fi-sm-x230nzareub/" }
+    ],
+    notice: "Caractéristiques essentielles vérifiées sur E.Leclerc et Samsung. Classe énergétique E et disponibilité des pièces détachées 7 ans indiquées par E.Leclerc. Le modèle Wi-Fi n'intègre pas de connexion mobile."
+  },
+
   "6939093020425": {
     ean: "6939093020425",
-    schemaVersion: 9,
+    schemaVersion: 10,
     found: true,
     name: "Redmi Note 17 5G 256 Go Noir",
     brand: "Xiaomi",
@@ -33,7 +66,7 @@ const VERIFIED_PRODUCTS = {
   },
   "8806097642671": {
     ean: "8806097642671",
-    schemaVersion: 9,
+    schemaVersion: 10,
     found: true,
     name: "Samsung Galaxy A17 5G noir 128 Go",
     brand: "Samsung",
@@ -67,7 +100,7 @@ const VERIFIED_PRODUCTS = {
 
   "8718863051726": {
     ean: "8718863051726",
-    schemaVersion: 9,
+    schemaVersion: 10,
     found: true,
     name: "TV PHILIPS Ambilight 139 cm 4K 55PUS8001 HDR10+ Dolby Atmos et DTS:X",
     brand: "Philips",
@@ -100,7 +133,7 @@ const VERIFIED_PRODUCTS = {
 
   "6942351429359": {
     ean: "6942351429359",
-    schemaVersion: 9,
+    schemaVersion: 10,
     found: true,
     name: "Hisense SMART TV Full HD 40A4S 40 pouces",
     brand: "Hisense",
@@ -133,7 +166,7 @@ const VERIFIED_PRODUCTS = {
   },
   "8806094908114": {
     ean: "8806094908114",
-    schemaVersion: 9,
+    schemaVersion: 10,
     found: true,
     name: "Samsung TQ65Q80CAT 65 pouces QLED 4K UHD",
     brand: "Samsung",
@@ -163,7 +196,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Classe énergétique G, consommation SDR/HDR et indice de réparabilité repris de la fiche E.Leclerc et de l'étiquette énergie Samsung. Indice de durabilité non indiqué pour cette référence."
   },
   "8806097322672": {
-    ean: "8806097322672", schemaVersion: 9, found: true,
+    ean: "8806097322672", schemaVersion: 10, found: true,
     name: "Samsung The Frame TV 65 pouces QLED 4K (2025)",
     brand: "Samsung", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -181,7 +214,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Caractéristiques reprises en priorité de la fiche E.Leclerc et complétées avec la documentation fabricant."
   },
   "8806099121037": {
-    ean: "8806099121037", schemaVersion: 9, found: true,
+    ean: "8806099121037", schemaVersion: 10, found: true,
     name: "Samsung Neo QLED 65 pouces 4K QN72H (2026)",
     brand: "Samsung", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -199,7 +232,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Caractéristiques recoupées avec la documentation fabricant. Vérifiez la référence exacte avant impression."
   },
   "6942351431710": {
-    ean: "6942351431710", schemaVersion: 9, found: true,
+    ean: "6942351431710", schemaVersion: 10, found: true,
     name: "Hisense 65E7S - TV QLED 4K UHD 65 pouces",
     brand: "Hisense", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -269,7 +302,7 @@ function firstText(...values) {
 
 function familyFrom(text) {
   const value = (text || "").toLowerCase();
-  if (/télé|tv|smartphone|tablette|ordinateur|pc|audio|multim.dia|console|écran/.test(value)) return "multimedia";
+  if (/télé|tv|smartphone|tablette|tablettes|tablet|ipad|galaxy\s*tab|\btab\s*a\d|ordinateur|pc|audio|multim.dia|console|écran/.test(value)) return "multimedia";
   if (/jardin|piscine|barbecue|chauffage|ventilat|noël|été/.test(value)) return "bazar-saisonnier";
   if (/livre|musique|dvd|papeterie|jeu de société/.test(value)) return "culture";
   if (/maison|cuisine|rangement|outil|bricolage/.test(value)) return "bazar-permanent";
@@ -374,8 +407,8 @@ function mapTechnicalSpecs(candidates, productTitle = "", category = "") {
 
   const isTV = /\b(tv|tele|televiseur|television|smart tv)\b/.test(kind);
   const isLaptop = /ordinateur portable|laptop|macbook|notebook/.test(kind);
-  const isPhone = /smartphone|telephone mobile|iphone|galaxy|redmi|xiaomi/.test(kind);
-  const isTablet = /tablette|tablet|ipad/.test(kind);
+  const isTablet = /tablette|tablettes|tablet|ipad|galaxy\s*tab|\btab\s*a\d/.test(kind);
+  const isPhone = !isTablet && /smartphone|telephone mobile|iphone|galaxy|redmi|xiaomi/.test(kind);
 
   // Standard smartphone template: always the same six selling criteria, in the same order.
   if (isPhone) {
@@ -471,12 +504,82 @@ function mapTechnicalSpecs(candidates, productTitle = "", category = "") {
     );
   }
 
-  // Tablets keep the same customer-facing order, with tablet-specific labels.
+  // Standard tablet template: fixed order and tablet-specific aliases.
   if (isTablet) {
-    const tabletCandidates = mapTechnicalSpecs(candidates, title, "smartphone");
+    const screenExisting = pick(/^ecran$/);
+    const screenInches = pick(/^taille de l ecran pouces$/, /^taille ecran pouces$/, /^taille .*pouces$/);
+    const screenCm = pick(/^taille de l ecran cm$/, /^taille ecran cm$/);
+    const screenResolution = pick(/^resolution native$/, /^resolution ecran$/, /^resolution .*ecran$/);
+    const screenTechnology = pick(/^technologie ecran principal$/, /^technologie ecran$/, /^type ecran$/);
+    const refresh = pick(/^taux de rafraichissement$/, /^frequence ecran$/, /^frequence de rafraichissement$/);
+    let screenSize = screenInches ? withUnit(screenInches, "pouces") : "";
+    if (!screenSize && screenCm) {
+      const cm = Number(screenCm.replace(",", ".").match(/[0-9]+(?:\.[0-9]+)?/)?.[0]);
+      if (Number.isFinite(cm) && cm > 0) screenSize = (cm / 2.54).toFixed(2).replace(".", ",") + " pouces";
+    }
+    const screen = screenExisting || [
+      screenTechnology,
+      screenSize,
+      screenResolution,
+      refresh ? withUnit(refresh, "Hz") : ""
+    ].filter(Boolean).join(" ; ");
+
+    const processorExisting = pick(/^processeur$/);
+    const processorBrand = pick(/^marque du processeur$/, /^fabricant du processeur$/);
+    const processorModel = pick(/^modele du processeur$/, /^modele processeur$/, /^chipset$/);
+    const processorCores = pick(/^nombre de coeur s?$/, /^nombre de coeurs$/, /^nombre de coeurs cpu$/);
+    const processorSpeed = pick(/^frequence processeur(?: ghz)?$/, /^cadence du processeur$/, /^frequence cpu$/);
+    const processor = processorExisting || [
+      [processorBrand, processorModel].filter(Boolean).join(" "),
+      processorCores,
+      processorSpeed ? (processorSpeed.includes("GHz") ? processorSpeed : processorSpeed + " GHz") : ""
+    ].filter(Boolean).join(" ; ");
+
+    const memoryExisting = pick(/^memoire stockage$/, /^memoire vive stockage$/);
+    const ram = pick(/^memoire vive(?: ram)?$/, /^memoire go$/, /^ram$/);
+    const storage = pick(/^capacite de stockage$/, /^stockage interne$/, /^stockage go$/);
+    const expandableStorage = pick(/^stockage externe support$/, /^extension maximale carte memoire$/, /^capacite carte micro sd$/);
+    const memory = memoryExisting || [
+      ram ? withUnit(ram, "Go") + " RAM" : "",
+      storage ? withUnit(storage, "Go") : "",
+      expandableStorage
+    ].filter(Boolean).join(" ; ");
+
+    const photoExisting = pick(/^appareils photo$/, /^photo$/);
+    const rearCamera = pick(/^resolution camera arriere$/, /^resolution apn arriere$/, /^resolution appareil photo arriere$/, /^camera arriere$/);
+    const frontCamera = pick(/^resolution camera avant$/, /^resolution camera selfie$/, /^resolution appareil photo selfie$/, /^resolution apn avant$/, /^camera avant$/);
+    const photos = photoExisting || [
+      rearCamera ? "Arrière : " + rearCamera : "",
+      frontCamera ? "Avant : " + frontCamera : ""
+    ].filter(Boolean).join(" ; ");
+
+    const batteryExisting = pick(/^batterie$/);
+    const batteryCapacity = pick(/^capacite de la batterie$/, /^capacite batterie mah$/, /^battery capacity$/);
+    const videoRuntime = pick(/^autonomie en lecture video heures$/, /^duree lecture video$/, /^autonomie video$/);
+    const charging = pick(/^puissance maximale requise par l equipement radioelectrique w$/, /^puissance de charge$/, /^charge rapide$/);
+    const battery = batteryExisting || [
+      batteryCapacity ? withUnit(batteryCapacity, "mAh") : "",
+      charging ? (/\bw\b/i.test(charging) ? charging : charging + " W charge") : "",
+      videoRuntime ? (videoRuntime.toLowerCase().includes("h") ? videoRuntime : videoRuntime + " h vidéo") : ""
+    ].filter(Boolean).join(" ; ");
+
+    const connectivityExisting = pick(/^connectivite$/);
+    const wifi = pick(/^norme wi fi$/, /^norme wifi$/, /^wifi standard$/, /^wifi$/);
+    const bluetooth = pick(/^version bluetooth$/, /^norme bluetooth$/, /^bluetooth$/);
+    const usb = pick(/^version usb$/, /^type de connecteur usb$/, /^connectique usb$/);
+    const gps = pick(/^technologie de localisation$/, /^gps$/);
+    const audio = pick(/^son$/, /^prise audio$/, /^jack$/);
+    const connection = connectivityExisting || [
+      wifi ? (/^(oui|yes|true)$/i.test(wifi) ? "Wi-Fi" : (/^wi.?fi/i.test(wifi) ? wifi : "Wi-Fi " + wifi)) : "",
+      bluetooth ? (/^bluetooth/i.test(bluetooth) ? bluetooth : "Bluetooth " + bluetooth) : "",
+      usb ? (/^usb/i.test(usb) ? usb : "USB " + usb) : "",
+      gps,
+      audio
+    ].filter(Boolean).join(" ; ");
+
     return slot(
       ["Écran", "Processeur", "Mémoire / stockage", "Appareils photo", "Batterie", "Connectivité"],
-      tabletCandidates.map(item => item.value)
+      [screen, processor, memory, photos, battery, connection]
     );
   }
 
@@ -713,7 +816,7 @@ function makeLeclercProduct(raw, ean) {
 
   return {
     ean,
-    schemaVersion: 9,
+    schemaVersion: 10,
     found: true,
     name: cleanTitle || title,
     brand,
@@ -1127,7 +1230,7 @@ function mapDatakick(item, ean) {
     if (typeof feature === "string") add("Détail", feature);
   });
   return {
-    ean, schemaVersion: 9, found: true, name,
+    ean, schemaVersion: 10, found: true, name,
     brand: firstText(item.brand_name, item.brand, item.manufacturer),
     category: "", family: "autre", warranty: "", sparePartsDuration: "",
     image: imageCandidate(item.images || item.image || item.thumbnail),
@@ -1188,7 +1291,7 @@ async function storeProduct(db, product, source) {
 function withCatalogStatus(product, catalogStatus) {
   return {
     ...product,
-    apiRelease: "2026-12-19-fixed-product-templates-v9",
+    apiRelease: "2026-12-19-tablet-template-fix-v10",
     catalog: catalogStatus
   };
 }
@@ -1226,7 +1329,7 @@ export async function onRequestGet({ request, env }) {
       staleCacheCleared = true;
     }
     return json({
-      apiRelease: "2026-12-19-fixed-product-templates-v9",
+      apiRelease: "2026-12-19-tablet-template-fix-v10",
       mapperAvailable: typeof makeLeclercProduct === "function",
       requestedEan: ean,
       curatedRecord: Boolean(VERIFIED_PRODUCTS[ean]),
@@ -1245,7 +1348,7 @@ export async function onRequestGet({ request, env }) {
   if (verified) {
     const normalizedVerified = {
       ...verified,
-      schemaVersion: 9,
+      schemaVersion: 10,
       specs: canonicalizeProductSpecs(verified.specs, verified.name, verified.category)
     };
     const catalogStatus = await storeProduct(db, normalizedVerified, "catalogue-vérifié");
@@ -1256,7 +1359,7 @@ export async function onRequestGet({ request, env }) {
   if (db) {
     try {
       const cachedProduct = await readCachedProduct(db, ean);
-      if (cachedProduct && cachedProduct.schemaVersion >= 9 &&
+      if (cachedProduct && cachedProduct.schemaVersion >= 10 &&
           meaningfulSpecCount(cachedProduct.specs) >= 3) {
         return json(cachedProduct, 200, 86400);
       }
@@ -1276,7 +1379,7 @@ export async function onRequestGet({ request, env }) {
       if (transientCachedFailure) {
         await db.prepare("DELETE FROM lookup_cache WHERE ean = ?").bind(ean).run();
       } else if (cachedLookup && (cachedLookup.status !== 200 ||
-          (cachedLookup.data && cachedLookup.data.schemaVersion >= 9 &&
+          (cachedLookup.data && cachedLookup.data.schemaVersion >= 10 &&
            meaningfulSpecCount(cachedLookup.data.specs) >= 3))) {
         return json(cachedLookup.data, cachedLookup.status, 300);
       }
@@ -1328,5 +1431,5 @@ export async function onRequestGet({ request, env }) {
     try { await storeLookup(db, ean, failure, 404, 900); }
     catch (error) { console.error("D1 lookup cache write failed:", error); }
   }
-  return json({ ...failure, apiRelease: "2026-12-19-fixed-product-templates-v9" }, transientFailure ? 503 : 404, 0);
+  return json({ ...failure, apiRelease: "2026-12-19-tablet-template-fix-v10" }, transientFailure ? 503 : 404, 0);
 }
