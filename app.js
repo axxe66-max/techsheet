@@ -370,22 +370,40 @@ document.addEventListener('DOMContentLoaded', () => {
 
   async function loadProductImage(imageUrl) {
     if (!imageUrl) return null;
+    let objectUrl = '';
     try {
       const response = await fetch('/api/image?url=' + encodeURIComponent(imageUrl), { cache: 'force-cache' });
       if (!response.ok) return null;
       const blob = await response.blob();
-      const dataUrl = await new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = reject;
-        reader.readAsDataURL(blob);
+      objectUrl = URL.createObjectURL(blob);
+      const image = new Image();
+      const loaded = await new Promise((resolve, reject) => {
+        image.onload = () => resolve(true);
+        image.onerror = reject;
+        image.src = objectUrl;
       });
-      const type = blob.type.toLowerCase();
-      const format = type.includes('png') ? 'PNG' : type.includes('webp') ? 'WEBP' : 'JPEG';
-      return { data: dataUrl, format };
+      if (!loaded || !image.naturalWidth || !image.naturalHeight) return null;
+
+      // Convert all supported browser image types to PNG for reliable jsPDF embedding.
+      const canvas = document.createElement('canvas');
+      canvas.width = image.naturalWidth;
+      canvas.height = image.naturalHeight;
+      const context = canvas.getContext('2d');
+      if (!context) return null;
+      context.fillStyle = '#ffffff';
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(image, 0, 0);
+      return {
+        data: canvas.toDataURL('image/png'),
+        format: 'PNG',
+        width: canvas.width,
+        height: canvas.height
+      };
     } catch (error) {
       console.warn('Image produit non intégrée au PDF :', error);
       return null;
+    } finally {
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
     }
   }
 
@@ -421,7 +439,14 @@ document.addEventListener('DOMContentLoaded', () => {
     doc.roundedRect(photoX, photoY, photoW, photoH, 1.5, 1.5, 'FD');
     if (imageData) {
       try {
-        doc.addImage(imageData.data, imageData.format, photoX + 1, photoY + 1, photoW - 2, photoH - 2, undefined, 'FAST');
+        const maxImageW = photoW - 2;
+        const maxImageH = photoH - 2;
+        const ratio = Math.min(maxImageW / imageData.width, maxImageH / imageData.height);
+        const drawW = imageData.width * ratio;
+        const drawH = imageData.height * ratio;
+        const drawX = photoX + (photoW - drawW) / 2;
+        const drawY = photoY + (photoH - drawH) / 2;
+        doc.addImage(imageData.data, imageData.format, drawX, drawY, drawW, drawH, undefined, 'FAST');
       } catch (error) {
         doc.setTextColor(130, 144, 161);
         doc.setFont('helvetica', 'normal');
