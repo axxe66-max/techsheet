@@ -128,7 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const specLabel = document.createElement('label');
       specLabel.textContent = 'CARACTÉRISTIQUES (UNE PAR LIGNE)';
       const specArea = document.createElement('textarea');
-      specArea.placeholder = 'Ex. : Puissance : 1 200 W\\nConnectivité : Bluetooth\\nCompatibilité : iOS et Android';
+      specArea.placeholder = 'Ex. : Puissance : 1 200 W\nConnectivité : Bluetooth\nCompatibilité : iOS et Android';
       specArea.value = product.specs || '';
       specArea.addEventListener('input', () => product.specs = specArea.value);
       card.append(specLabel, specArea);
@@ -175,7 +175,7 @@ document.addEventListener('DOMContentLoaded', () => {
       product.warranty = data.warranty || '';
       product.image = data.image || '';
       product.specs = Array.isArray(data.specs)
-        ? data.specs.map(spec => spec.label + ' : ' + spec.value).join('\\n')
+        ? data.specs.map(spec => spec.label + ' : ' + spec.value).join('\n')
         : '';
       product.sources = Array.isArray(data.sources) ? data.sources : [];
       product.notice = data.notice || '';
@@ -228,7 +228,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function parseSpecs(text) {
-    return (text || '').split('\\n').map(line => line.trim()).filter(Boolean).slice(0, 6).map(line => {
+    return (text || '').split('\n').map(line => line.trim()).filter(Boolean).slice(0, 6).map(line => {
       const match = line.match(/^([^:：]{1,24})\s*[:：]\s*(.+)$/);
       return match ? { label: match[1].trim(), value: match[2].trim() } : { label: 'DÉTAIL', value: line };
     });
