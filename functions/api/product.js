@@ -489,7 +489,12 @@ async function lookupLeclerc(ean, apiKey) {
   if (!response.ok) return { error: firstText(raw.error, "Erreur de recherche E.Leclerc (HTTP " + response.status + ").") };
   let product = makeLeclercProduct(raw, ean);
   if (!product) return { notFound: true };
-  if (!product.specs || product.specs.length < 3) {
+  const shouldEnrich = !product.image ||
+    !product.specs || product.specs.length < 6 ||
+    !product.energyClass ||
+    (product.category && /tele|tv|television|lave-linge|smartphone|tablette/i.test(product.category) &&
+      product.repairabilityIndex == null && product.durabilityIndex == null && !product.repairabilityClass);
+  if (shouldEnrich) {
     product = await enrichWithLeclercPage(product, apiKey);
   }
   return { product };
@@ -512,9 +517,12 @@ function mapDatakick(item, ean) {
     if (typeof feature === "string") add("Détail", feature);
   });
   return {
-    ean, found: true, name,
+    ean, schemaVersion: 2, found: true, name,
     brand: firstText(item.brand_name, item.brand, item.manufacturer),
-    category: "", family: "autre", warranty: "", image: "", specs,
+    category: "", family: "autre", warranty: "", sparePartsDuration: "",
+    image: imageCandidate(item.images || item.image || item.thumbnail),
+    energyClass: "", energyConsumption: "", energyLabelUrl: "",
+    repairabilityIndex: null, durabilityIndex: null, repairabilityClass: "", specs,
     sources: [{ label: "Datakick - base ouverte", url: "https://www.gtinsearch.org/api" }],
     notice: "E.Leclerc n'a pas fourni de fiche pour cet EAN. Données de secours issues d'une base contributive ; vérifiez-les avant impression."
   };
