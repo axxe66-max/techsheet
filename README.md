@@ -177,3 +177,13 @@ Implementation note: the current fixed templates are enforced by the API mapping
 - The E.Leclerc category string "PC Portable" is explicitly recognized as a laptop, in addition to "ordinateur portable", laptop and MacBook.
 - The six-field laptop template is applied to EAN 0199274055424 (Lenovo IdeaPad Slim 3 15AMN8): Écran; Processeur; Mémoire vive; Stockage; Graphismes; Système / connectivité.
 - The verified record includes the 8.6/10 repairability index and the E.Leclerc notice that the charger is not supplied.
+
+
+## Product-family and parser audit (schema v14)
+- Fixed family detection now uses accent-normalized, word-bounded phrases, preventing "jeu de société" from being misclassified because of the substring "été".
+- Added classification coverage for Xiaomi Pad / Redmi Pad / OnePlus Pad / Honor Pad / MatePad / Lenovo Tab / Surface tablets; desktop PCs; audio products; peripherals; appliances; lighting; toys and board games.
+- Added fixed templates for desktop PCs, monitors and audio products.
+- Expanded the HTML fallback parser's likely-label list to include processor, RAM, storage, SSD, camera, battery, graphics, capacity, format, weight and dimensions.
+- Improved laptop screen-size handling for values in inches or centimetres and added title-based fallbacks for processor, RAM, SSD, graphics and operating system.
+- Removed a duplicate Samsung Neo QLED EAN entry so the catalogue contains one canonical record per EAN.
+- Bumped the D1 schema threshold to v14 so older dynamically mapped product records are looked up again instead of replayed.
