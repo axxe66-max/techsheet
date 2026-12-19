@@ -418,7 +418,7 @@ function mapTechnicalSpecs(candidates, productTitle = "", category = "") {
     let processor = existingProcessor || processorModel || processorFamily;
     if (processor && processorSpeed && !/ghz/i.test(processor)) processor += " ; jusqu'à " + processorSpeed + " GHz";
 
-    const existingMemory = pick(/^memoire stockage$/, /^memoire vive stockage$/, /^memoire \/ stockage$/);
+    const existingMemory = pick(/^memoire stockage$/, /^memoire vive stockage$/, /^memoire$/);
     const ram = pick(/^memoire vive(?: ram)?$/, /^ram$/, /^installed memory$/);
     const storage = pick(/^capacite de stockage(?: interne)?$/, /^stockage interne$/, /^stockage$/);
     let titleRam = "";
@@ -1187,7 +1187,7 @@ async function storeProduct(db, product, source) {
 function withCatalogStatus(product, catalogStatus) {
   return {
     ...product,
-    apiRelease: "2026-12-19-makeleclercproduct-fix-2",
+    apiRelease: "2026-12-19-fixed-product-templates-v8",
     catalog: catalogStatus
   };
 }
