@@ -324,7 +324,7 @@ function familyFrom(text) {
     .trim();
 
   // Consumer electronics and IT: keep tokens explicit to avoid incidental matches.
-  if (/\b(tv|tele|televiseur|television|smartphone|telephone mobile|telephone portable|iphone|galaxy|redmi|xiaomi|tablette|tablettes|tablet|ipad|pad|ordinateur|pc|informatique|laptop|notebook|chromebook|audio|casque|ecouteurs?|enceinte|barre de son|console|moniteur|ecran|imprimante|appareil photo|camera|drone|gaming|multimedia)\b/.test(value)) {
+  if (/\b(tv|tele|televiseur|television|smartphone|telephone mobile|telephone portable|iphone|galaxy|redmi|xiaomi|tablette|tablettes|tablet|ipad|ordinateur|pc|informatique|laptop|notebook|chromebook|xiaomi pad|redmi pad|oneplus pad|honor pad|matepad|audio|casque|ecouteurs?|enceinte|barre de son|console|moniteur|ecran|imprimante|appareil photo|camera|drone|gaming|multimedia)\b/.test(value)) {
     return "multimedia";
   }
 
@@ -447,14 +447,14 @@ function mapTechnicalSpecs(candidates, productTitle = "", category = "") {
     return text + " " + unit;
   };
   const titleSizeInches = () => {
-    const match = title.match(/\b([0-9]{1,2}(?:[.,][0-9]+)?)\s*(?:["”]|pouces|inch)\b/i);
+    const match = title.match(/\b([0-9]{1,2}(?:[.,][0-9]+)?)\s*(?:["”]|pouces\b|inch\b)/i);
     return match ? match[1].replace(".", ",") + " pouces" : "";
   };
 
   const isTV = /\b(tv|tele|televiseur|television|smart tv)\b/.test(kind);
-  const isDesktop = /pc de bureau|ordinateur de bureau|ordinateur fixe|tour pc|mini pc|desktop|all in one|tout en un/.test(kind);
+  const isDesktop = /pc de bureau|pc fixe|ordinateur de bureau|ordinateur fixe|tour pc|mini pc|desktop|all in one|tout en un/.test(kind);
   const isLaptop = !isDesktop && /ordinateur portable|pc portable|laptop|macbook|notebook|chromebook/.test(kind);
-  const isTablet = /tablette|tablettes|tablet|ipad|galaxy\s*tab|\btab\s*[a-z0-9]|xiaomi\s*pad|redmi\s*pad|oneplus\s*pad|honor\s*pad|huawei\s*matepad|matepad|lenovo\s*tab|amazon\s*fire\s*(?:hd\s*)?(?:tablet|tab)/.test(kind);
+  const isTablet = /tablette|tablettes|tablet|ipad|galaxy\s*tab|\b(?:xiaomi|redmi|oneplus|honor)\s*pad\b|\b(?:huawei\s*)?matepad\b|lenovo\s*tab\s*[a-z]?\d|amazon\s*fire\s*(?:hd\s*)?(?:tablet|tab)|surface\s*(?:pro|go)\b/.test(kind);
   const isPhone = !isTablet && /smartphone|telephone mobile|telephone portable|\biphone\b|\bgalaxy\b|\bredmi\b|\bxiaomi\b|\bpixel\b|\boneplus\b/.test(kind);
   const isMonitor = !isTV && /moniteur|monitor|ecran pc|ecran ordinateur|ecran informatique/.test(kind);
   const isAudio = /casque|ecouteur|enceinte|barre de son|soundbar|haut parleur|speaker|micro casque|earbuds|headphones/.test(kind);
@@ -650,7 +650,7 @@ function mapTechnicalSpecs(candidates, productTitle = "", category = "") {
     const system = pick(/^systeme connectivite$/, /^systeme d exploitation$/, /^systeme d exploitation ordinateur$/, /^systeme exploitation$/, /^connectivite$/);
     return slot(
       ["Écran", "Processeur", "Mémoire vive", "Stockage", "Graphismes", "Système / connectivité"],
-      [screen, processor, ram ? withUnit(ram, "Go") : "", storage, graphics, system]
+      [screen, processor, ram ? withUnit(ram, "Go") : "", storage ? (/\bssd\b/i.test(storage) ? withUnit(storage, "Go") : withUnit(storage, "Go") + " SSD") : "", graphics, system]
     );
   }
 
@@ -670,7 +670,7 @@ function mapTechnicalSpecs(candidates, productTitle = "", category = "") {
 
   // Standard monitor template.
   if (isMonitor) {
-    const screenSize = pick(/^taille ecran$/, /^taille de l ecran en pouces$/, /^diagonale$/);
+    const screenSize = pick(/^taille ecran$/, /^taille de l ecran en pouces$/, /^taille de l ecran cm$/, /^diagonale$/, /^diagonale en pouces$/);
     const technology = pick(/^technologie$/, /^type de dalle$/, /^technologie ecran$/);
     const screen = [technology, screenSize ? withUnit(screenSize, "pouces") : ""].filter(Boolean).join(" ; ");
     const resolution = pick(/^resolution$/, /^resolution native$/, /^resolution ecran$/);
@@ -689,9 +689,9 @@ function mapTechnicalSpecs(candidates, productTitle = "", category = "") {
   // Standard audio-product template for headphones, earbuds, speakers and soundbars.
   if (isAudio) {
     const type = pick(/^type$/, /^format$/, /^type de produit$/);
-    const sound = pick(/^audio$/, /^puissance audio$/, /^puissance sonore$/, /^haut parleurs$/, /^transducteurs$/, /^diametre des haut parleurs$/);
+    const sound = pick(/^audio$/, /^puissance audio$/, /^puissance sonore$/, /^haut parleurs$/, /^transducteurs$/, /^diametre des haut parleurs$/, /^codec audio$/, /^reponse en frequence$/, /^bande passante$/);
     const noise = pick(/^reduction de bruit active$/, /^reduction du bruit$/, /^reduction de bruit$/, /^microphone$/, /^micro$/);
-    const battery = pick(/^autonomie$/, /^autonomie batterie$/, /^capacite batterie$/, /^batterie$/);
+    const battery = pick(/^autonomie$/, /^autonomie batterie$/, /^autonomie des ecouteurs$/, /^autonomie avec boitier$/, /^capacite batterie$/, /^batterie$/);
     const connections = pick(/^connectivite$/, /^norme bluetooth$/, /^bluetooth$/, /^wifi$/, /^connectique$/, /^usb$/);
     const resistance = pick(/^indice de protection$/, /^etancheite$/, /^resistance a l eau$/, /^compatibilite$/, /^compatible avec$/);
     return slot(
@@ -1392,7 +1392,7 @@ async function storeProduct(db, product, source) {
 function withCatalogStatus(product, catalogStatus) {
   return {
     ...product,
-    apiRelease: "2026-12-19-catalogue-audit-fix-v13",
+    apiRelease: "2026-12-19-catalogue-audit-fix-v14",
     catalog: catalogStatus
   };
 }
@@ -1430,7 +1430,7 @@ export async function onRequestGet({ request, env }) {
       staleCacheCleared = true;
     }
     return json({
-      apiRelease: "2026-12-19-catalogue-audit-fix-v13",
+      apiRelease: "2026-12-19-catalogue-audit-fix-v14",
       mapperAvailable: typeof makeLeclercProduct === "function",
       requestedEan: ean,
       curatedRecord: Boolean(VERIFIED_PRODUCTS[ean]),
@@ -1532,5 +1532,5 @@ export async function onRequestGet({ request, env }) {
     try { await storeLookup(db, ean, failure, 404, 900); }
     catch (error) { console.error("D1 lookup cache write failed:", error); }
   }
-  return json({ ...failure, apiRelease: "2026-12-19-catalogue-audit-fix-v13" }, transientFailure ? 503 : 404, 0);
+  return json({ ...failure, apiRelease: "2026-12-19-catalogue-audit-fix-v14" }, transientFailure ? 503 : 404, 0);
 }
