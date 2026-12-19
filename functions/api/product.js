@@ -556,7 +556,7 @@ function mapTechnicalSpecs(candidates, productTitle = "", category = "") {
     const batteryExisting = pick(/^batterie$/);
     const batteryCapacity = pick(/^capacite de la batterie$/, /^capacite batterie mah$/, /^battery capacity$/);
     const videoRuntime = pick(/^autonomie en lecture video heures$/, /^duree lecture video$/, /^autonomie video$/);
-    const charging = pick(/^puissance maximale requise par l equipement radioelectrique w$/, /^puissance de charge$/, /^charge rapide$/);
+    const charging = pick(/^puissance de charge$/, /^charge rapide$/);
     const battery = batteryExisting || [
       batteryCapacity ? withUnit(batteryCapacity, "mAh") : "",
       charging ? (/\bw\b/i.test(charging) ? charging : charging + " W charge") : "",
