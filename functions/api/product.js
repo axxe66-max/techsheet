@@ -252,6 +252,117 @@ function collectLeclercSpecs(raw) {
 }
 
 
+
+function makeLeclercProduct(raw, ean) {
+  if (!raw || typeof raw !== "object") return null;
+
+  // Piloterr may wrap the product in a "product" or "data" property.
+  const item = (raw.product && typeof raw.product === "object")
+    ? raw.product
+    : (raw.data && typeof raw.data === "object" && !Array.isArray(raw.data) ? raw.data : raw);
+
+  const responseEan = firstText(
+    item.ean, item.EAN, item.gtin, item.gtin13, item.barcode,
+    raw.ean, raw.EAN, raw.gtin, raw.gtin13, raw.barcode
+  );
+  if (responseEan && responseEan.replace(/\D/g, "") !== ean) return null;
+
+  const title = firstText(
+    item.title, item.name, item.product_name, item.productName,
+    item.designation, item.label, item.libelle,
+    raw.title, raw.name, raw.product_name, raw.productName,
+    raw.data_layer && raw.data_layer.name
+  );
+  if (!title) return null;
+
+  const category = firstText(
+    item.category, item.product_type, item.productType,
+    item.category_name, item.categoryName,
+    raw.category, raw.product_type, raw.data_layer && raw.data_layer.category
+  );
+  const brand = firstText(
+    item.brand, item.brand_name, item.brandName, item.manufacturer,
+    raw.brand, raw.brand_name, raw.data_layer && raw.data_layer.brand
+  );
+  const image = imageCandidate(
+    item.image || item.image_url || item.imageUrl || item.main_image ||
+    item.mainImage || item.thumbnail || item.images || item.pictures ||
+    item.media || raw.image || raw.image_url || raw.imageUrl || raw.images ||
+    (raw.data_layer && raw.data_layer.image)
+  );
+
+  const offer = item.offer || raw.offer || {};
+  const electedOffer = offer.elected_offer || offer.electedOffer || {};
+  const slug = firstText(electedOffer.slug, item.slug, item.product_slug, item.productSlug);
+  let productUrl = firstText(
+    item.product_url, item.productUrl, item.canonical_url, item.canonicalUrl,
+    item.url, raw.product_url, raw.productUrl, raw.canonical_url, raw.url
+  );
+  if (!productUrl && slug) {
+    try { productUrl = new URL(slug, "https://www.e.leclerc/").toString(); } catch {}
+  }
+  if (productUrl && productUrl.startsWith("/")) {
+    productUrl = new URL(productUrl, "https://www.e.leclerc/").toString();
+  }
+  if (!productUrl || !/^https:\/\/(?:www\.)?e\.leclerc\//i.test(productUrl)) {
+    productUrl = "https://www.e.leclerc/";
+  }
+
+  const specs = collectLeclercSpecs(item);
+  const warranty = firstText(item.warranty, item.guarantee, item.garantie, item.legal_warranty);
+  const energyClass = parseEnergyClass(firstText(
+    item.energy_class, item.energyClass, item.energy_efficiency_class,
+    item.energyEfficiencyClass, item.classe_energetique, item.classeEnergie
+  ));
+  const energyConsumption = firstText(
+    item.energy_consumption, item.energyConsumption, item.consumption_1000h,
+    item.consommation_energetique
+  );
+  const repairabilityIndex = parseScore(firstText(
+    item.repairability_index, item.repairabilityIndex, item.repairability_score,
+    item.indice_reparabilite, item.indiceReparabilite
+  ));
+  const durabilityIndex = parseScore(firstText(
+    item.durability_index, item.durabilityIndex, item.durability_score,
+    item.indice_durabilite, item.indiceDurabilite
+  ));
+  const repairabilityClass = parseRepairabilityClass(firstText(
+    item.repairability_class, item.repairabilityClass, item.classe_reparabilite
+  ));
+  const sparePartsDuration = firstText(
+    item.spare_parts_duration, item.sparePartsDuration,
+    item.spare_parts_availability, item.sparePartsAvailability,
+    item.disponibilite_pieces_detachees
+  );
+  const energyLabelValue = item.energy_label_url || item.energyLabelUrl ||
+    item.energy_label || item.energyLabel;
+  const energyLabelUrl = typeof energyLabelValue === "string" && /^https:\/\//i.test(energyLabelValue)
+    ? energyLabelValue
+    : "";
+
+  return {
+    ean,
+    schemaVersion: 3,
+    found: true,
+    name: title,
+    brand,
+    category,
+    family: familyFrom(category + " " + title),
+    warranty,
+    sparePartsDuration,
+    image,
+    energyClass,
+    energyConsumption,
+    energyLabelUrl,
+    repairabilityIndex,
+    durabilityIndex,
+    repairabilityClass,
+    specs,
+    sources: [{ label: "E.Leclerc - fiche produit", url: productUrl }],
+    notice: "Produit identifié à partir de la fiche E.Leclerc. Les informations techniques et réglementaires manquantes doivent être vérifiées avant impression."
+  };
+}
+
 function decodeHtmlText(value) {
   return String(value || "")
     .replace(/&nbsp;|&#160;/gi, " ")
