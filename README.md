@@ -200,3 +200,10 @@ Implementation note: the current fixed templates are enforced by the API mapping
 - Leclerc crawler enrichment now merges fixed slots one-by-one; a secondary page can fill a missing characteristic even when the total number of completed slots does not increase.
 - Bumped cached catalogue schema to v17.
 - Complementary semicolon-separated connectivity facts are now merged too, so a page that adds Wi-Fi or NFC can enrich a slot that already contains 5G / Bluetooth / SIM.
+
+## AirPods / headphone template (schema v19)
+- Added a dedicated verified catalogue record for EAN 0195951378718 (Apple AirPods 5 with wireless MagSafe charging case and ANC).
+- Family detection now recognizes AirPods as Multimedia / audio.
+- Product title is normalized to `AirPods 5`, without the long retail description.
+- The fixed audio template maps earbud type, audio features, ANC/microphones, autonomy/charging, Bluetooth/case and protection/accessories.
+- E.Leclerc fields (semi-in-ear, ANC, microphone, TWS, Bluetooth, fast charge, case included, no charging adapter, 2-year warranty) are prioritized; Apple official specifications complete ANC autonomy (5 h / 22 h), Bluetooth 5.3, IP57 and case charging options.
