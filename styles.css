@@ -61,3 +61,9 @@ footer{display:flex;justify-content:space-between;color:#748297;font-size:11px}
 .muted{color:#a0aab7}
 @media(max-width:760px){.shell{padding:42px 16px 24px}.workspace{grid-template-columns:1fr}.panel{padding:21px}.intro h1{letter-spacing:-1.3px}.how{display:block;margin:45px 0 38px}.how-items{margin-top:23px;gap:14px}.how-items div{flex:1}.how-items span{font-size:10px}.topbar{padding:0 18px}.top-note{font-size:10px}}
 @media(max-width:380px){.top-note{display:none}.how-items{gap:9px}.how-items span{font-size:9px}.field-row{grid-template-columns:1fr}}
+
+
+/* États explicites pour éviter qu'un aperçu vide masque les fiches ajoutées */
+.empty-state[hidden] { display: none !important; }
+.results:empty { display: none; }
+.status { min-height: 14px; }
