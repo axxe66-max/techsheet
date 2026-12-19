@@ -208,3 +208,9 @@ Implementation note: the current fixed templates are enforced by the API mapping
 - The fixed audio template maps earbud type, audio features, ANC/microphones, autonomy/charging, Bluetooth/case and protection/accessories.
 - E.Leclerc fields (semi-in-ear, ANC, microphone, TWS, Bluetooth, fast charge, case included, no charging adapter, 2-year warranty) are prioritized; Apple official specifications complete ANC autonomy (5 h / 22 h), Bluetooth 5.3, IP57 and case charging options.
 - Additional test fix: the canonical microphone slot preserves the `Micros / appels` source label and the generic audio template labels binary fast-charge information explicitly.
+
+## Acer Swift Lite 16 — EAN 4711474426161 (schema v24)
+- The long E.Leclerc title is normalized to `Acer Swift Lite 16` using model reference SFL16-31P-3217.
+- The laptop mapper now handles Intel Core i3-N-series nomenclature (for example Core i3-N355), combines manufacturer/model/clock/core count, and accepts GPU manufacturer fields from Acer-style technical specifications.
+- Verified fields: 16-inch IPS WUXGA 1920×1200 screen, Intel Core 3 N355 octa-core at 1.90 GHz, 8 GB LPDDR5, 512 GB M.2 PCIe SSD, integrated Intel Graphics, Windows 11 Home, Wi-Fi 6 and Bluetooth 5.0.
+- E.Leclerc lists repairability 6.8/10, legal warranty 2 years and spare parts availability as No.
