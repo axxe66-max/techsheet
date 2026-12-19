@@ -1,4 +1,28 @@
 const VERIFIED_PRODUCTS = {
+  "8806094908114": {
+    ean: "8806094908114",
+    found: true,
+    name: "Samsung TQ65Q80CAT 65 pouces QLED 4K UHD",
+    brand: "Samsung",
+    category: "Téléviseur",
+    family: "multimedia",
+    warranty: "2 ans",
+    image: "",
+    specs: [
+      { label: "Écran", value: "QLED 65 pouces (163 cm), Quantum Dot et Full LED Local Dimming" },
+      { label: "Résolution", value: "4K UHD 3840 × 2160 pixels" },
+      { label: "Fluidité", value: "100 Hz natif ; 4K 120 Hz via HDMI 2.1" },
+      { label: "Smart TV", value: "Tizen, Gaming Hub et commandes vocales" },
+      { label: "Audio", value: "40 W, 2.2 canaux, Dolby Atmos, OTS et Q-Symphony" },
+      { label: "Connectique", value: "4 ports HDMI 2.1, Wi-Fi, Bluetooth et tuner TNT HD" }
+    ],
+    sources: [
+      { label: "E.Leclerc - fiche produit", url: "https://www.e.leclerc/fp/samsung-tq65q80cat-165-1-cm-65-4k-ultra-hd-smart-tv-wifi-argent-8806094908114" },
+      { label: "Samsung - fiche série Q80C", url: "https://www.samsung.com/uk/business/tvs/qled-tv/q80c-65-inch-qled-4k-smart-tv-qe65q80catxxu/" },
+      { label: "Fnac - caractéristiques", url: "https://www.fnac.com/TV-Samsung-QLED-TQ65Q80C-163-cm-4K-UHD-Smart-TV-2023-Argent-carbone/a17818686/w-4" }
+    ],
+    notice: "Caractéristiques reprises en priorité de la fiche E.Leclerc et complétées avec la documentation Samsung. Garantie légale : 2 ans."
+  },
   "8806097322672": {
     ean: "8806097322672", found: true,
     name: "Samsung The Frame TV 65 pouces QLED 4K (2025)",
@@ -290,23 +314,28 @@ export async function onRequestGet({ request, env }) {
 
   const db = env && env.TECHSHEET_DB ? env.TECHSHEET_DB : null;
 
-  // 1. Shared D1 catalog: no external credit is spent for a product already stored.
+  // Curated records take precedence over older D1 entries so verified specifications
+  // can repair an earlier product response that contained only a title.
+  const verified = VERIFIED_PRODUCTS[ean];
+  if (verified) {
+    const catalogStatus = await storeProduct(db, verified, "catalogue-vérifié");
+    return json(withCatalogStatus(verified, catalogStatus), 200, 0);
+  }
+
+  // Shared D1 catalog: no external credit is spent for a product already stored.
   if (db) {
     try {
       const cachedProduct = await readCachedProduct(db, ean);
-      if (cachedProduct) return json(cachedProduct, 200, 86400);
+      if (cachedProduct && Array.isArray(cachedProduct.specs) && cachedProduct.specs.length > 0) {
+        return json(cachedProduct, 200, 86400);
+      }
+      // An earlier result without characteristics is not treated as a final product
+      // record; allow the primary source to enrich it once more.
       const cachedLookup = await readCachedLookup(db, ean);
       if (cachedLookup) return json(cachedLookup.data, cachedLookup.status, 300);
     } catch (error) {
       console.error("TechSheet D1 read failed:", error);
     }
-  }
-
-  // 2. Bundled records remain available until the shared DB is configured.
-  const verified = VERIFIED_PRODUCTS[ean];
-  if (verified) {
-    const catalogStatus = await storeProduct(db, verified, "catalogue-vérifié");
-    return json(withCatalogStatus(verified, catalogStatus), 200, 0);
   }
 
   // 3. E.Leclerc is the primary external source.
