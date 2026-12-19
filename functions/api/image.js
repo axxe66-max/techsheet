@@ -40,7 +40,7 @@ export async function onRequestGet({ request }) {
     }
 
     const type = (upstream.headers.get("content-type") || "").split(";")[0].toLowerCase();
-    if (!["image/jpeg", "image/png", "image/webp",].includes(type)) {
+    if (!["image/jpeg", "image/png", "image/webp"].includes(type)) {
       return new Response("Le contenu récupéré n'est pas une image.", { status: 415 });
     }
 
