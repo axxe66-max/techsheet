@@ -2,7 +2,7 @@ const VERIFIED_PRODUCTS = {
 
   "0199274055424": {
     ean: "0199274055424",
-    schemaVersion: 16,
+    schemaVersion: 17,
     found: true,
     name: "IdeaPad Slim 3 15AMN8 15,6 pouces",
     brand: "Lenovo",
@@ -36,7 +36,7 @@ const VERIFIED_PRODUCTS = {
 
   "8806097855040": {
     ean: "8806097855040",
-    schemaVersion: 16,
+    schemaVersion: 17,
     found: true,
     name: "Galaxy Tab A11+ 128 Go Wi-Fi Gris Anthracite",
     brand: "Samsung",
@@ -66,9 +66,41 @@ const VERIFIED_PRODUCTS = {
     notice: "Caractéristiques essentielles vérifiées sur E.Leclerc et Samsung. Classe énergétique E et disponibilité des pièces détachées 7 ans indiquées par E.Leclerc. Le modèle Wi-Fi n'intègre pas de connexion mobile."
   },
 
+  "6932554405632": {
+    ean: "6932554405632",
+    schemaVersion: 17,
+    found: true,
+    name: "Xiaomi Redmi Note 14 5G 8 Go / 256 Go Midnight Black",
+    brand: "Xiaomi",
+    category: "Smartphone",
+    family: "multimedia",
+    warranty: "2 ans",
+    sparePartsDuration: "5 ans",
+    image: "https://media.e.leclerc/6932554405632_1?fit=fit&fmt=pjpeg&hei=450&op_sharpen=1&qlt=85&resmode=bilin&trim=0.5&wid=450",
+    energyClass: "D",
+    energyConsumption: "",
+    energyLabelUrl: "https://eprel.ec.europa.eu/qr/2305622",
+    repairabilityIndex: 8.1,
+    durabilityIndex: null,
+    repairabilityClass: "",
+    specs: [
+      { label: "Écran", value: "AMOLED 6,67 pouces ; 2 400 × 1 080 pixels ; jusqu'à 120 Hz ; Corning Gorilla Glass 5" },
+      { label: "Processeur", value: "MediaTek Dimensity 7025-Ultra, 8 cœurs, jusqu'à 2,5 GHz ; GPU IMG BXM-8-256" },
+      { label: "Mémoire / stockage", value: "8 Go RAM LPDDR4X ; 256 Go UFS 2.2 ; extension microSD jusqu'à 1 To" },
+      { label: "Appareils photo", value: "Arrière : 108 MP avec OIS + ultra grand-angle 8 MP + macro 2 MP ; avant : 20 MP" },
+      { label: "Batterie", value: "5 110 mAh ; charge turbo jusqu'à 45 W ; adaptateur secteur non fourni" },
+      { label: "Connectivité", value: "5G ; double SIM hybride (SIM ou microSD) ; Wi-Fi 2,4/5 GHz ; Bluetooth 5.3 ; NFC ; GPS ; USB-C" }
+    ],
+    sources: [
+      { label: "E.Leclerc - fiche produit", url: "https://www.e.leclerc/fp/xiaomi-redmi-note-14-5g-8-256-midnight-black-6932554405632" },
+      { label: "Xiaomi France - fiche technique officielle", url: "https://www.mi.com/fr/product/redmi-note-14-5g/specs/" },
+      { label: "EPREL - étiquette énergie", url: "https://eprel.ec.europa.eu/qr/2305622" }
+    ],
+    notice: "Données E.Leclerc prioritaires pour le stockage 8/256 Go, l'indice de réparabilité 8,1/10, la classe énergétique D, la garantie de 2 ans et les pièces détachées 5 ans. Le tableau E.Leclerc isole un capteur photo de 2 MP ; la fiche constructeur Xiaomi décrit le bloc arrière complet 108 + 8 + 2 MP et la caméra avant 20 MP. Adaptateur secteur non fourni."
+  },
   "6939093020425": {
     ean: "6939093020425",
-    schemaVersion: 16,
+    schemaVersion: 17,
     found: true,
     name: "Redmi Note 17 5G 256 Go Noir",
     brand: "Xiaomi",
@@ -100,7 +132,7 @@ const VERIFIED_PRODUCTS = {
   },
   "8806097642671": {
     ean: "8806097642671",
-    schemaVersion: 16,
+    schemaVersion: 17,
     found: true,
     name: "Samsung Galaxy A17 5G noir 128 Go",
     brand: "Samsung",
@@ -134,7 +166,7 @@ const VERIFIED_PRODUCTS = {
 
   "8718863051726": {
     ean: "8718863051726",
-    schemaVersion: 16,
+    schemaVersion: 17,
     found: true,
     name: "TV PHILIPS Ambilight 139 cm 4K 55PUS8001 HDR10+ Dolby Atmos et DTS:X",
     brand: "Philips",
@@ -167,7 +199,7 @@ const VERIFIED_PRODUCTS = {
 
   "6942351429359": {
     ean: "6942351429359",
-    schemaVersion: 16,
+    schemaVersion: 17,
     found: true,
     name: "Hisense SMART TV Full HD 40A4S 40 pouces",
     brand: "Hisense",
@@ -200,7 +232,7 @@ const VERIFIED_PRODUCTS = {
   },
   "8806094908114": {
     ean: "8806094908114",
-    schemaVersion: 16,
+    schemaVersion: 17,
     found: true,
     name: "Samsung TQ65Q80CAT 65 pouces QLED 4K UHD",
     brand: "Samsung",
@@ -230,7 +262,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Classe énergétique G, consommation SDR/HDR et indice de réparabilité repris de la fiche E.Leclerc et de l'étiquette énergie Samsung. Indice de durabilité non indiqué pour cette référence."
   },
   "8806097322672": {
-    ean: "8806097322672", schemaVersion: 16, found: true,
+    ean: "8806097322672", schemaVersion: 17, found: true,
     name: "Samsung The Frame TV 65 pouces QLED 4K (2025)",
     brand: "Samsung", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -248,7 +280,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Caractéristiques reprises en priorité de la fiche E.Leclerc et complétées avec la documentation fabricant."
   },
   "8806099121037": {
-    ean: "8806099121037", schemaVersion: 16, found: true,
+    ean: "8806099121037", schemaVersion: 17, found: true,
     name: "Samsung Neo QLED 65 pouces 4K QN72H (2026)",
     brand: "Samsung", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -266,7 +298,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Caractéristiques recoupées avec la documentation fabricant. Vérifiez la référence exacte avant impression."
   },
   "6942351431710": {
-    ean: "6942351431710", schemaVersion: 16, found: true,
+    ean: "6942351431710", schemaVersion: 17, found: true,
     name: "Hisense 65E7S - TV QLED 4K UHD 65 pouces",
     brand: "Hisense", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -503,8 +535,9 @@ function mapTechnicalSpecs(candidates, productTitle = "", category = "") {
       /^processor model$/
     );
     const processorFamily = pick(/^famille de processeur$/, /^processor family$/);
+    const processorBrand = pick(/^marque du processeur$/, /^fabricant du processeur$/);
     const processorSpeed = pick(/^frequence processeur(?: ghz)?$/, /^processor frequency$/);
-    let processor = existingProcessor || processorModel || processorFamily;
+    let processor = existingProcessor || processorModel || processorFamily || processorBrand;
     if (processor && processorSpeed && !/ghz/i.test(processor)) processor += " ; jusqu'à " + processorSpeed + " GHz";
 
     const existingMemory = pick(/^memoire stockage$/, /^memoire vive stockage$/, /^memoire$/);
@@ -521,7 +554,7 @@ function mapTechnicalSpecs(candidates, productTitle = "", category = "") {
       storage ? withUnit(storage, "Go") : titleStorage
     ].filter(Boolean).join(" ; ");
 
-    const existingPhoto = pick(/^appareils photo$/, /^photo$/);
+    const existingPhoto = pick(/^appareils photo$/, /^photo$/, /^caracteristiques de l appareil photo$/);
     const rear = pick(/^resolution du capteur photo arriere$/, /^resolution capteur photo arriere$/, /^camera arriere$/, /^appareil photo arriere$/, /^rear camera$/);
     const front = pick(/^resolution du capteur photo avant$/, /^resolution capteur photo avant$/, /^camera avant$/, /^appareil photo avant$/, /^camera selfie$/, /^front camera$/);
     const photo = existingPhoto || [
@@ -855,6 +888,37 @@ function canonicalizeProductSpecs(specs, title, category) {
   return mapTechnicalSpecs(candidates, title, category);
 }
 
+function mergeCanonicalProductSpecs(primarySpecs, secondarySpecs, title, category) {
+  const primary = canonicalizeProductSpecs(primarySpecs, title, category);
+  const secondary = canonicalizeProductSpecs(secondarySpecs, title, category);
+  const isMissing = value => !value || /^à compléter$|^non communiqué$/i.test(String(value).trim());
+  const normalizeToken = value => normalizeTechLabel(value).replace(/\s+/g, " ").trim();
+
+  return primary.map((item, index) => {
+    const alternate = secondary.find(candidate => normalizeToken(candidate.label) === normalizeToken(item.label)) || secondary[index];
+    if (!alternate || isMissing(alternate.value)) return item;
+    if (isMissing(item.value)) return alternate;
+
+    // Memory/storage is assembled from distinct RAM and internal-storage facts.
+    if (/mémoire|stockage/i.test(item.label)) {
+      const parts = [];
+      for (const value of [item.value, alternate.value]) {
+        for (const part of String(value).split(/\s*[;|]\s*/).map(text => text.trim()).filter(Boolean)) {
+          if (!parts.some(existing => normalizeToken(existing) === normalizeToken(part))) parts.push(part);
+        }
+      }
+      return { label: item.label, value: parts.join(" ; ") };
+    }
+
+    // Prefer a more detailed secondary rendering only when it clearly contains
+    // the primary information, otherwise preserve the priority source.
+    const normalizedPrimary = normalizeToken(item.value);
+    const normalizedAlternate = normalizeToken(alternate.value);
+    if (normalizedAlternate.includes(normalizedPrimary) && alternate.value.length > item.value.length) return alternate;
+    return item;
+  });
+}
+
 function makeLeclercProduct(raw, ean) {
   if (!raw || typeof raw !== "object") return null;
 
@@ -945,7 +1009,7 @@ function makeLeclercProduct(raw, ean) {
 
   return {
     ean,
-    schemaVersion: 16,
+    schemaVersion: 17,
     found: true,
     name: cleanTitle || title,
     brand,
@@ -1253,9 +1317,12 @@ async function enrichWithLeclercPage(product, apiKey) {
       return product;
     }
 
-    if (meaningfulSpecCount(parsed.specs) > meaningfulSpecCount(product.specs)) {
-      product.specs = parsed.specs;
-    }
+    product.specs = mergeCanonicalProductSpecs(
+      product.specs,
+      parsed.specs,
+      product.name + " " + product.category,
+      product.category
+    );
     if (!product.warranty && parsed.warranty) product.warranty = parsed.warranty;
     if (!product.sparePartsDuration && parsed.sparePartsDuration) product.sparePartsDuration = parsed.sparePartsDuration;
     if (!product.energyClass && parsed.energyClass) product.energyClass = parsed.energyClass;
@@ -1359,7 +1426,7 @@ function mapDatakick(item, ean) {
     if (typeof feature === "string") add("Détail", feature);
   });
   return {
-    ean, schemaVersion: 16, found: true, name,
+    ean, schemaVersion: 17, found: true, name,
     brand: firstText(item.brand_name, item.brand, item.manufacturer),
     category: "", family: "autre", warranty: "", sparePartsDuration: "",
     image: imageCandidate(item.images || item.image || item.thumbnail),
@@ -1420,7 +1487,7 @@ async function storeProduct(db, product, source) {
 function withCatalogStatus(product, catalogStatus) {
   return {
     ...product,
-    apiRelease: "2026-12-19-catalogue-audit-fix-v16",
+    apiRelease: "2026-12-19-redmi-note14-merge-fix-v17",
     catalog: catalogStatus
   };
 }
@@ -1458,7 +1525,7 @@ export async function onRequestGet({ request, env }) {
       staleCacheCleared = true;
     }
     return json({
-      apiRelease: "2026-12-19-catalogue-audit-fix-v16",
+      apiRelease: "2026-12-19-redmi-note14-merge-fix-v17",
       mapperAvailable: typeof makeLeclercProduct === "function",
       requestedEan: ean,
       curatedRecord: Boolean(VERIFIED_PRODUCTS[ean]),
@@ -1477,7 +1544,7 @@ export async function onRequestGet({ request, env }) {
   if (verified) {
     const normalizedVerified = {
       ...verified,
-      schemaVersion: 16,
+      schemaVersion: 17,
       specs: canonicalizeProductSpecs(verified.specs, verified.name, verified.category)
     };
     const catalogStatus = await storeProduct(db, normalizedVerified, "catalogue-vérifié");
@@ -1488,7 +1555,7 @@ export async function onRequestGet({ request, env }) {
   if (db) {
     try {
       const cachedProduct = await readCachedProduct(db, ean);
-      if (cachedProduct && cachedProduct.schemaVersion >= 16 &&
+      if (cachedProduct && cachedProduct.schemaVersion >= 17 &&
           meaningfulSpecCount(cachedProduct.specs) >= 3) {
         return json(cachedProduct, 200, 86400);
       }
@@ -1508,7 +1575,7 @@ export async function onRequestGet({ request, env }) {
       if (transientCachedFailure) {
         await db.prepare("DELETE FROM lookup_cache WHERE ean = ?").bind(ean).run();
       } else if (cachedLookup && (cachedLookup.status !== 200 ||
-          (cachedLookup.data && cachedLookup.data.schemaVersion >= 16 &&
+          (cachedLookup.data && cachedLookup.data.schemaVersion >= 17 &&
            meaningfulSpecCount(cachedLookup.data.specs) >= 3))) {
         return json(cachedLookup.data, cachedLookup.status, 300);
       }
@@ -1560,5 +1627,5 @@ export async function onRequestGet({ request, env }) {
     try { await storeLookup(db, ean, failure, 404, 900); }
     catch (error) { console.error("D1 lookup cache write failed:", error); }
   }
-  return json({ ...failure, apiRelease: "2026-12-19-catalogue-audit-fix-v16" }, transientFailure ? 503 : 404, 0);
+  return json({ ...failure, apiRelease: "2026-12-19-redmi-note14-merge-fix-v17" }, transientFailure ? 503 : 404, 0);
 }
