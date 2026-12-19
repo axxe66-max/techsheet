@@ -490,9 +490,9 @@ async function lookupLeclerc(ean, apiKey) {
   let product = makeLeclercProduct(raw, ean);
   if (!product) return { notFound: true };
   const productType = normalizeTechLabel(product.category + " " + product.name);
-  const energyLabelApplicable = /\b(tv|tele|television|ecran|moniteur|smartphone|tablette|tablet|refrigerateur|frigo|congelateur|lave linge|lave vaisselle|seche linge|four|oven|climatiseur|air conditioner|chauffage|ventilateur|lampe|ampoule|source lumineuse|pneu|tyre)\b/.test(productType);
-  const durabilityApplicable = /\b(tv|tele|television|lave linge|washing machine)\b/.test(productType);
-  const frRepairabilityApplicable = /ordinateur portable|laptop|tondeuse|lave vaisselle|aspirateur|nettoyeur haute pression/.test(productType);
+  const energyLabelApplicable = /\b(tv|tele|television|televiseur|ecran|moniteur|smartphone|tablette|tablet|refrigerateur|frigo|congelateur|lave[- ]linge|lave[- ]vaisselle|seche[- ]linge|four|oven|climatiseur|air conditioner|chauffage|ventilateur|lampe|ampoule|source lumineuse|pneu|tyre)\b/.test(productType);
+  const durabilityApplicable = /\b(tv|tele|television|televiseur|lave[- ]linge|washing machine)\b/.test(productType);
+  const frRepairabilityApplicable = /ordinateur portable|laptop|tondeuse|lave[- ]vaisselle|aspirateur|nettoyeur haute[- ]pression/.test(productType);
   const euRepairabilityApplicable = /smartphone|tablette|tablet/.test(productType);
   const missingMandatoryMeta =
     (energyLabelApplicable && !product.energyClass) ||
