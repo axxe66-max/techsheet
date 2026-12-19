@@ -2,43 +2,44 @@
 
 Application web publique pour préparer des fiches produits au format A6 à partir de codes EAN-13.
 
-## Fonctionnalités du prototype
+## Fonctionnalités
 
-- Saisie de plusieurs codes EAN-13.
-- Contrôle du format et de la clé de contrôle EAN-13.
-- Fiche éditable par produit : désignation, famille, garantie et caractéristiques.
-- Export de toutes les fiches dans un seul PDF, avec une page A6 par produit et un code-barres EAN-13.
+- Saisie de plusieurs codes EAN-13 et contrôle de leur clé.
+- Recherche automatique du produit à partir de l'EAN.
+- Fiche modifiable : désignation, famille, garantie et caractéristiques.
+- Affichage des sources utilisées.
+- Export de toutes les fiches dans un seul PDF, une page A6 par produit, avec code-barres EAN-13.
 
-> Dans cette première version, les caractéristiques doivent être renseignées dans le formulaire. La recherche automatique des données produit, les sources par caractéristique et l'historique partagé ne sont pas encore connectés. Aucun détail produit n'est inventé à partir du seul EAN.
+## Recherche des produits
 
-## Mise en ligne gratuite avec Cloudflare Pages
+- Les fiches dont les données ont été vérifiées par nos soins sont stockées dans `functions/api/product.js` et servies sans consommer une API tierce.
+- Pour les autres EAN, l'application interroge Datakick, une base contributive ouverte dont l'API est annoncée sans clé et sans limite de requêtes. Sa couverture reste incomplète ; chaque champ doit être vérifié avant impression.
+- Aucune caractéristique technique n'est inventée lorsque le produit n'est pas trouvé.
+- L'ancienne API UPCitemdb gratuite a été retirée : sa limite gratuite de 100 requêtes/jour est partagée par adresse IP et n'est pas adaptée, seule, à un site public. Documentation : https://www.upcitemdb.com/wp/docs/main/development/api-rate-limits/
 
-1. Créer ou ouvrir un compte sur https://dash.cloudflare.com/.
-2. Ouvrir Workers & Pages puis choisir Create application et Pages.
-3. Choisir Connect to Git et autoriser l'accès au dépôt axxe66-max/techsheet.
-4. Sélectionner le dépôt et la branche main.
-5. Paramètres de build :
-   - Framework preset : None
-   - Build command : laisser vide
-   - Build output directory : / (racine du dépôt)
-6. Cliquer sur Save and Deploy.
+## Ajouter une fiche vérifiée au catalogue
 
-Cloudflare fournira une adresse publique en pages.dev. À chaque mise à jour poussée sur main, le site sera redéployé.
+Ajouter une entrée dans `VERIFIED_PRODUCTS` dans `functions/api/product.js` :
+- EAN-13 exact
+- Désignation et famille
+- Jusqu'à six caractéristiques utiles
+- Sources directes vers le fabricant et/ou des vendeurs reconnus
+- Garantie uniquement si elle est étayée par une source
+
+## Mise en ligne Cloudflare Pages
+
+Le dépôt est relié à Cloudflare Pages sur la branche `main`. Les commits publiés sur cette branche déclenchent un déploiement automatique.
+
+Paramètres :
+- Framework preset : None
+- Build command : `exit 0`
+- Build output directory : `.`
 
 ## Fichiers
 
-- index.html : structure de la page.
-- styles.css : présentation responsive.
-- app.js : validation EAN, formulaires produits et génération PDF.
+- `index.html` : structure de la page.
+- `styles.css` : présentation responsive.
+- `app.js` : saisie EAN, recherche et génération PDF.
+- `functions/api/product.js` : API de recherche des produits et catalogue vérifié.
 
-## Dépendances
-
-Le prototype charge jsPDF et JsBarcode depuis cdnjs, ainsi que les polices depuis Google Fonts. Une connexion Internet est donc nécessaire pour le chargement de ces ressources.
-
-
-## Recherche automatique par EAN
-
-- Route Cloudflare Pages Function : `/api/product?ean=...` (fichier `functions/api/product.js`).
-- Un premier enregistrement de démonstration vérifié est disponible pour l'EAN `0195951411163`, avec sources E.Leclerc et Auchan.
-- Les autres EAN passent par l'API Explorer d'UPCitemdb. Son offre gratuite annonce 100 requêtes combinées par jour ; les résultats peuvent être incomplets et doivent être vérifiés avant impression.
-- La fiche reste modifiable manuellement. Les codes EAN saisis ne sont pas conservés dans une base de données partagée dans cette version.
+Les bibliothèques PDF et code-barres sont chargées depuis cdnjs.
