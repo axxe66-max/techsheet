@@ -160,7 +160,8 @@ document.addEventListener('DOMContentLoaded', () => {
     renderProducts();
     try {
       const response = await fetch('/api/product?ean=' + encodeURIComponent(product.ean), {
-        headers: { 'Accept': 'application/json' }
+        headers: { 'Accept': 'application/json' },
+        cache: 'no-store'
       });
       const data = await response.json();
       if (!response.ok || !data.found) {
