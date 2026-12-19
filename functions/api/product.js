@@ -855,6 +855,31 @@ export async function onRequestGet({ request, env }) {
 
   const db = env && env.TECHSHEET_DB ? env.TECHSHEET_DB : null;
 
+  if (url.searchParams.get("diagnostic") === "1") {
+    let cached = null;
+    if (db) {
+      try { cached = await readCachedLookup(db, ean); } catch (error) {
+        console.warn("TechSheet diagnostic cache read failed:", error);
+      }
+    }
+    const cachedError = cached && cached.data && cached.data.error ? String(cached.data.error) : "";
+    const transientCachedFailure = Boolean(cachedError && (
+      cached.status >= 500 ||
+      /(piloterr|erreur technique|connexion|clé api|credits|crédits|limite temporaire|not defined|n'a pas pu lire|indisponible)/i.test(cachedError)
+    ));
+    return json({
+      apiRelease: "2026-12-19-makeleclercproduct-fix-3",
+      mapperAvailable: typeof makeLeclercProduct === "function",
+      requestedEan: ean,
+      curatedRecord: Boolean(VERIFIED_PRODUCTS[ean]),
+      d1Configured: Boolean(db),
+      cachedLookupExists: Boolean(cached),
+      cachedLookupStatus: cached ? cached.status : null,
+      cachedLookupError: cachedError || null,
+      transientCachedFailure
+    }, 200, 0);
+  }
+
   // Curated records take precedence over older D1 entries so verified specifications
   // can repair an earlier product response that contained only a title.
   const verified = VERIFIED_PRODUCTS[ean];
@@ -874,7 +899,19 @@ export async function onRequestGet({ request, env }) {
       // An earlier result without characteristics is not treated as a final product
       // record; allow the primary source to enrich it once more.
       const cachedLookup = await readCachedLookup(db, ean);
-      if (cachedLookup && (cachedLookup.status !== 200 ||
+      const cachedError = cachedLookup && cachedLookup.data && cachedLookup.data.error
+        ? String(cachedLookup.data.error)
+        : "";
+      const transientCachedFailure = cachedError && (
+        cachedLookup.status >= 500 ||
+        /(piloterr|erreur technique|connexion|clé api|credits|crédits|limite temporaire|not defined|n'a pas pu lire|indisponible)/i.test(cachedError)
+      );
+
+      // Old technical failures were previously cached as 404 for 24 hours.
+      // Delete and retry them: a fixed API must never keep replaying an obsolete error.
+      if (transientCachedFailure) {
+        await db.prepare("DELETE FROM lookup_cache WHERE ean = ?").bind(ean).run();
+      } else if (cachedLookup && (cachedLookup.status !== 200 ||
           (cachedLookup.data && Array.isArray(cachedLookup.data.specs) && cachedLookup.data.specs.length >= 3))) {
         return json(cachedLookup.data, cachedLookup.status, 300);
       }
@@ -920,6 +957,11 @@ export async function onRequestGet({ request, env }) {
       : "La recherche E.Leclerc n'est pas encore activée. Ajoutez la clé Piloterr dans Cloudflare. Les EAN déjà présents dans le catalogue local restent disponibles."),
     notice: "Aucune caractéristique technique n'est inventée lorsque les sources ne permettent pas d'identifier le produit."
   };
-  try { await storeLookup(db, ean, failure, 404, 86400); } catch (error) { console.error("D1 lookup cache write failed:", error); }
-  return json(failure, 404, 300);
+  // Do not persist transient supplier/API errors. Cache only a definitive product-not-found result.
+  const transientFailure = Boolean(leclercMessage);
+  if (!transientFailure) {
+    try { await storeLookup(db, ean, failure, 404, 900); }
+    catch (error) { console.error("D1 lookup cache write failed:", error); }
+  }
+  return json({ ...failure, apiRelease: "2026-12-19-makeleclercproduct-fix-3" }, transientFailure ? 503 : 404, 0);
 }
