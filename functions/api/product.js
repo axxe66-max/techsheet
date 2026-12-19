@@ -1,8 +1,40 @@
 const VERIFIED_PRODUCTS = {
 
+  "5901292531300": {
+    ean: "5901292531300",
+    schemaVersion: 25,
+    found: true,
+    name: "TV TCL 4K QD-Mini LED 65QLED810L",
+    brand: "TCL",
+    category: "Téléviseur",
+    family: "multimedia",
+    warranty: "2 ans",
+    sparePartsDuration: "7 ans",
+    image: "https://media.e.leclerc/5901292531300_1?fit=fit&fmt=webP&hei=450&op_sharpen=1&qlt=85&resmode=bilin&trim=0.5%2Cwhites&wid=450",
+    energyClass: "E",
+    energyConsumption: "",
+    energyLabelUrl: "https://eprel.ec.europa.eu/qr/2592047",
+    repairabilityIndex: null,
+    durabilityIndex: 8.2,
+    repairabilityClass: "",
+    specs: [
+      { label: "Écran", value: "65 pouces (165 cm) ; technologie QD-Mini LED" },
+      { label: "Résolution", value: "4K UHD, 3840 × 2160 pixels" },
+      { label: "Fluidité / HDR", value: "144 Hz natif ; HDR10, HDR10+, HLG, FreeSync Premium et Dolby Vision" },
+      { label: "Smart TV / système", value: "Google TV ; Smart TV ; commandes vocales" },
+      { label: "Audio", value: "Puissance totale 40 W ; Dolby Atmos, DTS:X et DTS Virtual:X" },
+      { label: "Connectique", value: "Wi-Fi ; Wi-Fi Direct ; Bluetooth ; CI+ ; tuner DVB-C, DVB-S2 et DVB-T2" }
+    ],
+    sources: [
+      { label: "E.Leclerc - fiche produit", url: "https://www.e.leclerc/fp/tv-tcl-4k-qd-mini-led-65qled810l-avec-google-tv-5901292531300" },
+      { label: "TCL - gamme QLED810L", url: "https://www.tcl.com/se/sv/tvs/qled810l" },
+      { label: "EPREL - étiquette énergie", url: "https://eprel.ec.europa.eu/qr/2592047" }
+    ],
+    notice: "Caractéristiques techniques reprises prioritairement de la fiche E.Leclerc pour la référence 65QLED810L, complétées par la documentation TCL. Indice de durabilité E.Leclerc : 8,2/10 ; classe énergétique E ; garantie légale 2 ans ; pièces détachées disponibles 7 ans."
+  },
   "4711474426161": {
     ean: "4711474426161",
-    schemaVersion: 24,
+    schemaVersion: 25,
     found: true,
     name: "Acer Swift Lite 16",
     brand: "Acer",
@@ -33,7 +65,7 @@ const VERIFIED_PRODUCTS = {
   },
   "0199274055424": {
     ean: "0199274055424",
-    schemaVersion: 24,
+    schemaVersion: 25,
     found: true,
     name: "IdeaPad Slim 3 15AMN8 15,6 pouces",
     brand: "Lenovo",
@@ -67,7 +99,7 @@ const VERIFIED_PRODUCTS = {
 
   "8806097855040": {
     ean: "8806097855040",
-    schemaVersion: 24,
+    schemaVersion: 25,
     found: true,
     name: "Galaxy Tab A11+ 128 Go Wi-Fi Gris Anthracite",
     brand: "Samsung",
@@ -99,7 +131,7 @@ const VERIFIED_PRODUCTS = {
 
   "0195951378718": {
     ean: "0195951378718",
-    schemaVersion: 24,
+    schemaVersion: 25,
     found: true,
     name: "AirPods 5",
     brand: "Apple",
@@ -131,7 +163,7 @@ const VERIFIED_PRODUCTS = {
   },
   "6932554405632": {
     ean: "6932554405632",
-    schemaVersion: 24,
+    schemaVersion: 25,
     found: true,
     name: "Xiaomi Redmi Note 14 5G 8 Go / 256 Go Midnight Black",
     brand: "Xiaomi",
@@ -163,7 +195,7 @@ const VERIFIED_PRODUCTS = {
   },
   "6939093020425": {
     ean: "6939093020425",
-    schemaVersion: 24,
+    schemaVersion: 25,
     found: true,
     name: "Redmi Note 17 5G 256 Go Noir",
     brand: "Xiaomi",
@@ -195,7 +227,7 @@ const VERIFIED_PRODUCTS = {
   },
   "8806097642671": {
     ean: "8806097642671",
-    schemaVersion: 24,
+    schemaVersion: 25,
     found: true,
     name: "Samsung Galaxy A17 5G noir 128 Go",
     brand: "Samsung",
@@ -229,7 +261,7 @@ const VERIFIED_PRODUCTS = {
 
   "8718863051726": {
     ean: "8718863051726",
-    schemaVersion: 24,
+    schemaVersion: 25,
     found: true,
     name: "TV PHILIPS Ambilight 139 cm 4K 55PUS8001 HDR10+ Dolby Atmos et DTS:X",
     brand: "Philips",
@@ -262,7 +294,7 @@ const VERIFIED_PRODUCTS = {
 
   "6942351429359": {
     ean: "6942351429359",
-    schemaVersion: 24,
+    schemaVersion: 25,
     found: true,
     name: "Hisense SMART TV Full HD 40A4S 40 pouces",
     brand: "Hisense",
@@ -295,7 +327,7 @@ const VERIFIED_PRODUCTS = {
   },
   "8806094908114": {
     ean: "8806094908114",
-    schemaVersion: 24,
+    schemaVersion: 25,
     found: true,
     name: "Samsung TQ65Q80CAT 65 pouces QLED 4K UHD",
     brand: "Samsung",
@@ -325,7 +357,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Classe énergétique G, consommation SDR/HDR et indice de réparabilité repris de la fiche E.Leclerc et de l'étiquette énergie Samsung. Indice de durabilité non indiqué pour cette référence."
   },
   "8806097322672": {
-    ean: "8806097322672", schemaVersion: 24, found: true,
+    ean: "8806097322672", schemaVersion: 25, found: true,
     name: "Samsung The Frame TV 65 pouces QLED 4K (2025)",
     brand: "Samsung", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -343,7 +375,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Caractéristiques reprises en priorité de la fiche E.Leclerc et complétées avec la documentation fabricant."
   },
   "8806099121037": {
-    ean: "8806099121037", schemaVersion: 24, found: true,
+    ean: "8806099121037", schemaVersion: 25, found: true,
     name: "Samsung Neo QLED 65 pouces 4K QN72H (2026)",
     brand: "Samsung", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -361,7 +393,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Caractéristiques recoupées avec la documentation fabricant. Vérifiez la référence exacte avant impression."
   },
   "6942351431710": {
-    ean: "6942351431710", schemaVersion: 24, found: true,
+    ean: "6942351431710", schemaVersion: 25, found: true,
     name: "Hisense 65E7S - TV QLED 4K UHD 65 pouces",
     brand: "Hisense", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -881,26 +913,86 @@ function mapTechnicalSpecs(candidates, productTitle = "", category = "") {
     );
   }
 
-  // Standard television template.
+  // Standard television template: map E.Leclerc labels and the structured description into fixed selling fields.
   if (isTV) {
-    const screenExisting = pick(/^ecran$/);
-    const diagonal = pick(/^taille ecran$/, /^taille de l ecran en pouces$/, /^diagonale$/);
-    const technology = pick(/^technologie$/, /^technologie ecran$/, /^type de dalle$/);
-    const screen = screenExisting || [technology, diagonal ? withUnit(diagonal, "pouces") : ""].filter(Boolean).join(" ; ");
-    const resolution = pick(/^resolution$/, /^definition$/, /^image$/, /^resolution native$/) ||
+    const description = pick(/^description$/, /^description du produit$/, /^descriptif$/);
+    const fromDescription = pattern => {
+      if (!description) return "";
+      const match = description.match(pattern);
+      return match ? String(match[1] || "").trim() : "";
+    };
+    const screenSize = pick(
+      /^taille de l ecran en pouces$/,
+      /^taille de l ecran pouces$/,
+      /^taille ecran pouces$/,
+      /^diagonale en pouces$/
+    );
+    const screenCm = pick(/^taille de l ecran en cm$/, /^taille ecran cm$/);
+    const screenTechnology = pick(/^type de television$/, /^type de dalle$/, /^technologie ecran$/, /^technologie$/) ||
+      fromDescription(/technologie\s*:\s*([^.;|]+)/i);
+    const screenParts = [];
+    if (screenSize) screenParts.push(withUnit(screenSize, "pouces"));
+    else if (screenCm) screenParts.push(withUnit(screenCm, "cm"));
+    else if (titleSizeInches()) screenParts.push(titleSizeInches());
+    if (screenTechnology && !/^(?:oui|non)$/i.test(screenTechnology)) screenParts.push(screenTechnology);
+    const screen = pick(/^ecran$/) || screenParts.join(" ; ");
+
+    const resolution = pick(/^resolution native$/, /^resolution$/, /^definition$/, /^image$/, /^technologie hd$/) ||
+      fromDescription(/resolution\s*:\s*([^.;|]+)/i) ||
       ((title.match(/\b(8K|4K UHD|4K|Full HD|Full HD 1080p|HD Ready)\b/i) || [])[1] || "");
-    const motion = pick(/^fluidite hdr$/, /^fluidite$/, /^frequence$/, /^frequence native$/, /^jeu video$/, /^fluidite jeux?$/);
-    const hdr = pick(/^hdr$/, /^formats hdr$/);
-    const motionHdr = motion && hdr ? motion + " ; " + hdr : (motion || hdr);
-    const smart = pick(/^smart tv$/, /^systeme smart tv$/, /^systeme d exploitation$/, /^os$/);
-    const audio = pick(/^audio$/, /^puissance audio$/, /^puissance totale$/, /^son$/);
-    const connections = pick(/^connectique$/, /^connectivite$/, /^connectique et connectivite$/);
+
+    const refresh = pick(
+      /^frequence de rafraichissement(?: en hz)?$/,
+      /^taux de rafraichissement(?: en hz)?$/,
+      /^frequence native$/,
+      /^frequence$/
+    ) || fromDescription(/taux de rafraichissement\s*:\s*([^.;|]+)/i);
+    const hdr = pick(/^formats? hdr$/, /^compatible hdr$/, /^hdr$/) ||
+      fromDescription(/image\s*:\s*([^.;|]+)/i);
+    const motionHdr = [
+      refresh ? withUnit(refresh, "Hz") : "",
+      hdr && !/^(oui|non)$/i.test(hdr) ? hdr : (hdr ? "Compatible HDR" : "")
+    ].filter(Boolean).join(" ; ");
+
+    const smartFlag = pick(/^smart tv$/, /^smart television$/);
+    const systemName = (title.match(/\b(Google TV|Android TV|VIDAA|webOS|Tizen|Roku TV|Fire TV)\b/i) || [])[1] ||
+      fromDescription(/\b(Google TV|Android TV|VIDAA|webOS|Tizen|Roku TV|Fire TV)\b/i)?.[1] || "";
+    const smart = [
+      systemName,
+      smartFlag && /^(oui|yes|true)$/i.test(smartFlag) ? "Smart TV" : smartFlag
+    ].filter(Boolean).filter((value,index,array)=>array.indexOf(value)===index).join(" ; ");
+
+    const power = pick(/^puissance totale(?: en watts)?$/, /^puissance totale watts$/, /^puissance audio$/, /^puissance sonore$/);
+    const audioDescription = fromDescription(/audio\s*:\s*([^.;|]+)/i);
+    const audio = [
+      power ? withUnit(power, "W") : "",
+      pick(/^audio$/, /^son$/),
+      audioDescription
+    ].filter(Boolean).filter((value,index,array)=>array.indexOf(value)===index).join(" ; ");
+
+    const connectionParts = [];
+    const wireless = pick(/^connectivite sans fil$/, /^wifi$/);
+    const wifiDirect = pick(/^wifi direct$/);
+    const bluetooth = pick(/^bluetooth$/);
+    const ci = pick(/^ci \+$/, /^interface commune$/);
+    const tuner = pick(/^caracteristiques du tuner$/, /^type de tuner$/, /^tuner$/);
+    const hdmi = pick(/^nombre de ports hdmi$/, /^ports hdmi$/, /^connectique hdmi$/);
+    const usb = pick(/^nombre de ports usb$/, /^ports usb$/, /^connectique usb$/);
+    if (wireless && /wifi/i.test(wireless)) connectionParts.push("Wi-Fi");
+    else if (wireless && !/^(oui|non)$/i.test(wireless)) connectionParts.push(wireless);
+    if (wifiDirect && /^(oui|yes|true)$/i.test(wifiDirect)) connectionParts.push("Wi-Fi Direct");
+    if (bluetooth && /^(oui|yes|true)$/i.test(bluetooth)) connectionParts.push("Bluetooth");
+    if (ci && /^(oui|yes|true)$/i.test(ci)) connectionParts.push("CI+");
+    if (hdmi) connectionParts.push(withUnit(hdmi, "ports HDMI"));
+    if (usb) connectionParts.push(withUnit(usb, "ports USB"));
+    if (tuner) connectionParts.push(tuner);
+    const connections = pick(/^connectique$/, /^connectique et connectivite$/) || connectionParts.join(" ; ");
+
     return slot(
       ["Écran", "Résolution", "Fluidité / HDR", "Smart TV / système", "Audio", "Connectique"],
       [screen, resolution, motionHdr, smart, audio, connections]
     );
   }
-
   // Stable fallback templates for other TechSheet departments. No scraped label is
   // ever promoted to a printed heading; only approved slots are used.
   if (family === "culture") {
@@ -1130,7 +1222,7 @@ function makeLeclercProduct(raw, ean) {
 
   return {
     ean,
-    schemaVersion: 24,
+    schemaVersion: 25,
     found: true,
     name: cleanTitle || title,
     brand,
@@ -1333,7 +1425,7 @@ function parsePagePairs(lines, start = 0, end = lines.length) {
   };
 
   const likelyLabel = key =>
-    /^(taille|technologie|type|couplage auriculaire|format|resolution|frequence|smart tv|systeme|compatible hdr|hdr|nombre|puissance|processeur|processor|memoire|ram|stockage|ssd|disque dur|capacite|appareil photo|appareils photo|camera|batterie|autonomie|graphique|gpu|carte|connectivite|connectivite sans fil|wifi|wi fi|bluetooth|hdmi|usb|ethernet|audio|fonctions audio|reduction|microphone|micro|true wireless|sans fil|recharge rapide|accessoires|indice de protection|marque|modele|reference|classe|consommation|indice|disponibilite|garantie|pieces detachees|format|poids|dimensions|compatibilite)/.test(key);
+    /^(taille|technologie|type|couplage auriculaire|format|resolution|frequence|smart tv|systeme|compatible hdr|hdr|nombre|puissance|processeur|processor|memoire|ram|stockage|ssd|disque dur|capacite|appareil photo|appareils photo|camera|batterie|autonomie|graphique|gpu|carte|connectivite|connectivite sans fil|wifi|wi fi|bluetooth|hdmi|usb|ethernet|audio|description|descriptif|technologie hd|type de television|compatible hdr|frequence de rafraichissement|taux de rafraichissement|puissance totale|connectivite sans fil|wifi direct|caracteristiques du tuner|ci|ports hdmi|ports usb|fonctions audio|reduction|microphone|micro|true wireless|sans fil|recharge rapide|accessoires|indice de protection|marque|modele|reference|classe|consommation|indice|disponibilite|garantie|pieces detachees|format|poids|dimensions|compatibilite)/.test(key);
 
   for (let i = start; i < end; i++) {
     const line = String(lines[i] || "").trim();
@@ -1376,32 +1468,79 @@ function parseLeclercProductPage(html, ean, productTitle = "") {
 
   const sectionCandidates = [];
   for (let i = 0; i < lines.length; i++) {
-    const key = normalizeTechLabel(lines[i]);
+    const key = normalizeTechLabel(lines[i])
+      .replace(/[^a-z0-9]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
     if (key === "caracteristiques" || key.startsWith("caracteristiques ")) sectionCandidates.push(i);
   }
-  const start = sectionCandidates.length ? sectionCandidates[sectionCandidates.length - 1] + 1 : 0;
-  let end = Math.min(lines.length, start + 260);
-  for (let i = start; i < end; i++) {
-    const key = normalizeTechLabel(lines[i]);
-    if (["avis client", "voir les avis", "options de livraison", "ajouter au panier"].some(word => key.startsWith(word))) {
-      end = i;
-      break;
+
+  const ranges = [{ start: 0, end: lines.length }];
+  for (let index = 0; index < sectionCandidates.length; index++) {
+    const start = sectionCandidates[index] + 1;
+    const nextSection = sectionCandidates[index + 1];
+    let end = Math.min(lines.length, start + 420);
+    if (nextSection && nextSection > start) end = Math.min(end, nextSection);
+    for (let i = start; i < end; i++) {
+      const key = normalizeTechLabel(lines[i]);
+      if (["avis client", "voir les avis", "options de livraison", "ajouter au panier"].some(word => key.startsWith(word))) {
+        end = i;
+        break;
+      }
+    }
+    if (end > start) ranges.push({ start, end });
+  }
+
+  // Also preserve a long description block, which often contains useful display,
+  // refresh-rate, HDR and audio information not split into individual attributes.
+  const descriptionIndex = lines.findIndex(line => /^description$/i.test(line.trim()));
+  const extraPairs = [];
+  if (descriptionIndex >= 0 && descriptionIndex + 1 < lines.length) {
+    const description = String(lines[descriptionIndex + 1] || "").trim();
+    if (description.length > 35) extraPairs.push({ label: "Description", value: description });
+  }
+
+  const mergedPairs = [];
+  const pairIndex = new Map();
+  for (const range of ranges) {
+    const pairs = parsePagePairs(lines, range.start, range.end);
+    for (const pair of pairs) {
+      const key = normalizeTechLabel(pair.label).replace(/[^a-z0-9]+/g, " ").trim();
+      const existingIndex = pairIndex.get(key);
+      if (existingIndex === undefined) {
+        pairIndex.set(key, mergedPairs.length);
+        mergedPairs.push(pair);
+      } else if (String(pair.value).length > String(mergedPairs[existingIndex].value).length) {
+        mergedPairs[existingIndex] = pair;
+      }
+    }
+  }
+  for (const pair of extraPairs) {
+    const key = normalizeTechLabel(pair.label).replace(/[^a-z0-9]+/g, " ").trim();
+    if (!pairIndex.has(key)) {
+      pairIndex.set(key, mergedPairs.length);
+      mergedPairs.push(pair);
     }
   }
 
-  const pairs = parsePagePairs(lines, start, end);
+  const specs = mapTechnicalSpecs(mergedPairs, productTitle, productTitle);
   return {
-    specs: mapTechnicalSpecs(pairs, productTitle, productTitle),
+    specs,
     ...environmental,
-    image
+    image,
+    extraction: {
+      pageLines: lines.length,
+      characteristicsSections: sectionCandidates.length,
+      extractedPairs: mergedPairs.length,
+      populatedSpecs: meaningfulSpecCount(specs)
+    }
   };
 }
-
 
 function findPageText(value, depth = 0) {
   if (typeof value === "string") return value.length > 80 ? value : "";
   if (!value || typeof value !== "object" || depth > 4) return "";
-  const preferred = ["response", "html", "content", "page_source", "source", "text", "body", "data", "result"];
+  const preferred = ["page_source", "html", "raw_html", "source", "content", "body", "text", "response", "data", "result"];
   for (const key of preferred) {
     if (value[key] !== undefined) {
       const found = findPageText(value[key], depth + 1);
@@ -1418,6 +1557,12 @@ function findPageText(value, depth = 0) {
 async function fetchPageWithPiloterr(path, source, apiKey, options = {}) {
   const endpoint = new URL("https://api.piloterr.com" + path);
   endpoint.searchParams.set("query", source);
+  endpoint.searchParams.set("allow_redirects", "true");
+  if (path.endsWith("/crawler")) {
+    // The processed default response can omit hidden/structured product details.
+    // Ask Piloterr for the exact raw page source so TechSheet can parse E.Leclerc itself.
+    endpoint.searchParams.set("return_page_source", "true");
+  }
   if (options.waitSeconds) endpoint.searchParams.set("wait_in_seconds", String(options.waitSeconds));
   const response = await fetch(endpoint.toString(), {
     headers: { "Accept": "application/json", "x-api-key": apiKey }
@@ -1442,11 +1587,11 @@ async function enrichWithLeclercPage(product, apiKey) {
 
     // Use a browser-rendered page only when the static crawler did not expose
     // enough technical attributes. Rendering is more expensive, so it is conditional.
-    if (!parsed || parsed.specs.length < 3) {
+    if (!parsed || meaningfulSpecCount(parsed.specs) < 3) {
       const rendered = await fetchPageWithPiloterr("/v2/website/rendering", source, apiKey, { waitSeconds: 2 });
       if (rendered.ok && rendered.html) {
         const renderedParsed = parseLeclercProductPage(rendered.html, product.ean, product.name + " " + product.category);
-        if (!parsed || renderedParsed.specs.length > parsed.specs.length) parsed = renderedParsed;
+        if (!parsed || meaningfulSpecCount(renderedParsed.specs) > meaningfulSpecCount(parsed.specs)) parsed = renderedParsed;
       }
     }
 
@@ -1564,7 +1709,7 @@ function mapDatakick(item, ean) {
     if (typeof feature === "string") add("Détail", feature);
   });
   return {
-    ean, schemaVersion: 24, found: true, name,
+    ean, schemaVersion: 25, found: true, name,
     brand: firstText(item.brand_name, item.brand, item.manufacturer),
     category: "", family: "autre", warranty: "", sparePartsDuration: "",
     image: imageCandidate(item.images || item.image || item.thumbnail),
@@ -1625,7 +1770,7 @@ async function storeProduct(db, product, source) {
 function withCatalogStatus(product, catalogStatus) {
   return {
     ...product,
-    apiRelease: "2026-12-19-acer-swift-lite-fix-v24",
+    apiRelease: "2026-12-19-universal-leclerc-extraction-fix-v25",
     catalog: catalogStatus
   };
 }
@@ -1663,7 +1808,7 @@ export async function onRequestGet({ request, env }) {
       staleCacheCleared = true;
     }
     return json({
-      apiRelease: "2026-12-19-acer-swift-lite-fix-v24",
+      apiRelease: "2026-12-19-universal-leclerc-extraction-fix-v25",
       mapperAvailable: typeof makeLeclercProduct === "function",
       requestedEan: ean,
       curatedRecord: Boolean(VERIFIED_PRODUCTS[ean]),
@@ -1682,7 +1827,7 @@ export async function onRequestGet({ request, env }) {
   if (verified) {
     const normalizedVerified = {
       ...verified,
-      schemaVersion: 24,
+      schemaVersion: 25,
       specs: canonicalizeProductSpecs(verified.specs, verified.name, verified.category)
     };
     const catalogStatus = await storeProduct(db, normalizedVerified, "catalogue-vérifié");
@@ -1693,7 +1838,7 @@ export async function onRequestGet({ request, env }) {
   if (db) {
     try {
       const cachedProduct = await readCachedProduct(db, ean);
-      if (cachedProduct && cachedProduct.schemaVersion >= 24 &&
+      if (cachedProduct && cachedProduct.schemaVersion >= 25 &&
           meaningfulSpecCount(cachedProduct.specs) >= 3) {
         return json(cachedProduct, 200, 86400);
       }
@@ -1713,7 +1858,7 @@ export async function onRequestGet({ request, env }) {
       if (transientCachedFailure) {
         await db.prepare("DELETE FROM lookup_cache WHERE ean = ?").bind(ean).run();
       } else if (cachedLookup && (cachedLookup.status !== 200 ||
-          (cachedLookup.data && cachedLookup.data.schemaVersion >= 24 &&
+          (cachedLookup.data && cachedLookup.data.schemaVersion >= 25 &&
            meaningfulSpecCount(cachedLookup.data.specs) >= 3))) {
         return json(cachedLookup.data, cachedLookup.status, 300);
       }
@@ -1765,5 +1910,5 @@ export async function onRequestGet({ request, env }) {
     try { await storeLookup(db, ean, failure, 404, 900); }
     catch (error) { console.error("D1 lookup cache write failed:", error); }
   }
-  return json({ ...failure, apiRelease: "2026-12-19-acer-swift-lite-fix-v24" }, transientFailure ? 503 : 404, 0);
+  return json({ ...failure, apiRelease: "2026-12-19-universal-leclerc-extraction-fix-v25" }, transientFailure ? 503 : 404, 0);
 }
