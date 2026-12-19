@@ -34,3 +34,11 @@ Cloudflare fournira une adresse publique en pages.dev. À chaque mise à jour po
 ## Dépendances
 
 Le prototype charge jsPDF et JsBarcode depuis cdnjs, ainsi que les polices depuis Google Fonts. Une connexion Internet est donc nécessaire pour le chargement de ces ressources.
+
+
+## Recherche automatique par EAN
+
+- Route Cloudflare Pages Function : `/api/product?ean=...` (fichier `functions/api/product.js`).
+- Un premier enregistrement de démonstration vérifié est disponible pour l'EAN `0195951411163`, avec sources E.Leclerc et Auchan.
+- Les autres EAN passent par l'API Explorer d'UPCitemdb. Son offre gratuite annonce 100 requêtes combinées par jour ; les résultats peuvent être incomplets et doivent être vérifiés avant impression.
+- La fiche reste modifiable manuellement. Les codes EAN saisis ne sont pas conservés dans une base de données partagée dans cette version.
