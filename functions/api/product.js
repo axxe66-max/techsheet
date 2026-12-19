@@ -457,7 +457,7 @@ function mapTechnicalSpecs(candidates, productTitle = "", category = "") {
     const nfc = pick(/^nfc$/);
     const usb = pick(/^type de connecteur usb$/, /^connectique usb$/);
     const connectivity = existingConnectivity || [
-      network,
+      network || (/\b5g\b/i.test(title) ? "5G" : (/\b4g\b/i.test(title) ? "4G" : "")),
       wifi ? (/^(oui|yes|true)$/i.test(wifi) ? "Wi-Fi" : (/^wi.?fi/i.test(wifi) ? wifi : "Wi-Fi " + wifi)) : "",
       bluetooth ? (/^(oui|yes|true)$/i.test(bluetooth) ? "Bluetooth" : (/^bluetooth/i.test(bluetooth) ? bluetooth : "Bluetooth " + bluetooth)) : "",
       sim,
