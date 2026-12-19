@@ -39,7 +39,8 @@ export async function onRequestGet({ request }) {
       return new Response("Redirection d'image non autorisée.", { status: 403 });
     }
 
-    const type = (upstream.headers.get("content-type") || "").split(";")[0].toLowerCase();
+    const upstreamType = (upstream.headers.get("content-type") || "").split(";")[0].toLowerCase();
+    const type = upstreamType === "image/pjpeg" ? "image/jpeg" : upstreamType;
     if (!["image/jpeg", "image/png", "image/webp"].includes(type)) {
       return new Response("Le contenu récupéré n'est pas une image.", { status: 415 });
     }
