@@ -1,4 +1,28 @@
 const VERIFIED_PRODUCTS = {
+  "8806099121037": {
+    ean: "8806099121037",
+    found: true,
+    name: "Samsung Neo QLED 65 pouces 4K QN72H (2026)",
+    brand: "Samsung",
+    category: "Téléviseur",
+    family: "multimedia",
+    warranty: "2 ans",
+    image: "",
+    specs: [
+      { label: "Écran", value: "65 pouces (163 cm), Neo QLED" },
+      { label: "Image", value: "4K UHD 3840 × 2160, Quantum Mini LED et Quantum Dot" },
+      { label: "Fluidité", value: "50 Hz natif, DLG 120 Hz" },
+      { label: "Processeur", value: "NQ4 AI" },
+      { label: "Smart TV", value: "Tizen, Samsung Vision AI" },
+      { label: "Connectivité", value: "3 HDMI, 2 USB-A, Wi-Fi 5, Bluetooth 5.3" }
+    ],
+    sources: [
+      { label: "Samsung - fiche officielle", url: "https://www.samsung.com/fr/tvs/qled-tv/qn72h-65-inch-neo-qled-4k-mini-led-smart-tv-tq65qn72hauxxc/" },
+      { label: "Fnac - fiche produit", url: "https://www.fnac.com/mp56861826/TV-QLED-Samsung-TQ65QN72HAU-65-pouces-4K-UHD-Noir/w-4" },
+      { label: "El Corte Inglés - caractéristiques", url: "https://www.elcorteingles.pt/tecnologia/A202004967-tv-samsung-neo-qled-65-165-cm-65qn72h/" }
+    ],
+    notice: "Caractéristiques recoupées avec la fiche officielle Samsung et des fiches distributeurs. Vérifiez la référence exacte avant impression."
+  },
   "6942351431710": {
     ean: "6942351431710",
     found: true,
