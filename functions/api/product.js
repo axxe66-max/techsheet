@@ -1,7 +1,7 @@
 const VERIFIED_PRODUCTS = {
   "6939093020425": {
     ean: "6939093020425",
-    schemaVersion: 8,
+    schemaVersion: 9,
     found: true,
     name: "Redmi Note 17 5G 256 Go Noir",
     brand: "Xiaomi",
@@ -33,7 +33,7 @@ const VERIFIED_PRODUCTS = {
   },
   "8806097642671": {
     ean: "8806097642671",
-    schemaVersion: 8,
+    schemaVersion: 9,
     found: true,
     name: "Samsung Galaxy A17 5G noir 128 Go",
     brand: "Samsung",
@@ -67,7 +67,7 @@ const VERIFIED_PRODUCTS = {
 
   "8718863051726": {
     ean: "8718863051726",
-    schemaVersion: 8,
+    schemaVersion: 9,
     found: true,
     name: "TV PHILIPS Ambilight 139 cm 4K 55PUS8001 HDR10+ Dolby Atmos et DTS:X",
     brand: "Philips",
@@ -100,7 +100,7 @@ const VERIFIED_PRODUCTS = {
 
   "6942351429359": {
     ean: "6942351429359",
-    schemaVersion: 8,
+    schemaVersion: 9,
     found: true,
     name: "Hisense SMART TV Full HD 40A4S 40 pouces",
     brand: "Hisense",
@@ -133,7 +133,7 @@ const VERIFIED_PRODUCTS = {
   },
   "8806094908114": {
     ean: "8806094908114",
-    schemaVersion: 8,
+    schemaVersion: 9,
     found: true,
     name: "Samsung TQ65Q80CAT 65 pouces QLED 4K UHD",
     brand: "Samsung",
@@ -163,7 +163,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Classe énergétique G, consommation SDR/HDR et indice de réparabilité repris de la fiche E.Leclerc et de l'étiquette énergie Samsung. Indice de durabilité non indiqué pour cette référence."
   },
   "8806097322672": {
-    ean: "8806097322672", schemaVersion: 8, found: true,
+    ean: "8806097322672", schemaVersion: 9, found: true,
     name: "Samsung The Frame TV 65 pouces QLED 4K (2025)",
     brand: "Samsung", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -181,7 +181,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Caractéristiques reprises en priorité de la fiche E.Leclerc et complétées avec la documentation fabricant."
   },
   "8806099121037": {
-    ean: "8806099121037", schemaVersion: 8, found: true,
+    ean: "8806099121037", schemaVersion: 9, found: true,
     name: "Samsung Neo QLED 65 pouces 4K QN72H (2026)",
     brand: "Samsung", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -199,7 +199,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Caractéristiques recoupées avec la documentation fabricant. Vérifiez la référence exacte avant impression."
   },
   "6942351431710": {
-    ean: "6942351431710", schemaVersion: 8, found: true,
+    ean: "6942351431710", schemaVersion: 9, found: true,
     name: "Hisense 65E7S - TV QLED 4K UHD 65 pouces",
     brand: "Hisense", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -451,15 +451,15 @@ function mapTechnicalSpecs(candidates, productTitle = "", category = "") {
 
     const existingConnectivity = pick(/^connectivite$/);
     const network = pick(/^reseau mobile$/, /^technologie reseau mobile$/, /^generation reseau mobile$/);
-    const wifi = pick(/^norme wi fi$/, /^norme wifi$/, /^wifi standard$/);
-    const bluetooth = pick(/^norme bluetooth$/);
+    const wifi = pick(/^norme wi fi$/, /^norme wifi$/, /^wifi standard$/, /^wifi$/);
+    const bluetooth = pick(/^norme bluetooth$/, /^bluetooth$/);
     const sim = pick(/^nombre de sim$/, /^type de carte sim$/, /^dual sim$/);
     const nfc = pick(/^nfc$/);
     const usb = pick(/^type de connecteur usb$/, /^connectique usb$/);
     const connectivity = existingConnectivity || [
       network,
-      wifi && !/^(oui|yes|true)$/i.test(wifi) ? "Wi-Fi " + wifi : "",
-      bluetooth,
+      wifi ? (/^(oui|yes|true)$/i.test(wifi) ? "Wi-Fi" : (/^wi.?fi/i.test(wifi) ? wifi : "Wi-Fi " + wifi)) : "",
+      bluetooth ? (/^(oui|yes|true)$/i.test(bluetooth) ? "Bluetooth" : (/^bluetooth/i.test(bluetooth) ? bluetooth : "Bluetooth " + bluetooth)) : "",
       sim,
       /^(oui|yes|true)$/i.test(nfc) ? "NFC" : "",
       usb
@@ -485,9 +485,9 @@ function mapTechnicalSpecs(candidates, productTitle = "", category = "") {
     const screenExisting = pick(/^ecran$/);
     const screenSize = pick(/^taille ecran$/, /^taille de l ecran en pouces$/, /^screen size/);
     const screen = screenExisting || [screenSize ? withUnit(screenSize, "pouces") : titleSizeInches(), pick(/^resolution native$/, /^resolution ecran$/)].filter(Boolean).join(" ; ");
-    const processor = pick(/^processeur$/, /^modele du processeur$/, /^modele processeur$/, /^processor model$/, /^famille processeur$/);
+    const processor = pick(/^processeur$/, /^modele du processeur(?: ordinateurs?)?$/, /^modele processeur$/, /^processor model$/, /^famille processeur$/);
     const ram = pick(/^memoire vive$/, /^memoire vive ram$/, /^ram$/);
-    const storage = pick(/^stockage$/, /^capacite stockage$/, /^capacite de stockage$/, /^disque dur$/, /^ssd$/);
+    const storage = pick(/^stockage$/, /^capacite stockage$/, /^capacite de stockage$/, /^capacite du disque dur$/, /^disque dur$/, /^ssd$/);
     const graphics = pick(/^graphismes$/, /^carte graphique$/, /^gpu$/, /^modele carte graphique$/);
     const system = pick(/^systeme connectivite$/, /^systeme d exploitation$/, /^systeme exploitation$/, /^connectivite$/);
     return slot(
@@ -713,7 +713,7 @@ function makeLeclercProduct(raw, ean) {
 
   return {
     ean,
-    schemaVersion: 8,
+    schemaVersion: 9,
     found: true,
     name: cleanTitle || title,
     brand,
@@ -1127,7 +1127,7 @@ function mapDatakick(item, ean) {
     if (typeof feature === "string") add("Détail", feature);
   });
   return {
-    ean, schemaVersion: 8, found: true, name,
+    ean, schemaVersion: 9, found: true, name,
     brand: firstText(item.brand_name, item.brand, item.manufacturer),
     category: "", family: "autre", warranty: "", sparePartsDuration: "",
     image: imageCandidate(item.images || item.image || item.thumbnail),
@@ -1188,7 +1188,7 @@ async function storeProduct(db, product, source) {
 function withCatalogStatus(product, catalogStatus) {
   return {
     ...product,
-    apiRelease: "2026-12-19-fixed-product-templates-v8",
+    apiRelease: "2026-12-19-fixed-product-templates-v9",
     catalog: catalogStatus
   };
 }
@@ -1226,7 +1226,7 @@ export async function onRequestGet({ request, env }) {
       staleCacheCleared = true;
     }
     return json({
-      apiRelease: "2026-12-19-fixed-product-templates-v8",
+      apiRelease: "2026-12-19-fixed-product-templates-v9",
       mapperAvailable: typeof makeLeclercProduct === "function",
       requestedEan: ean,
       curatedRecord: Boolean(VERIFIED_PRODUCTS[ean]),
@@ -1245,7 +1245,7 @@ export async function onRequestGet({ request, env }) {
   if (verified) {
     const normalizedVerified = {
       ...verified,
-      schemaVersion: 8,
+      schemaVersion: 9,
       specs: canonicalizeProductSpecs(verified.specs, verified.name, verified.category)
     };
     const catalogStatus = await storeProduct(db, normalizedVerified, "catalogue-vérifié");
@@ -1256,7 +1256,7 @@ export async function onRequestGet({ request, env }) {
   if (db) {
     try {
       const cachedProduct = await readCachedProduct(db, ean);
-      if (cachedProduct && cachedProduct.schemaVersion >= 8 &&
+      if (cachedProduct && cachedProduct.schemaVersion >= 9 &&
           meaningfulSpecCount(cachedProduct.specs) >= 3) {
         return json(cachedProduct, 200, 86400);
       }
@@ -1276,7 +1276,7 @@ export async function onRequestGet({ request, env }) {
       if (transientCachedFailure) {
         await db.prepare("DELETE FROM lookup_cache WHERE ean = ?").bind(ean).run();
       } else if (cachedLookup && (cachedLookup.status !== 200 ||
-          (cachedLookup.data && cachedLookup.data.schemaVersion >= 8 &&
+          (cachedLookup.data && cachedLookup.data.schemaVersion >= 9 &&
            meaningfulSpecCount(cachedLookup.data.specs) >= 3))) {
         return json(cachedLookup.data, cachedLookup.status, 300);
       }
@@ -1328,5 +1328,5 @@ export async function onRequestGet({ request, env }) {
     try { await storeLookup(db, ean, failure, 404, 900); }
     catch (error) { console.error("D1 lookup cache write failed:", error); }
   }
-  return json({ ...failure, apiRelease: "2026-12-19-fixed-product-templates-v8" }, transientFailure ? 503 : 404, 0);
+  return json({ ...failure, apiRelease: "2026-12-19-fixed-product-templates-v9" }, transientFailure ? 503 : 404, 0);
 }
