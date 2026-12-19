@@ -153,9 +153,8 @@ document.addEventListener('DOMContentLoaded', () => {
           sourceRow.append(link);
         });
         card.append(sourceRow);
-      } else if (product.notice) {
-        addText(card, 'p', 'lookup-note', product.notice);
       }
+      if (product.notice) addText(card, 'p', 'lookup-note', product.notice);
 
       results.append(card);
     });
