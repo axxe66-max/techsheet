@@ -1,7 +1,7 @@
 const VERIFIED_PRODUCTS = {
   "8718863051726": {
     ean: "8718863051726",
-    schemaVersion: 2,
+    schemaVersion: 3,
     found: true,
     name: "TV PHILIPS Ambilight 139 cm 4K 55PUS8001 HDR10+ Dolby Atmos et DTS:X",
     brand: "Philips",
@@ -34,7 +34,7 @@ const VERIFIED_PRODUCTS = {
 
   "8806094908114": {
     ean: "8806094908114",
-    schemaVersion: 2,
+    schemaVersion: 3,
     found: true,
     name: "Samsung TQ65Q80CAT 65 pouces QLED 4K UHD",
     brand: "Samsung",
@@ -64,7 +64,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Classe énergétique G, consommation SDR/HDR et indice de réparabilité repris de la fiche E.Leclerc et de l'étiquette énergie Samsung. Indice de durabilité non indiqué pour cette référence."
   },
   "8806097322672": {
-    ean: "8806097322672", schemaVersion: 2, found: true,
+    ean: "8806097322672", schemaVersion: 3, found: true,
     name: "Samsung The Frame TV 65 pouces QLED 4K (2025)",
     brand: "Samsung", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -82,7 +82,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Caractéristiques reprises en priorité de la fiche E.Leclerc et complétées avec la documentation fabricant."
   },
   "8806099121037": {
-    ean: "8806099121037", schemaVersion: 2, found: true,
+    ean: "8806099121037", schemaVersion: 3, found: true,
     name: "Samsung Neo QLED 65 pouces 4K QN72H (2026)",
     brand: "Samsung", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -100,7 +100,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Caractéristiques recoupées avec la documentation fabricant. Vérifiez la référence exacte avant impression."
   },
   "6942351431710": {
-    ean: "6942351431710", schemaVersion: 2, found: true,
+    ean: "6942351431710", schemaVersion: 3, found: true,
     name: "Hisense 65E7S - TV QLED 4K UHD 65 pouces",
     brand: "Hisense", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -312,75 +312,102 @@ function extractLeclercEnvironmentalData(lines) {
   for (let i = 0; i < lines.length; i++) {
     const line = String(lines[i] || "").trim();
     const key = normalizeTechLabel(line);
+    const previous = String(lines[i - 1] || "").trim();
+    const next = String(lines[i + 1] || "").trim();
+
     if (/classe energetique|classe d efficacite energetique/.test(key)) {
-      const inline = line.match(/(?:est|:|：)?\s*([A-G])\s*$/i);
+      const inline = line.match(/(?:\||est|:|：)\s*([A-G])\s*$/i);
       if (inline) energyClass = inline[1].toUpperCase();
       for (let j = i + 1; !energyClass && j <= Math.min(i + 3, lines.length - 1); j++) {
-        const candidate = parseEnergyClass(lines[j]);
-        if (candidate && /^[A-G]$/i.test(String(lines[j]).trim())) energyClass = candidate;
+        const candidate = String(lines[j] || "").trim();
+        if (/^[A-G]$/i.test(candidate)) energyClass = candidate.toUpperCase();
       }
     }
+
     if (/indice de reparabilite/.test(key)) {
-      repairabilityIndex = parseScore(line) ?? parseScore(lines[i + 1]) ?? repairabilityIndex;
+      repairabilityIndex = parseScore(line) ?? parseScore(next) ?? parseScore(previous) ?? repairabilityIndex;
     }
     if (/indice de durabilite/.test(key)) {
-      durabilityIndex = parseScore(line) ?? parseScore(lines[i + 1]) ?? durabilityIndex;
+      durabilityIndex = parseScore(line) ?? parseScore(next) ?? parseScore(previous) ?? durabilityIndex;
     }
     if (/classe de reparabilite/.test(key)) {
-      repairabilityClass = parseRepairabilityClass(line) || parseRepairabilityClass(lines[i + 1]) || repairabilityClass;
+      repairabilityClass = parseRepairabilityClass(line) || parseRepairabilityClass(next) || repairabilityClass;
     }
     if (/disponibilite des pieces detachees|pieces detachees/.test(key)) {
-      const match = line.match(/(\d+\s*ans?)/i);
-      sparePartsDuration = match ? match[1] : (String(lines[i + 1] || "").trim() || sparePartsDuration);
+      const match = line.match(/(\d+\s*(?:ans?|annees?))/i);
+      sparePartsDuration = match ? match[1] : (next || sparePartsDuration);
     }
     if (/garantie legale|garantie constructeur/.test(key)) {
-      const match = line.match(/(\d+\s*ans?)/i);
-      warranty = match ? match[1] : (String(lines[i + 1] || "").trim() || warranty);
+      const match = line.match(/(\d+\s*(?:ans?|annees?))/i);
+      warranty = match ? match[1] : (next || warranty);
     }
     if (/consommation.*(?:1000|1000h|1000 heures)/.test(key)) {
-      const value = String(lines[i + 1] || "").trim();
+      const value = line.match(/(?:\||:|：)\s*(.+)$/)?.[1] || next;
       if (value) energyConsumption = value;
     }
   }
+
   return { energyClass, energyConsumption, repairabilityIndex, durabilityIndex, repairabilityClass, sparePartsDuration, warranty };
+}
+
+function parsePagePairs(lines, start = 0, end = lines.length) {
+  const pairs = [];
+  const add = (labelInput, valueInput) => {
+    const label = String(labelInput || "").replace(/\s+/g, " ").trim();
+    const value = String(valueInput || "").replace(/\s+/g, " ").trim();
+    if (!label || !value || label.length > 80 || value.length > 260) return;
+    const key = normalizeTechLabel(label);
+    if (/^(voir|en savoir|caracteristiques|avis|acheter|prix|ean|menu|retour)$/.test(key)) return;
+    if (/^[0-9]{13}$/.test(label)) return;
+    if (/^[0-9]+([.,][0-9]+)?\s*(€|eur)$/.test(value.toLowerCase())) return;
+    if (pairs.some(pair => normalizeTechLabel(pair.label) === key)) return;
+    pairs.push({ label, value });
+  };
+
+  for (let i = start; i < end; i++) {
+    const line = String(lines[i] || "").trim();
+    if (!line) continue;
+    const separated = line.match(/^([^|:：]{2,76})\s*[|:：]\s*(.{1,260})$/);
+    if (separated) add(separated[1], separated[2]);
+    if (i + 1 < end) {
+      const key = normalizeTechLabel(line);
+      const next = String(lines[i + 1] || "").trim();
+      const likelyLabel =
+        /^(taille|technologie|type|resolution|frequence|smart tv|systeme|compatible hdr|hdr|nombre|puissance|connectivite|wifi|wi fi|bluetooth|hdmi|usb|ethernet|audio|marque|modele|reference|classe|consommation|indice|disponibilite|garantie|pieces detachees)/.test(key);
+      if (likelyLabel) add(line, next);
+    }
+  }
+  return pairs;
 }
 
 function parseLeclercProductPage(html, ean, productTitle = "") {
   const lines = leclercHtmlLines(html);
-  if (!lines.length) return { specs: [], warranty: "", energyClass: "", energyConsumption: "", repairabilityIndex: null, durabilityIndex: null, repairabilityClass: "", sparePartsDuration: "", image: "" };
+  if (!lines.length) {
+    return {
+      specs: [], warranty: "", energyClass: "", energyConsumption: "",
+      repairabilityIndex: null, durabilityIndex: null, repairabilityClass: "",
+      sparePartsDuration: "", image: ""
+    };
+  }
 
   const environmental = extractLeclercEnvironmentalData(lines);
   const image = extractMetaImage(html);
-  const eanIndex = lines.findIndex(line => line === ean || line.includes(ean));
   const sectionCandidates = [];
-  for (let i = 0; i < (eanIndex >= 0 ? eanIndex : lines.length); i++) {
+  for (let i = 0; i < lines.length; i++) {
     const key = normalizeTechLabel(lines[i]);
     if (key === "caracteristiques" || key.startsWith("caracteristiques ")) sectionCandidates.push(i);
   }
-  const start = sectionCandidates.length ? sectionCandidates[sectionCandidates.length - 1] : -1;
-  const pairs = [];
-  if (start >= 0) {
-    let end = Math.min(lines.length, start + 140);
-    for (let i = start + 1; i < end; i++) {
-      const key = normalizeTechLabel(lines[i]);
-      if (["avis client", "voir les avis", "options de livraison", "ajouter au panier"].some(word => key.startsWith(word))) {
-        end = i;
-        break;
-      }
-    }
-    for (let i = start + 1; i < end - 1; i++) {
-      const label = lines[i];
-      const value = lines[i + 1];
-      const key = normalizeTechLabel(label);
-      if (!label || !value || label.length > 72 || value.length > 240) continue;
-      if (/^(voir|en savoir|caracteristiques|avis|acheter|prix|ean)$/.test(key)) continue;
-      if (/^[0-9]{13}$/.test(label) || /^[0-9]+([.,][0-9]+)?\s*(€|eur)$/.test(value.toLowerCase())) continue;
-      if (/indice de (reparabilite|durabilite)|classe energetique|classe d efficacite energetique|garantie legale|pieces detachees/.test(key)) continue;
-      if (pairs.some(pair => normalizeTechLabel(pair.label) === key)) continue;
-      pairs.push({ label, value });
+  const start = sectionCandidates.length ? sectionCandidates[sectionCandidates.length - 1] + 1 : 0;
+  let end = Math.min(lines.length, start + 220);
+  for (let i = start; i < end; i++) {
+    const key = normalizeTechLabel(lines[i]);
+    if (["avis client", "voir les avis", "options de livraison", "ajouter au panier"].some(word => key.startsWith(word))) {
+      end = i;
+      break;
     }
   }
 
+  const pairs = parsePagePairs(lines, start, end);
   const mapped = [];
   const add = (label, pair) => {
     if (!pair || mapped.length >= 6) return;
@@ -389,18 +416,28 @@ function parseLeclercProductPage(html, ean, productTitle = "") {
   };
   const find = regex => pairs.find(pair => regex.test(normalizeTechLabel(pair.label)));
   const tvCategory = /\b(tv|tele|téléviseur|television)\b/i.test(productTitle);
+
   if (tvCategory) {
     add("Taille écran", find(/taille.*(ecran|pouces)|diagonale/));
-    add("Technologie", find(/technologie de dalle|type d'ecran|type de television/));
+    add("Technologie", find(/technologie|type d'ecran|type de television/));
     add("Résolution", find(/resolution native|resolution|definition/));
     add("Fluidité", find(/frequence de rafraichissement|frequence native|frequence/));
-    add("Smart TV", find(/smart tv|systeme d'exploitation/));
+    add("Smart TV", find(/smart tv|systeme d'exploitation|os$/));
     add("HDR", find(/compatible hdr|hdr/));
-    add("Audio", find(/puissance totale|puissance son|nombre de haut-parleurs|dolby atmos/));
+
+    const audio = [
+      (find(/puissance totale|puissance.*watts|output power/) || {}).value,
+      (find(/nombre de haut-parleurs|haut-parleurs/) || {}).value,
+      (find(/dolby atmos|dts:x/) || {}).value
+    ].filter(Boolean).join(" ; ");
+    if (audio) add("Audio", { value: audio });
+
     const connection = [
-      (find(/connectivite sans fil|wifi/) || {}).value,
+      (find(/nombre.*hdmi|prises hdmi|hdmi/) || {}).value,
+      (find(/nombre.*usb|ports usb|usb/) || {}).value,
+      (find(/connectivite sans fil|wifi|wi fi/) || {}).value,
       (find(/bluetooth/) || {}).value,
-      (find(/nombre.*hdmi|prises hdmi/) || {}).value
+      (find(/ethernet|rj45/) || {}).value
     ].filter(Boolean).join(" ; ");
     if (connection) add("Connectique", { value: connection });
   } else {
@@ -416,79 +453,66 @@ function parseLeclercProductPage(html, ean, productTitle = "") {
   return { specs: mapped, ...environmental, image };
 }
 
-function makeLeclercProduct(raw, ean) {
-  if (!raw || typeof raw !== "object") return null;
-  const responseEan = firstText(raw.ean, raw.data_layer && raw.data_layer.ean);
-  if (responseEan && responseEan !== ean) return null;
-  const title = firstText(raw.title, raw.name, raw.data_layer && raw.data_layer.name);
-  if (!title) return null;
+function findPageText(value, depth = 0) {
+  if (typeof value === "string") return value.length > 80 ? value : "";
+  if (!value || typeof value !== "object" || depth > 4) return "";
+  const preferred = ["response", "html", "content", "page_source", "source", "text", "body", "data", "result"];
+  for (const key of preferred) {
+    if (value[key] !== undefined) {
+      const found = findPageText(value[key], depth + 1);
+      if (found) return found;
+    }
+  }
+  for (const item of Object.values(value)) {
+    const found = findPageText(item, depth + 1);
+    if (found) return found;
+  }
+  return "";
+}
 
-  const category = firstText(raw.category, raw.product_type, raw.data_layer && raw.data_layer.category);
-  const family = familyFrom(category + " " + title);
-  const image = imageCandidate(
-    raw.image || raw.image_url || raw.imageUrl || raw.main_image || raw.mainImage ||
-    raw.thumbnail || raw.images || raw.pictures || raw.media ||
-    (raw.data_layer && raw.data_layer.image)
-  );
-  const productSlug = raw.offer && raw.offer.elected_offer && raw.offer.elected_offer.slug;
-  let productUrl = firstText(raw.product_url, raw.canonical_url, raw.url);
-  if (!productUrl && productSlug) productUrl = new URL(productSlug, "https://www.e.leclerc/").toString();
-  if (!productUrl) productUrl = "https://www.e.leclerc/";
-
-  const specs = collectLeclercSpecs(raw);
-  const warranty = firstText(raw.warranty, raw.guarantee, raw.garantie);
-  const energyClass = parseEnergyClass(firstText(raw.energy_class, raw.energyClass, raw.energy_efficiency_class, raw.energyEfficiencyClass, raw.classe_energetique, raw.classeEnergie));
-  const energyConsumption = firstText(raw.energy_consumption, raw.energyConsumption, raw.consumption_1000h, raw.consommation_energetique);
-  const repairabilityIndex = parseScore(firstText(raw.repairability_index, raw.repairabilityIndex, raw.repairability_score, raw.indice_reparabilite, raw.indiceReparabilite));
-  const durabilityIndex = parseScore(firstText(raw.durability_index, raw.durabilityIndex, raw.durability_score, raw.indice_durabilite, raw.indiceDurabilite));
-  const repairabilityClass = parseRepairabilityClass(firstText(raw.repairability_class, raw.repairabilityClass, raw.classe_reparabilite));
-  const sparePartsDuration = firstText(raw.spare_parts_duration, raw.sparePartsDuration, raw.spare_parts_availability, raw.disponibilite_pieces_detachees);
-  const energyLabelUrl = firstText(raw.energy_label_url, raw.energyLabelUrl, raw.energy_label, raw.energyLabel);
-
-  return {
-    ean,
-    schemaVersion: 2,
-    found: true,
-    name: title,
-    brand: firstText(raw.brand, raw.data_layer && raw.data_layer.brand),
-    category,
-    family,
-    warranty,
-    sparePartsDuration,
-    image,
-    energyClass,
-    energyConsumption,
-    energyLabelUrl,
-    repairabilityIndex,
-    durabilityIndex,
-    repairabilityClass,
-    specs,
-    sources: [{ label: "E.Leclerc - fiche produit", url: productUrl }],
-    notice: "Fiche E.Leclerc prioritaire. Les données non disponibles sur la source restent vides."
-  };
+async function fetchPageWithPiloterr(path, source, apiKey, options = {}) {
+  const endpoint = new URL("https://api.piloterr.com" + path);
+  endpoint.searchParams.set("query", source);
+  if (options.waitSeconds) endpoint.searchParams.set("wait_in_seconds", String(options.waitSeconds));
+  const response = await fetch(endpoint.toString(), {
+    headers: { "Accept": "application/json", "x-api-key": apiKey }
+  });
+  if (!response.ok) {
+    const errorBody = await response.text().catch(() => "");
+    return { ok: false, status: response.status, error: errorBody.slice(0, 250) };
+  }
+  const body = await response.json().catch(() => null);
+  return { ok: true, html: findPageText(body) };
 }
 
 async function enrichWithLeclercPage(product, apiKey) {
   const source = product.sources && product.sources[0] && product.sources[0].url;
   if (!source || !source.startsWith("https://www.e.leclerc/")) return product;
 
-  const endpoint = new URL("https://api.piloterr.com/v2/website/crawler");
-  endpoint.searchParams.set("query", source);
-  endpoint.searchParams.set("return_page_source", "true");
   try {
-    const response = await fetch(endpoint.toString(), {
-      headers: { "Accept": "application/json", "x-api-key": apiKey }
-    });
-    if (!response.ok) {
-      console.warn("E.Leclerc page crawler returned HTTP", response.status);
-      product.notice = "Produit identifié sur E.Leclerc. Les informations complémentaires n'ont pas pu être récupérées.";
+    let result = await fetchPageWithPiloterr("/v2/website/crawler", source, apiKey);
+    let parsed = result.ok && result.html
+      ? parseLeclercProductPage(result.html, product.ean, product.name + " " + product.category)
+      : null;
+
+    // Use a browser-rendered page only when the static crawler did not expose
+    // enough technical attributes. Rendering is more expensive, so it is conditional.
+    if (!parsed || parsed.specs.length < 3) {
+      const rendered = await fetchPageWithPiloterr("/v2/website/rendering", source, apiKey, { waitSeconds: 2 });
+      if (rendered.ok && rendered.html) {
+        const renderedParsed = parseLeclercProductPage(rendered.html, product.ean, product.name + " " + product.category);
+        if (!parsed || renderedParsed.specs.length > parsed.specs.length) parsed = renderedParsed;
+      }
+    }
+
+    if (!parsed) {
+      product.notice = "Produit identifié sur E.Leclerc, mais les caractéristiques détaillées n'ont pas pu être récupérées automatiquement.";
       return product;
     }
-    const html = await response.json();
-    if (typeof html !== "string" || !html.length) return product;
 
-    const parsed = parseLeclercProductPage(html, product.ean, product.name + " " + product.category);
-    if ((!product.specs || product.specs.length === 0) && parsed.specs.length) product.specs = parsed.specs;
+    if ((!Array.isArray(product.specs) || parsed.specs.length > product.specs.length) && parsed.specs.length) {
+      product.specs = parsed.specs;
+    }
     if (!product.warranty && parsed.warranty) product.warranty = parsed.warranty;
     if (!product.sparePartsDuration && parsed.sparePartsDuration) product.sparePartsDuration = parsed.sparePartsDuration;
     if (!product.energyClass && parsed.energyClass) product.energyClass = parsed.energyClass;
@@ -498,12 +522,12 @@ async function enrichWithLeclercPage(product, apiKey) {
     if (!product.repairabilityClass && parsed.repairabilityClass) product.repairabilityClass = parsed.repairabilityClass;
     if (!product.image && parsed.image) product.image = parsed.image;
 
-    product.notice = product.specs.length
-      ? "Fiche E.Leclerc enrichie. Vérifiez la référence et les informations réglementaires avant impression."
-      : "Produit identifié sur E.Leclerc. Les caractéristiques détaillées restent à confirmer sur la fiche source.";
+    product.notice = product.specs && product.specs.length >= 3
+      ? "Fiche E.Leclerc enrichie. Vérifiez les caractéristiques et les informations réglementaires avant impression."
+      : "Produit reconnu, mais les caractéristiques restent incomplètes. Complétez la fiche avant impression.";
   } catch (error) {
-    console.warn("E.Leclerc page crawl failed:", error);
-    product.notice = "Produit identifié sur E.Leclerc. Les informations complémentaires n'ont pas pu être récupérées.";
+    console.warn("E.Leclerc page enrichment failed:", error);
+    product.notice = "Produit identifié sur E.Leclerc. Les caractéristiques détaillées n'ont pas pu être récupérées automatiquement.";
   }
   return product;
 }
@@ -558,7 +582,7 @@ function mapDatakick(item, ean) {
     if (typeof feature === "string") add("Détail", feature);
   });
   return {
-    ean, schemaVersion: 2, found: true, name,
+    ean, schemaVersion: 3, found: true, name,
     brand: firstText(item.brand_name, item.brand, item.manufacturer),
     category: "", family: "autre", warranty: "", sparePartsDuration: "",
     image: imageCandidate(item.images || item.image || item.thumbnail),
@@ -647,13 +671,17 @@ export async function onRequestGet({ request, env }) {
   if (db) {
     try {
       const cachedProduct = await readCachedProduct(db, ean);
-      if (cachedProduct && cachedProduct.schemaVersion === 2) {
+      if (cachedProduct && cachedProduct.schemaVersion >= 3 &&
+          Array.isArray(cachedProduct.specs) && cachedProduct.specs.length >= 3) {
         return json(cachedProduct, 200, 86400);
       }
       // An earlier result without characteristics is not treated as a final product
       // record; allow the primary source to enrich it once more.
       const cachedLookup = await readCachedLookup(db, ean);
-      if (cachedLookup) return json(cachedLookup.data, cachedLookup.status, 300);
+      if (cachedLookup && (cachedLookup.status !== 200 ||
+          (cachedLookup.data && Array.isArray(cachedLookup.data.specs) && cachedLookup.data.specs.length >= 3))) {
+        return json(cachedLookup.data, cachedLookup.status, 300);
+      }
     } catch (error) {
       console.error("TechSheet D1 read failed:", error);
     }
@@ -667,10 +695,6 @@ export async function onRequestGet({ request, env }) {
       if (result.product) {
         const catalogStatus = await storeProduct(db, result.product, "E.Leclerc");
         const responseProduct = withCatalogStatus(result.product, catalogStatus);
-        if (!result.product.specs || result.product.specs.length === 0) {
-          try { await storeLookup(db, ean, responseProduct, 200, 86400); }
-          catch (error) { console.error("D1 incomplete product cache write failed:", error); }
-        }
         return json(responseProduct, 200, 0);
       }
       if (result.error) leclercMessage = result.error;
