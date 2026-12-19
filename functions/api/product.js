@@ -2,7 +2,7 @@ const VERIFIED_PRODUCTS = {
 
   "0199274055424": {
     ean: "0199274055424",
-    schemaVersion: 18,
+    schemaVersion: 19,
     found: true,
     name: "IdeaPad Slim 3 15AMN8 15,6 pouces",
     brand: "Lenovo",
@@ -36,7 +36,7 @@ const VERIFIED_PRODUCTS = {
 
   "8806097855040": {
     ean: "8806097855040",
-    schemaVersion: 18,
+    schemaVersion: 19,
     found: true,
     name: "Galaxy Tab A11+ 128 Go Wi-Fi Gris Anthracite",
     brand: "Samsung",
@@ -66,9 +66,41 @@ const VERIFIED_PRODUCTS = {
     notice: "Caractéristiques essentielles vérifiées sur E.Leclerc et Samsung. Classe énergétique E et disponibilité des pièces détachées 7 ans indiquées par E.Leclerc. Le modèle Wi-Fi n'intègre pas de connexion mobile."
   },
 
+  "0195951378718": {
+    ean: "0195951378718",
+    schemaVersion: 19,
+    found: true,
+    name: "AirPods 5",
+    brand: "Apple",
+    category: "Écouteurs",
+    family: "multimedia",
+    warranty: "2 ans",
+    sparePartsDuration: "Non",
+    image: "https://media.e.leclerc/0195951378718_1?fit=fit&fmt=webP&hei=450&op_sharpen=1&qlt=85&resmode=bilin&trim=0.5%2Cwhites&wid=450",
+    energyClass: "",
+    energyConsumption: "",
+    energyLabelUrl: "",
+    repairabilityIndex: null,
+    durabilityIndex: null,
+    repairabilityClass: "",
+    specs: [
+      { label: "Type / technologie", value: "Écouteurs semi-intra-auriculaires ; True Wireless Stereo (TWS)" },
+      { label: "Fonctions audio", value: "Réduction active du bruit ; audio adaptatif ; mode Transparence ; audio spatial personnalisé avec suivi des mouvements de la tête ; égalisation adaptative" },
+      { label: "Micros / appels", value: "Deux micros beamforming ; micro orienté vers l'intérieur ; microphone intégré" },
+      { label: "Autonomie / recharge", value: "Jusqu'à 5 h par charge avec ANC ; jusqu'à 22 h avec le boîtier ; 5 min de charge offrent environ 1 h d'écoute" },
+      { label: "Connectivité / boîtier", value: "Bluetooth 5.3 ; boîtier sans fil USB-C, compatible chargeurs Apple Watch et Qi ; haut-parleur Localiser" },
+      { label: "Protection / accessoires", value: "IP57 ; boîtier de charge inclus ; documentation incluse ; adaptateur secteur non inclus" }
+    ],
+    sources: [
+      { label: "E.Leclerc - fiche produit", url: "https://www.e.leclerc/fp/apple-airpods-5-avec-boitier-de-charge-sans-fil-magsafe-a-reduction-de-bruit-active-blanc-0195951378718" },
+      { label: "Apple France - caractéristiques techniques", url: "https://www.apple.com/fr/airpods-5/specs/" },
+      { label: "Apple France - présentation AirPods 5", url: "https://www.apple.com/fr/airpods-5/" }
+    ],
+    notice: "Titre volontairement normalisé en « AirPods 5 ». E.Leclerc confirme la réduction active du bruit, les micros, le True Wireless, le Bluetooth, le format semi-intra-auriculaire, le boîtier et la garantie de 2 ans. Les autonomies, fonctions audio, Bluetooth 5.3 et IP57 proviennent de la fiche officielle Apple. E.Leclerc indique qu'aucune pièce détachée n'est disponible et que l'adaptateur secteur n'est pas inclus."
+  },
   "6932554405632": {
     ean: "6932554405632",
-    schemaVersion: 18,
+    schemaVersion: 19,
     found: true,
     name: "Xiaomi Redmi Note 14 5G 8 Go / 256 Go Midnight Black",
     brand: "Xiaomi",
@@ -100,7 +132,7 @@ const VERIFIED_PRODUCTS = {
   },
   "6939093020425": {
     ean: "6939093020425",
-    schemaVersion: 18,
+    schemaVersion: 19,
     found: true,
     name: "Redmi Note 17 5G 256 Go Noir",
     brand: "Xiaomi",
@@ -132,7 +164,7 @@ const VERIFIED_PRODUCTS = {
   },
   "8806097642671": {
     ean: "8806097642671",
-    schemaVersion: 18,
+    schemaVersion: 19,
     found: true,
     name: "Samsung Galaxy A17 5G noir 128 Go",
     brand: "Samsung",
@@ -166,7 +198,7 @@ const VERIFIED_PRODUCTS = {
 
   "8718863051726": {
     ean: "8718863051726",
-    schemaVersion: 18,
+    schemaVersion: 19,
     found: true,
     name: "TV PHILIPS Ambilight 139 cm 4K 55PUS8001 HDR10+ Dolby Atmos et DTS:X",
     brand: "Philips",
@@ -199,7 +231,7 @@ const VERIFIED_PRODUCTS = {
 
   "6942351429359": {
     ean: "6942351429359",
-    schemaVersion: 18,
+    schemaVersion: 19,
     found: true,
     name: "Hisense SMART TV Full HD 40A4S 40 pouces",
     brand: "Hisense",
@@ -232,7 +264,7 @@ const VERIFIED_PRODUCTS = {
   },
   "8806094908114": {
     ean: "8806094908114",
-    schemaVersion: 18,
+    schemaVersion: 19,
     found: true,
     name: "Samsung TQ65Q80CAT 65 pouces QLED 4K UHD",
     brand: "Samsung",
@@ -262,7 +294,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Classe énergétique G, consommation SDR/HDR et indice de réparabilité repris de la fiche E.Leclerc et de l'étiquette énergie Samsung. Indice de durabilité non indiqué pour cette référence."
   },
   "8806097322672": {
-    ean: "8806097322672", schemaVersion: 18, found: true,
+    ean: "8806097322672", schemaVersion: 19, found: true,
     name: "Samsung The Frame TV 65 pouces QLED 4K (2025)",
     brand: "Samsung", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -280,7 +312,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Caractéristiques reprises en priorité de la fiche E.Leclerc et complétées avec la documentation fabricant."
   },
   "8806099121037": {
-    ean: "8806099121037", schemaVersion: 18, found: true,
+    ean: "8806099121037", schemaVersion: 19, found: true,
     name: "Samsung Neo QLED 65 pouces 4K QN72H (2026)",
     brand: "Samsung", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -298,7 +330,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Caractéristiques recoupées avec la documentation fabricant. Vérifiez la référence exacte avant impression."
   },
   "6942351431710": {
-    ean: "6942351431710", schemaVersion: 18, found: true,
+    ean: "6942351431710", schemaVersion: 19, found: true,
     name: "Hisense 65E7S - TV QLED 4K UHD 65 pouces",
     brand: "Hisense", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -356,7 +388,7 @@ function familyFrom(text) {
     .trim();
 
   // Consumer electronics and IT: keep tokens explicit to avoid incidental matches.
-  if (/\b(tv|tele|televiseur|television|smartphone|telephone|iphone|galaxy|redmi|xiaomi|tablette|tablettes|tablet|ipad|ordinateur|pc|informatique|laptop|notebook|chromebook|xiaomi pad|redmi pad|oneplus pad|honor pad|matepad|lenovo tab|surface pro|surface go|audio|casque|ecouteurs?|enceinte|barre de son|console|moniteur|ecran|imprimante|appareil photo|camera|drone|video projecteur|projecteur|gaming|multimedia|clavier|souris|webcam|disque dur|cle usb|carte memoire|hub usb|station d accueil|peripherique)\b/.test(value)) {
+  if (/\b(tv|tele|televiseur|television|smartphone|telephone|iphone|galaxy|redmi|xiaomi|tablette|tablettes|tablet|ipad|ordinateur|pc|informatique|laptop|notebook|chromebook|xiaomi pad|redmi pad|oneplus pad|honor pad|matepad|lenovo tab|surface pro|surface go|audio|airpods?|casque|ecouteurs?|enceinte|barre de son|console|moniteur|ecran|imprimante|appareil photo|camera|drone|video projecteur|projecteur|gaming|multimedia|clavier|souris|webcam|disque dur|cle usb|carte memoire|hub usb|station d accueil|peripherique)\b/.test(value)) {
     return "multimedia";
   }
 
@@ -381,6 +413,12 @@ function cleanProductTitle(title, brand = "", category = "") {
   if (!original) return "";
 
   const kind = normalizeTechLabel(category + " " + original);
+  if (/\bairpods?\b/i.test(kind)) {
+    const model = original.match(/\bAirPods?\s+(Pro\s*\d+|Max(?:\s*\d+)?|\d+)\b/i);
+    if (model) return "AirPods " + model[1].replace(/\s+/g, " ").trim();
+    return "AirPods";
+  }
+
   if (/ordinateur portable|pc portable|laptop|macbook|notebook/.test(kind)) {
     const model = original.match(/\b(MacBook\s+(?:Air|Pro))\b/i);
     const screen = original.match(/\(\s*([0-9]{1,2}(?:[.,][0-9]+)?)\s*["”]\s*\)/) ||
@@ -495,7 +533,7 @@ function mapTechnicalSpecs(candidates, productTitle = "", category = "") {
   const isTablet = /tablette|tablettes|tablet|ipad|galaxy\s*tab|\b(?:xiaomi|redmi|oneplus|honor)\s*pad\b|\b(?:huawei\s*)?matepad\b|lenovo\s*tab\s*[a-z]?\d|amazon\s*fire\s*(?:hd\s*)?(?:tablet|tab)|surface\s*(?:pro|go)\b/.test(kind);
   const isPhone = !isTablet && /smartphone|telephone mobile|telephone portable|\biphone\b|\bgalaxy\b|\bredmi\b|\bxiaomi\b|\bpixel\b|\boneplus\b/.test(kind);
   const isMonitor = !isTV && /moniteur|monitor|ecran pc|ecran ordinateur|ecran informatique/.test(kind);
-  const isAudio = /casque|ecouteur|enceinte|barre de son|soundbar|haut parleur|speaker|micro casque|earbuds|headphones/.test(kind);
+  const isAudio = /airpods?|casque|ecouteur|enceinte|barre de son|soundbar|haut parleur|speaker|micro casque|earbuds|headphones/.test(kind);
 
   // Standard smartphone template: always the same six selling criteria, in the same order.
   if (isPhone) {
@@ -746,17 +784,43 @@ function mapTechnicalSpecs(candidates, productTitle = "", category = "") {
     );
   }
 
-  // Standard audio-product template for headphones, earbuds, speakers and soundbars.
+  // Standard audio-product template for headphones, earbuds and speakers.
   if (isAudio) {
-    const type = pick(/^type$/, /^format$/, /^type de produit$/);
-    const sound = pick(/^audio$/, /^puissance audio$/, /^puissance sonore$/, /^haut parleurs$/, /^transducteurs$/, /^diametre des haut parleurs$/, /^codec audio$/, /^reponse en frequence$/, /^bande passante$/);
-    const noise = pick(/^reduction de bruit active$/, /^reduction du bruit$/, /^reduction de bruit$/, /^microphone$/, /^micro$/);
-    const battery = pick(/^autonomie$/, /^autonomie batterie$/, /^autonomie des ecouteurs$/, /^autonomie avec boitier$/, /^capacite batterie$/, /^batterie$/);
-    const connections = pick(/^connectivite$/, /^norme bluetooth$/, /^bluetooth$/, /^wifi$/, /^connectique$/, /^usb$/);
-    const resistance = pick(/^indice de protection$/, /^etancheite$/, /^resistance a l eau$/, /^compatibilite$/, /^compatible avec$/);
+    const type = [
+      pick(/^type d ecouteurs$/, /^type ecouteurs$/, /^type de casque$/, /^couplage auriculaire$/, /^type$/, /^format$/, /^type de produit$/),
+      /true wireless|tws/i.test(pick(/^true wireless$/) || "") ? "True Wireless Stereo (TWS)" : ""
+    ].filter(Boolean).join(" ; ");
+
+    const sound = [
+      pick(/^fonctions audio$/, /^technologie audio$/, /^audio$/, /^puissance audio$/, /^puissance sonore$/, /^transducteurs$/, /^codec audio$/, /^reponse en frequence$/),
+      pick(/^fonctions casque$/, /^fonctionnalites audio$/)
+    ].filter(Boolean).join(" ; ");
+
+    const noise = [
+      pick(/^reduction de bruit active$/, /^reduction du bruit$/, /^reduction de bruit$/, /^reducteur de bruit$/, /^anc$/),
+      pick(/^microphone integre$/, /^microphones? integres?$/, /^microphone$/, /^micro$/)
+    ].filter(Boolean).join(" ; ");
+
+    const battery = [
+      pick(/^autonomie$/, /^autonomie batterie$/, /^autonomie des ecouteurs$/, /^autonomie avec boitier$/, /^duree de batterie$/, /^batterie$/),
+      pick(/^recharge rapide$/, /^temps de charge$/, /^charge rapide$/)
+    ].filter(Boolean).join(" ; ");
+
+    const connections = [
+      pick(/^connectivite sans fil$/, /^technologie de connectivite$/, /^norme bluetooth$/, /^version du bluetooth$/, /^bluetooth$/, /^connectivite$/, /^mode de connexion$/),
+      pick(/^type de connecteur usb$/, /^connecteur usb$/, /^connectique usb$/)
+    ].filter(Boolean).join(" ; ");
+
+    const protection = [
+      pick(/^indice de protection$/, /^etancheite$/, /^resistance a l eau$/),
+      pick(/^compatibilite$/, /^compatible avec$/, /^assistant vocal compatible$/),
+      pick(/^accessoires inclus$/, /^contenu du coffret$/, /^contenu de la boite$/),
+      pick(/^dispositif de charge inclus avec l appareil ?$/, /^chargeur inclus$/)
+    ].filter(Boolean).join(" ; ");
+
     return slot(
-      ["Type / format", "Son", "Réduction du bruit / micro", "Autonomie / recharge", "Connectivité", "Résistance / compatibilité"],
-      [type, sound, noise, battery, connections, resistance]
+      ["Type / technologie", "Fonctions audio", "Réduction du bruit / micros", "Autonomie / recharge", "Connectivité", "Protection / accessoires"],
+      [type, sound, noise, battery, connections, protection]
     );
   }
 
@@ -1009,7 +1073,7 @@ function makeLeclercProduct(raw, ean) {
 
   return {
     ean,
-    schemaVersion: 18,
+    schemaVersion: 19,
     found: true,
     name: cleanTitle || title,
     brand,
@@ -1426,7 +1490,7 @@ function mapDatakick(item, ean) {
     if (typeof feature === "string") add("Détail", feature);
   });
   return {
-    ean, schemaVersion: 18, found: true, name,
+    ean, schemaVersion: 19, found: true, name,
     brand: firstText(item.brand_name, item.brand, item.manufacturer),
     category: "", family: "autre", warranty: "", sparePartsDuration: "",
     image: imageCandidate(item.images || item.image || item.thumbnail),
@@ -1487,7 +1551,7 @@ async function storeProduct(db, product, source) {
 function withCatalogStatus(product, catalogStatus) {
   return {
     ...product,
-    apiRelease: "2026-12-19-redmi-note14-merge-fix-v18",
+    apiRelease: "2026-12-19-airpods5-audio-fix-v19",
     catalog: catalogStatus
   };
 }
@@ -1525,7 +1589,7 @@ export async function onRequestGet({ request, env }) {
       staleCacheCleared = true;
     }
     return json({
-      apiRelease: "2026-12-19-redmi-note14-merge-fix-v18",
+      apiRelease: "2026-12-19-airpods5-audio-fix-v19",
       mapperAvailable: typeof makeLeclercProduct === "function",
       requestedEan: ean,
       curatedRecord: Boolean(VERIFIED_PRODUCTS[ean]),
@@ -1544,7 +1608,7 @@ export async function onRequestGet({ request, env }) {
   if (verified) {
     const normalizedVerified = {
       ...verified,
-      schemaVersion: 18,
+      schemaVersion: 19,
       specs: canonicalizeProductSpecs(verified.specs, verified.name, verified.category)
     };
     const catalogStatus = await storeProduct(db, normalizedVerified, "catalogue-vérifié");
@@ -1555,7 +1619,7 @@ export async function onRequestGet({ request, env }) {
   if (db) {
     try {
       const cachedProduct = await readCachedProduct(db, ean);
-      if (cachedProduct && cachedProduct.schemaVersion >= 18 &&
+      if (cachedProduct && cachedProduct.schemaVersion >= 19 &&
           meaningfulSpecCount(cachedProduct.specs) >= 3) {
         return json(cachedProduct, 200, 86400);
       }
@@ -1575,7 +1639,7 @@ export async function onRequestGet({ request, env }) {
       if (transientCachedFailure) {
         await db.prepare("DELETE FROM lookup_cache WHERE ean = ?").bind(ean).run();
       } else if (cachedLookup && (cachedLookup.status !== 200 ||
-          (cachedLookup.data && cachedLookup.data.schemaVersion >= 18 &&
+          (cachedLookup.data && cachedLookup.data.schemaVersion >= 19 &&
            meaningfulSpecCount(cachedLookup.data.specs) >= 3))) {
         return json(cachedLookup.data, cachedLookup.status, 300);
       }
@@ -1627,5 +1691,5 @@ export async function onRequestGet({ request, env }) {
     try { await storeLookup(db, ean, failure, 404, 900); }
     catch (error) { console.error("D1 lookup cache write failed:", error); }
   }
-  return json({ ...failure, apiRelease: "2026-12-19-redmi-note14-merge-fix-v18" }, transientFailure ? 503 : 404, 0);
+  return json({ ...failure, apiRelease: "2026-12-19-airpods5-audio-fix-v19" }, transientFailure ? 503 : 404, 0);
 }
