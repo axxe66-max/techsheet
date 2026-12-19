@@ -2,62 +2,77 @@
 
 Application web publique pour préparer des fiches produits au format A6 à partir de codes EAN-13.
 
-## Fonctionnalités
+## Fonctionnement
 
-- Saisie de plusieurs codes EAN-13 et contrôle de leur clé.
-- Priorité au catalogue E.Leclerc pour la recherche des produits.
-- Fiches locales vérifiées pour les EAN déjà connus : elles évitent une nouvelle requête externe.
-- Base ouverte secondaire en secours lorsque le produit n'est pas disponible sur E.Leclerc.
-- Fiche modifiable : désignation, famille, garantie et caractéristiques.
-- Affichage des sources utilisées.
-- Export de toutes les fiches dans un seul PDF, une page A6 par produit, avec code-barres EAN-13.
+1. Vérifie d'abord le catalogue partagé Cloudflare D1.
+2. Si l'EAN n'y figure pas, consulte le catalogue E.Leclerc par EAN via Piloterr.
+3. Enregistre automatiquement la fiche trouvée dans D1. Les prochains utilisateurs réutilisent cette fiche sans refaire la recherche.
+4. Si E.Leclerc ne donne aucun résultat, consulte Datakick en secours.
+5. Les recherches sans résultat sont également mises en cache pendant 24 heures pour éviter de répéter la même requête.
+6. La fiche reste modifiable et peut être exportée en PDF A6 avec son code-barres.
 
-## Recherche E.Leclerc (source prioritaire)
+## Configurer le catalogue partagé Cloudflare D1
 
-TechSheet utilise l'endpoint E.Leclerc Product de Piloterr, qui accepte directement un EAN et renvoie les données de la fiche produit E.Leclerc :
-https://docs.piloterr.com/eleclerc-product
+### 1. Créer la base
 
-L'endpoint requiert une clé API Piloterr et consomme des crédits par recherche réussie. La documentation Piloterr affiche une formule d'essai à quota ponctuel et des offres avec quotas d'abonnement ; il ne s'agit pas d'une API gratuite illimitée. Les quotas sont gérés par période de facturation et des packs de crédits ponctuels sont proposés. Vérifier les conditions et le tarif en vigueur avant de souscrire :
-https://docs.piloterr.com/billing/plans-and-pricing
+1. Dans Cloudflare, ouvrir **Storage & databases > D1 SQL Database**.
+2. Cliquer sur **Create database**.
+3. Nom conseillé : `techsheet-catalog`.
+4. Créer la base.
 
-### Configuration de la clé API
+### 2. Créer les tables
 
-1. Créer un compte Piloterr et récupérer une clé API depuis le tableau de bord.
-2. Dans Cloudflare, ouvrir Workers & Pages puis le projet `techsheet`.
-3. Ouvrir Settings > Variables and Secrets.
-4. Ajouter une variable secrète nommée `PILOTERR_API_KEY` et coller la clé.
-5. Enregistrer, puis relancer un déploiement du projet.
+1. Ouvrir la base `techsheet-catalog`.
+2. Aller dans l'onglet **Console**.
+3. Copier-coller tout le contenu du fichier `migrations/0001_catalog.sql` du dépôt GitHub.
+4. Exécuter le SQL. Il crée les tables `products` et `lookup_cache`.
 
-Ne jamais placer la clé API dans `app.js`, `index.html` ou un dépôt GitHub public. La clé est lue uniquement par la fonction serveur Cloudflare.
+### 3. Relier la base au site
 
-Sans cette clé, TechSheet continue à répondre pour les produits déjà présents dans son catalogue local vérifié. Pour les autres EAN, la recherche E.Leclerc automatisée n'est pas active et l'application essaiera la base ouverte secondaire.
+1. Ouvrir **Workers & Pages > techsheet**.
+2. Aller dans **Settings > Bindings**.
+3. Cliquer sur **Add** puis **D1 database**.
+4. Variable name : `TECHSHEET_DB` (respecter exactement les majuscules).
+5. Database : sélectionner `techsheet-catalog`.
+6. Enregistrer et redéployer le projet.
 
-## Catalogue local
+Documentation officielle : https://developers.cloudflare.com/pages/functions/bindings/
 
-Les données EAN vérifiées sont stockées dans `functions/api/product.js`. Elles servent de cache de secours et évitent de facturer une recherche externe pour les produits déjà enregistrés. À ce stade, le catalogue local n'est pas encore une base partagée persistante : une base D1 ou Supabase sera nécessaire pour accumuler automatiquement les nouvelles fiches.
+### 4. Activer la recherche E.Leclerc
 
-## Ajouter une fiche vérifiée
+1. Créer un compte Piloterr et obtenir une clé API.
+2. Dans **Workers & Pages > techsheet > Settings > Variables and Secrets**, ajouter une variable secrète :
+   - Nom : `PILOTERR_API_KEY`
+   - Valeur : la clé privée Piloterr.
+3. Enregistrer puis redéployer.
 
-Ajouter l'EAN et les caractéristiques dans `VERIFIED_PRODUCTS` dans `functions/api/product.js` :
-- EAN-13 exact
-- Désignation et marque
-- Famille
-- Jusqu'à six caractéristiques utiles
-- Sources directes : E.Leclerc en premier, puis le fabricant si nécessaire
-- Garantie uniquement si elle est étayée par une source
+La clé n'est utilisée que côté serveur ; elle ne doit jamais être ajoutée aux fichiers publics du site.
 
-## Mise en ligne Cloudflare Pages
+Documentation de l'API E.Leclerc Product : https://docs.piloterr.com/eleclerc-product
 
-Le dépôt est relié à Cloudflare Pages sur la branche `main`. Les commits publiés sur cette branche déclenchent un déploiement automatique.
+## Coûts et limites à connaître
 
-Paramètres :
+- Piloterr facture 1 crédit par appel E.Leclerc Product. Le catalogue D1 évite de refaire cet appel pour les EAN déjà enregistrés. Les tarifs et quotas de crédits dépendent de l'offre Piloterr : https://docs.piloterr.com/billing/plans-and-pricing
+- Cloudflare D1 offre sur le plan Workers Free 5 millions de lignes lues par jour, 100 000 lignes écrites par jour et 5 Go de stockage total. Ce sont des quotas d'usage de la base, distincts d'un plafond de recherches EAN : https://developers.cloudflare.com/d1/platform/pricing/
+- Datakick est un secours contributif, avec une couverture incomplète. Les données doivent être vérifiées avant impression.
+
+## Catalogue local de départ
+
+Les EAN de produits vérifiés sont intégrés dans `functions/api/product.js`. Ils restent accessibles même avant la création de D1 ou l'ajout de la clé Piloterr.
+
+## Fichiers
+
+- `index.html` : interface.
+- `styles.css` : mise en page responsive.
+- `app.js` : saisie, recherche et génération PDF.
+- `functions/api/product.js` : recherche E.Leclerc, fallback et cache D1.
+- `migrations/0001_catalog.sql` : schéma du catalogue partagé.
+
+## Cloudflare Pages
+
+Paramètres de build :
 - Framework preset : None
 - Build command : `exit 0`
 - Build output directory : `.`
 
-## Fichiers
-
-- `index.html` : structure de la page.
-- `styles.css` : présentation responsive.
-- `app.js` : saisie EAN, recherche et génération PDF.
-- `functions/api/product.js` : recherche E.Leclerc prioritaire, fallback base ouverte et catalogue local.
+Les nouveaux commits sur `main` déclenchent un déploiement automatique.
