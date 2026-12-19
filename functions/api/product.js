@@ -1,7 +1,7 @@
 const VERIFIED_PRODUCTS = {
   "8806097642671": {
     ean: "8806097642671",
-    schemaVersion: 3,
+    schemaVersion: 4,
     found: true,
     name: "Samsung Galaxy A17 5G noir 128 Go",
     brand: "Samsung",
@@ -35,7 +35,7 @@ const VERIFIED_PRODUCTS = {
 
   "8718863051726": {
     ean: "8718863051726",
-    schemaVersion: 3,
+    schemaVersion: 4,
     found: true,
     name: "TV PHILIPS Ambilight 139 cm 4K 55PUS8001 HDR10+ Dolby Atmos et DTS:X",
     brand: "Philips",
@@ -66,9 +66,42 @@ const VERIFIED_PRODUCTS = {
     notice: "Fiche E.Leclerc : indice de durabilité 7,6/10, garantie légale 2 ans et disponibilité des pièces détachées 10 ans. Classe énergie F et consommations SDR/HDR vérifiées sur la documentation Philips et EPREL."
   },
 
+  "6942351429359": {
+    ean: "6942351429359",
+    schemaVersion: 4,
+    found: true,
+    name: "Hisense SMART TV Full HD 40A4S 40 pouces",
+    brand: "Hisense",
+    category: "Téléviseur",
+    family: "multimedia",
+    warranty: "2 ans",
+    sparePartsDuration: "10 ans",
+    image: "https://media.e.leclerc/6942351429359_1?fit=fit&fmt=webP&hei=450&op_sharpen=1&qlt=85&resmode=bilin&trim=0.5%2Cwhites&wid=450",
+    energyClass: "F",
+    energyConsumption: "39 kWh/1000 h (SDR) ; 50 kWh/1000 h (HDR)",
+    energyLabelUrl: "https://eprel.ec.europa.eu/",
+    repairabilityIndex: null,
+    durabilityIndex: 7.6,
+    repairabilityClass: "",
+    specs: [
+      { label: "Écran", value: "LED 40 pouces (100 cm), format 16:9" },
+      { label: "Résolution", value: "Full HD 1920 × 1080 pixels" },
+      { label: "Fluidité", value: "60 Hz natif" },
+      { label: "Smart TV", value: "VIDAA U9, accès aux applications de streaming" },
+      { label: "Audio", value: "14 W, 2 haut-parleurs, Dolby Audio" },
+      { label: "Connectique", value: "2 HDMI 1.4, 1 USB, Wi-Fi, Bluetooth, CI+" }
+    ],
+    sources: [
+      { label: "E.Leclerc - fiche produit", url: "https://www.e.leclerc/fp/smart-tv-full-hd-40a4s-6942351429359" },
+      { label: "Hisense - calcul officiel de l'indice de durabilité", url: "https://static.findis.fr/data/articles/1269979/calcul-indice-de-durabilite-2402.pdf" },
+      { label: "EPREL - étiquette énergie", url: "https://eprel.ec.europa.eu/screen/product/electronicdisplays/2526715" },
+      { label: "Fnac - caractéristiques et consommations", url: "https://www.fnac.com/TV-Hisense-LED-40A4S-100-cm-2026/a22935919/w-4" }
+    ],
+    notice: "Indice global de durabilité confirmé à 7,6/10 par E.Leclerc et le document de calcul Hisense du 16/01/2026. La note 10/10 correspond à un sous-critère, pas à l'indice global. Classe énergie F en SDR ; classe G en HDR."
+  },
   "8806094908114": {
     ean: "8806094908114",
-    schemaVersion: 3,
+    schemaVersion: 4,
     found: true,
     name: "Samsung TQ65Q80CAT 65 pouces QLED 4K UHD",
     brand: "Samsung",
@@ -98,7 +131,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Classe énergétique G, consommation SDR/HDR et indice de réparabilité repris de la fiche E.Leclerc et de l'étiquette énergie Samsung. Indice de durabilité non indiqué pour cette référence."
   },
   "8806097322672": {
-    ean: "8806097322672", schemaVersion: 3, found: true,
+    ean: "8806097322672", schemaVersion: 4, found: true,
     name: "Samsung The Frame TV 65 pouces QLED 4K (2025)",
     brand: "Samsung", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -116,7 +149,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Caractéristiques reprises en priorité de la fiche E.Leclerc et complétées avec la documentation fabricant."
   },
   "8806099121037": {
-    ean: "8806099121037", schemaVersion: 3, found: true,
+    ean: "8806099121037", schemaVersion: 4, found: true,
     name: "Samsung Neo QLED 65 pouces 4K QN72H (2026)",
     brand: "Samsung", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -134,7 +167,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Caractéristiques recoupées avec la documentation fabricant. Vérifiez la référence exacte avant impression."
   },
   "6942351431710": {
-    ean: "6942351431710", schemaVersion: 3, found: true,
+    ean: "6942351431710", schemaVersion: 4, found: true,
     name: "Hisense 65E7S - TV QLED 4K UHD 65 pouces",
     brand: "Hisense", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -342,7 +375,7 @@ function makeLeclercProduct(raw, ean) {
 
   return {
     ean,
-    schemaVersion: 3,
+    schemaVersion: 4,
     found: true,
     name: title,
     brand,
@@ -450,11 +483,30 @@ function extractMetaImage(html) {
 }
 
 function scoreNearLines(lines, index) {
-  for (const offset of [0, 1, -1, 2, -2, 3, -3]) {
-    const candidate = lines[index + offset];
-    const parsed = parseScore(candidate);
-    if (parsed !== null) return parsed;
+  // Prefer an explicitly formatted score such as "7,6/10".
+  const current = String(lines[index] || "");
+  const inline = current.match(/([0-9]{1,2}(?:[.,][0-9]+)?)\s*\/\s*10/);
+  if (inline) return parseScore(inline[1]);
+
+  // E.Leclerc often renders the product score and "/10" on two lines,
+  // immediately before the "En savoir plus sur l'indice..." label.
+  for (const offset of [-2, -1, 1, 2, 0]) {
+    const candidateIndex = index + offset;
+    const candidate = String(lines[candidateIndex] || "").trim();
+    if (!candidate) continue;
+
+    const inlineCandidate = candidate.match(/([0-9]{1,2}(?:[.,][0-9]+)?)\s*\/\s*10/);
+    if (inlineCandidate) return parseScore(inlineCandidate[1]);
+
+    const next = String(lines[candidateIndex + 1] || "").trim();
+    const previous = String(lines[candidateIndex - 1] || "").trim();
+    if (/^\/\s*10$/.test(next) || /^\/\s*10$/.test(previous)) {
+      const decimal = candidate.match(/^([0-9]{1,2}[.,][0-9]+)$/);
+      if (decimal) return parseScore(decimal[1]);
+    }
   }
+
+  // Do not guess from nearby integers or unrelated component scores.
   return null;
 }
 
@@ -774,7 +826,7 @@ function mapDatakick(item, ean) {
     if (typeof feature === "string") add("Détail", feature);
   });
   return {
-    ean, schemaVersion: 3, found: true, name,
+    ean, schemaVersion: 4, found: true, name,
     brand: firstText(item.brand_name, item.brand, item.manufacturer),
     category: "", family: "autre", warranty: "", sparePartsDuration: "",
     image: imageCandidate(item.images || item.image || item.thumbnail),
