@@ -492,7 +492,12 @@ export async function onRequestGet({ request, env }) {
       const result = await lookupLeclerc(ean, env.PILOTERR_API_KEY);
       if (result.product) {
         const catalogStatus = await storeProduct(db, result.product, "E.Leclerc");
-        return json(withCatalogStatus(result.product, catalogStatus), 200, 0);
+        const responseProduct = withCatalogStatus(result.product, catalogStatus);
+        if (!result.product.specs || result.product.specs.length === 0) {
+          try { await storeLookup(db, ean, responseProduct, 200, 86400); }
+          catch (error) { console.error("D1 incomplete product cache write failed:", error); }
+        }
+        return json(responseProduct, 200, 0);
       }
       if (result.error) leclercMessage = result.error;
     } catch (error) {
