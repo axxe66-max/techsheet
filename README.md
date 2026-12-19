@@ -171,3 +171,9 @@ Implementation note: the current fixed templates are enforced by the API mapping
 - Tablets are assigned to the Multimedia family and use the fixed six fields: Écran; Processeur; Mémoire / stockage; Appareils photo; Batterie; Connectivité.
 - Verified catalogue entry added for EAN 8806097855040 (Samsung Galaxy Tab A11+ Wi-Fi 128 Go).
 - The tablet-specific catalogue schema invalidates older records where the family was "Autre" or smartphone specs were empty.
+
+
+## PC portable detection
+- The E.Leclerc category string "PC Portable" is explicitly recognized as a laptop, in addition to "ordinateur portable", laptop and MacBook.
+- The six-field laptop template is applied to EAN 0199274055424 (Lenovo IdeaPad Slim 3 15AMN8): Écran; Processeur; Mémoire vive; Stockage; Graphismes; Système / connectivité.
+- The verified record includes the 8.6/10 repairability index and the E.Leclerc notice that the charger is not supplied.
