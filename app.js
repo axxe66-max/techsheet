@@ -104,6 +104,12 @@ document.addEventListener('DOMContentLoaded', () => {
       } else if (product.found) {
         addText(card, 'p', 'lookup-note lookup-success', 'Produit identifié automatiquement');
       }
+      if (product.catalog) {
+        const catalogMessage = product.catalog.ok
+          ? 'Enregistré dans le catalogue commun'
+          : 'Non enregistré dans le catalogue commun (' + product.catalog.reason + ')';
+        addText(card, 'p', product.catalog.ok ? 'lookup-note lookup-success' : 'lookup-note lookup-error', catalogMessage);
+      }
 
       card.append(createField('DÉSIGNATION DU PRODUIT', product.name, 'Nom commercial du produit', value => product.name = value));
 
@@ -181,6 +187,7 @@ document.addEventListener('DOMContentLoaded', () => {
       product.sources = Array.isArray(data.sources) ? data.sources : [];
       product.notice = data.notice || '';
       product.found = true;
+      product.catalog = data.catalog || null;
       product.loading = false;
       renderProducts();
       return true;
