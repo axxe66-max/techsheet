@@ -193,3 +193,9 @@ Implementation note: the current fixed templates are enforced by the API mapping
 - TV resolution can be filled from an explicit title token such as 4K or Full HD, but no resolution is guessed when the title does not state it.
 - Regression checks covered PC portable, desktop PC, Xiaomi Pad / Redmi Pad / Galaxy Tab, smartphone, TV, audio devices, appliances, culture, seasonal bazaar and permanent bazaar.
 - The current verified catalogue has 10 unique EANs and no duplicate keys. Two entries intentionally retain one "À compléter" field each because the source record does not yet contain a reliable value: Samsung Neo QLED 65 QN72H (audio) and Hisense 65E7S (connectique).
+## Enrichment merge and Redmi Note 14 5G
+- Added verified record for EAN 6932554405632 (Xiaomi Redmi Note 14 5G 8/256 Midnight Black).
+- E.Leclerc remains the primary source for product designation, storage, energy class D, repairability index 8.1/10, legal warranty and spare-parts availability.
+- Xiaomi's official specification page is used to complete the exact processor and full camera array (108+8+2 MP rear, 20 MP front), display, charging and connectivity.
+- Leclerc crawler enrichment now merges fixed slots one-by-one; a secondary page can fill a missing characteristic even when the total number of completed slots does not increase.
+- Bumped cached catalogue schema to v17.
