@@ -1,13 +1,21 @@
 const VERIFIED_PRODUCTS = {
   "8806094908114": {
     ean: "8806094908114",
+    schemaVersion: 2,
     found: true,
     name: "Samsung TQ65Q80CAT 65 pouces QLED 4K UHD",
     brand: "Samsung",
     category: "Téléviseur",
     family: "multimedia",
     warranty: "2 ans",
-    image: "",
+    sparePartsDuration: "7 ans",
+    image: "https://fgellaobb.filerobot.com/8806094908114_1?fit=fit&fmt=pjpeg&hei=450&op_sharpen=1&qlt=85&resmode=bilin&trim=0.5&wid=450",
+    energyClass: "G",
+    energyConsumption: "112 kWh/1000h (SDR) ; 292 kWh/1000h (HDR)",
+    repairabilityIndex: 8.2,
+    durabilityIndex: null,
+    repairabilityClass: "",
+    energyLabelUrl: "https://images.samsung.com/is/content/samsung/p6/common/energylabel/common-energylabel-tq65q80catxxc-energylabel.pdf",
     specs: [
       { label: "Écran", value: "QLED 65 pouces (163 cm), Quantum Dot et Full LED Local Dimming" },
       { label: "Résolution", value: "4K UHD 3840 × 2160 pixels" },
@@ -18,10 +26,9 @@ const VERIFIED_PRODUCTS = {
     ],
     sources: [
       { label: "E.Leclerc - fiche produit", url: "https://www.e.leclerc/fp/samsung-tq65q80cat-165-1-cm-65-4k-ultra-hd-smart-tv-wifi-argent-8806094908114" },
-      { label: "Samsung - fiche série Q80C", url: "https://www.samsung.com/uk/business/tvs/qled-tv/q80c-65-inch-qled-4k-smart-tv-qe65q80catxxu/" },
-      { label: "Fnac - caractéristiques", url: "https://www.fnac.com/TV-Samsung-QLED-TQ65Q80C-163-cm-4K-UHD-Smart-TV-2023-Argent-carbone/a17818686/w-4" }
+      { label: "Samsung - étiquette énergie officielle", url: "https://images.samsung.com/is/content/samsung/p6/common/energylabel/common-energylabel-tq65q80catxxc-energylabel.pdf" }
     ],
-    notice: "Caractéristiques reprises en priorité de la fiche E.Leclerc et complétées avec la documentation Samsung. Garantie légale : 2 ans."
+    notice: "Classe énergétique G, consommation SDR/HDR et indice de réparabilité repris de la fiche E.Leclerc et de l'étiquette énergie Samsung. Indice de durabilité non indiqué pour cette référence."
   },
   "8806097322672": {
     ean: "8806097322672", found: true,
@@ -186,7 +193,11 @@ function makeLeclercProduct(raw, ean) {
 
   const category = firstText(raw.category, raw.product_type, raw.data_layer && raw.data_layer.category);
   const family = familyFrom(category + " " + title);
-  const image = firstText(raw.image, raw.image_url, raw.data_layer && raw.data_layer.image);
+  const image = imageCandidate(
+    raw.image || raw.image_url || raw.imageUrl || raw.main_image || raw.mainImage ||
+    raw.thumbnail || raw.images || raw.pictures || raw.media ||
+    (raw.data_layer && raw.data_layer.image)
+  );
   const productSlug = raw.offer && raw.offer.elected_offer && raw.offer.elected_offer.slug;
   let productUrl = firstText(raw.product_url, raw.canonical_url, raw.url);
   if (!productUrl && productSlug) productUrl = new URL(productSlug, "https://www.e.leclerc/").toString();
@@ -194,128 +205,35 @@ function makeLeclercProduct(raw, ean) {
 
   const specs = collectLeclercSpecs(raw);
   const warranty = firstText(raw.warranty, raw.guarantee, raw.garantie);
-  if (warranty && specs.length < 6) specs.push({ label: "Garantie", value: warranty });
+  const energyClass = parseEnergyClass(firstText(raw.energy_class, raw.energyClass, raw.energy_efficiency_class, raw.energyEfficiencyClass, raw.classe_energetique, raw.classeEnergie));
+  const energyConsumption = firstText(raw.energy_consumption, raw.energyConsumption, raw.consumption_1000h, raw.consommation_energetique);
+  const repairabilityIndex = parseScore(firstText(raw.repairability_index, raw.repairabilityIndex, raw.repairability_score, raw.indice_reparabilite, raw.indiceReparabilite));
+  const durabilityIndex = parseScore(firstText(raw.durability_index, raw.durabilityIndex, raw.durability_score, raw.indice_durabilite, raw.indiceDurabilite));
+  const repairabilityClass = parseRepairabilityClass(firstText(raw.repairability_class, raw.repairabilityClass, raw.classe_reparabilite));
+  const sparePartsDuration = firstText(raw.spare_parts_duration, raw.sparePartsDuration, raw.spare_parts_availability, raw.disponibilite_pieces_detachees);
+  const energyLabelUrl = firstText(raw.energy_label_url, raw.energyLabelUrl, raw.energy_label, raw.energyLabel);
 
   return {
-    ean, found: true, name: title,
+    ean,
+    schemaVersion: 2,
+    found: true,
+    name: title,
     brand: firstText(raw.brand, raw.data_layer && raw.data_layer.brand),
-    category, family, warranty, image, specs,
+    category,
+    family,
+    warranty,
+    sparePartsDuration,
+    image,
+    energyClass,
+    energyConsumption,
+    energyLabelUrl,
+    repairabilityIndex,
+    durabilityIndex,
+    repairabilityClass,
+    specs,
     sources: [{ label: "E.Leclerc - fiche produit", url: productUrl }],
-    notice: specs.length
-      ? "Fiche E.Leclerc prioritaire. Vérifiez les caractéristiques avant impression."
-      : "Produit retrouvé sur E.Leclerc, mais les informations techniques détaillées ne figurent pas dans la réponse disponible. Consultez la fiche source avant impression."
+    notice: "Fiche E.Leclerc prioritaire. Les données non disponibles sur la source restent vides."
   };
-}
-
-
-function decodeHtmlText(value) {
-  return String(value || "")
-    .replace(/&nbsp;|&#160;/gi, " ")
-    .replace(/&amp;/gi, "&")
-    .replace(/&quot;/gi, '"')
-    .replace(/&#39;|&apos;/gi, "'")
-    .replace(/&lt;/gi, "<")
-    .replace(/&gt;/gi, ">")
-    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
-    .replace(/&#([0-9]+);/g, (_, num) => String.fromCodePoint(parseInt(num, 10)));
-}
-
-function leclercHtmlLines(html) {
-  return decodeHtmlText(html
-    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
-    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
-    .replace(/<!--[\s\S]*?-->/g, " ")
-    .replace(/<(?:br|hr)\b[^>]*>/gi, "\n")
-    .replace(/<\/(?:div|p|li|tr|td|th|dt|dd|span|strong|label|h[1-6]|section|article|ul|ol|table|main|header|footer)\s*>/gi, "\n")
-    .replace(/<[^>]+>/g, " "))
-    .split(/\n+/)
-    .map(line => line.replace(/\s+/g, " ").trim())
-    .filter(Boolean);
-}
-
-function normalizeTechLabel(value) {
-  return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-}
-
-function parseLeclercProductPage(html, ean, productTitle = "") {
-  const lines = leclercHtmlLines(html);
-  if (!lines.length) return { specs: [], warranty: "" };
-
-  const eanIndex = lines.findIndex(line => line === ean || line.includes(ean));
-  const sectionCandidates = [];
-  for (let i = 0; i < (eanIndex >= 0 ? eanIndex : lines.length); i++) {
-    const key = normalizeTechLabel(lines[i]);
-    if (key === "caracteristiques" || key.startsWith("caracteristiques ")) sectionCandidates.push(i);
-  }
-  const start = sectionCandidates.length ? sectionCandidates[sectionCandidates.length - 1] : -1;
-  if (start < 0) return { specs: [], warranty: "" };
-
-  const stopWords = ["avis client", "voir les avis", "options de livraison", "ajouter au panier"];
-  let end = Math.min(lines.length, start + 100);
-  if (eanIndex > start) end = Math.min(end, eanIndex + 1);
-  for (let i = start + 1; i < end; i++) {
-    const line = normalizeTechLabel(lines[i]);
-    if (stopWords.some(word => line.startsWith(word))) {
-      end = i;
-      break;
-    }
-  }
-
-  const pairs = [];
-  for (let i = start + 1; i < end - 1; i++) {
-    const label = lines[i];
-    const value = lines[i + 1];
-    const labelKey = normalizeTechLabel(label);
-    if (!label || !value || label.length > 72 || value.length > 240) continue;
-    if (/^(voir|en savoir|caracteristiques|avis|acheter|prix|ean)$/.test(labelKey)) continue;
-    if (/^[0-9]{13}$/.test(label) || /^[0-9]+([.,][0-9]+)?\s*(€|eur)$/.test(value.toLowerCase())) continue;
-    if (pairs.some(pair => normalizeTechLabel(pair.label) === labelKey)) continue;
-    pairs.push({ label, value });
-  }
-
-  let warranty = "";
-  const mapped = [];
-  const used = new Set();
-  const add = (outputLabel, pair) => {
-    if (!pair || used.has(outputLabel) || mapped.length >= 6) return;
-    mapped.push({ label: outputLabel, value: pair.value.slice(0, 180) });
-    used.add(outputLabel);
-  };
-
-  const find = regex => pairs.find(pair => regex.test(normalizeTechLabel(pair.label)));
-  const normalizedPairs = pairs.map(pair => ({ ...pair, key: normalizeTechLabel(pair.label) }));
-
-  const warrantyPair = normalizedPairs.find(pair => pair.key.includes("garantie"));
-  if (warrantyPair) warranty = warrantyPair.value;
-
-  const tvCategory = /\b(tv|tele|téléviseur|television)\b/i.test(productTitle);
-  if (tvCategory) {
-    add("Taille écran", find(/taille.*(ecran|pouces)|diagonale/));
-    add("Technologie", find(/type de television|technologie de dalle|type d'ecran/));
-    add("Résolution", find(/resolution native|resolution|definition/));
-    add("Fluidité", find(/frequence de rafraichissement|frequence native|frequence/));
-    add("Smart TV", find(/smart tv|systeme d'exploitation/));
-    add("HDR", find(/compatible hdr|hdr/));
-    add("Audio", find(/puissance totale|puissance son|nombre de haut-parleurs|dolby atmos/));
-    const wifi = find(/connectivite sans fil|wifi/);
-    const bluetooth = find(/bluetooth/);
-    const hdmi = find(/nombre.*hdmi|prises hdmi/);
-    const connection = [wifi && ("Wi-Fi : " + wifi.value), bluetooth && ("Bluetooth : " + bluetooth.value), hdmi && (hdmi.value + " HDMI")]
-      .filter(Boolean).join(" ; ");
-    if (connection) add("Connectique", { value: connection });
-    add("Réparabilité", find(/indice de reparabilite/));
-    add("Classe énergétique", find(/classe d'efficacite energetique|classe energetique/));
-  } else {
-    add("Marque", find(/^marque$/));
-    add("Modèle", find(/modele|reference fabricant/));
-    for (const pair of normalizedPairs) {
-      if (mapped.length >= 6) break;
-      if (/^(ean|prix|stock|vendeur|disponibilite|dimensions|poids|garantie|marque)$/.test(pair.key)) continue;
-      add(pair.label.slice(0, 32), pair);
-    }
-  }
-
-  return { specs: mapped, warranty };
 }
 
 async function enrichWithLeclercPage(product, apiKey) {
@@ -331,26 +249,29 @@ async function enrichWithLeclercPage(product, apiKey) {
     });
     if (!response.ok) {
       console.warn("E.Leclerc page crawler returned HTTP", response.status);
-      product.notice = "Produit identifié sur E.Leclerc. La récupération détaillée de ses caractéristiques a échoué ; consultez la fiche source.";
+      product.notice = "Produit identifié sur E.Leclerc. Les informations complémentaires n'ont pas pu être récupérées.";
       return product;
     }
-    const body = await response.json();
-    const html = typeof body === "string"
-      ? body
-      : firstText(body.html, body.content, body.page_source, body.source, body.data);
-    if (!html) return product;
+    const html = await response.json();
+    if (typeof html !== "string" || !html.length) return product;
 
     const parsed = parseLeclercProductPage(html, product.ean, product.name + " " + product.category);
-    if (parsed.specs.length) {
-      product.specs = parsed.specs;
-      if (!product.warranty && parsed.warranty) product.warranty = parsed.warranty;
-      product.notice = "Caractéristiques extraites de la fiche E.Leclerc. Vérifiez la référence exacte avant impression.";
-    } else {
-      product.notice = "Produit identifié sur E.Leclerc, mais la page n'a pas fourni de caractéristiques exploitables automatiquement. Consultez la fiche source.";
-    }
+    if ((!product.specs || product.specs.length === 0) && parsed.specs.length) product.specs = parsed.specs;
+    if (!product.warranty && parsed.warranty) product.warranty = parsed.warranty;
+    if (!product.sparePartsDuration && parsed.sparePartsDuration) product.sparePartsDuration = parsed.sparePartsDuration;
+    if (!product.energyClass && parsed.energyClass) product.energyClass = parsed.energyClass;
+    if (!product.energyConsumption && parsed.energyConsumption) product.energyConsumption = parsed.energyConsumption;
+    if (product.repairabilityIndex == null && parsed.repairabilityIndex != null) product.repairabilityIndex = parsed.repairabilityIndex;
+    if (product.durabilityIndex == null && parsed.durabilityIndex != null) product.durabilityIndex = parsed.durabilityIndex;
+    if (!product.repairabilityClass && parsed.repairabilityClass) product.repairabilityClass = parsed.repairabilityClass;
+    if (!product.image && parsed.image) product.image = parsed.image;
+
+    product.notice = product.specs.length
+      ? "Fiche E.Leclerc enrichie. Vérifiez la référence et les informations réglementaires avant impression."
+      : "Produit identifié sur E.Leclerc. Les caractéristiques détaillées restent à confirmer sur la fiche source.";
   } catch (error) {
     console.warn("E.Leclerc page crawl failed:", error);
-    product.notice = "Produit identifié sur E.Leclerc. La récupération des caractéristiques a échoué ; consultez la fiche source.";
+    product.notice = "Produit identifié sur E.Leclerc. Les informations complémentaires n'ont pas pu être récupérées.";
   }
   return product;
 }
@@ -478,7 +399,7 @@ export async function onRequestGet({ request, env }) {
   if (db) {
     try {
       const cachedProduct = await readCachedProduct(db, ean);
-      if (cachedProduct && Array.isArray(cachedProduct.specs) && cachedProduct.specs.length > 0) {
+      if (cachedProduct && cachedProduct.schemaVersion === 2) {
         return json(cachedProduct, 200, 86400);
       }
       // An earlier result without characteristics is not treated as a final product
