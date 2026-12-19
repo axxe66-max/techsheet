@@ -1,4 +1,28 @@
 const VERIFIED_PRODUCTS = {
+  "8806097322672": {
+    ean: "8806097322672",
+    found: true,
+    name: "Samsung The Frame TV 65 pouces QLED 4K (2025)",
+    brand: "Samsung",
+    category: "Téléviseur",
+    family: "multimedia",
+    warranty: "2 ans de garantie légale de conformité",
+    image: "",
+    specs: [
+      { label: "Écran", value: "65 pouces (163 cm), QLED 4K UHD 3840 × 2160" },
+      { label: "Fluidité", value: "100 Hz (jusqu'à 144 Hz selon Samsung)" },
+      { label: "Processeur", value: "NQ4 AI Gen2" },
+      { label: "Affichage", value: "Écran mat sans reflet, Quantum Dot" },
+      { label: "Smart TV", value: "Tizen, mode Art et Samsung Vision AI" },
+      { label: "Audio", value: "40 W, Dolby Atmos et OTS Lite" }
+    ],
+    sources: [
+      { label: "Samsung - fiche officielle", url: "https://www.samsung.com/fr/lifestyle-tvs/the-frame/ls03f-65-inch-art-store-black-tq65ls03fauxxc/" },
+      { label: "E.Leclerc - fiche produit", url: "https://www.e.leclerc/fp/samsung-the-frame-tv-65-qled-2025-8806097322672" },
+      { label: "Fnac - fiche technique", url: "https://www.fnac.com/TV-QLED-Samsung-The-Frame-TQ65LS03FA-163-cm-4K-UHD-2025/a21517310/w-4" }
+    ],
+    notice: "Caractéristiques recoupées avec Samsung et E.Leclerc. Le taux de rafraîchissement dépend du mode d'affichage ; vérifiez la notice avant impression."
+  },
   "8806099121037": {
     ean: "8806099121037",
     found: true,
