@@ -207,6 +207,149 @@ function makeLeclercProduct(raw, ean) {
   };
 }
 
+
+function decodeHtmlText(value) {
+  return String(value || "")
+    .replace(/&nbsp;|&#160;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
+    .replace(/&#([0-9]+);/g, (_, num) => String.fromCodePoint(parseInt(num, 10)));
+}
+
+function leclercHtmlLines(html) {
+  return decodeHtmlText(html
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
+    .replace(/<!--[\s\S]*?-->/g, " ")
+    .replace(/<(?:br|hr)\b[^>]*>/gi, "\n")
+    .replace(/<\/(?:div|p|li|tr|td|th|dt|dd|h[1-6]|section|article|ul|ol|table|main|header|footer)\s*>/gi, "\n")
+    .replace(/<[^>]+>/g, " "))
+    .split(/\n+/)
+    .map(line => line.replace(/\s+/g, " ").trim())
+    .filter(Boolean);
+}
+
+function normalizeTechLabel(value) {
+  return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+
+function parseLeclercProductPage(html, ean) {
+  const lines = leclercHtmlLines(html);
+  if (!lines.length) return { specs: [], warranty: "" };
+
+  const eanIndex = lines.findIndex(line => line === ean || line.includes(ean));
+  const sectionCandidates = [];
+  for (let i = 0; i < (eanIndex >= 0 ? eanIndex : lines.length); i++) {
+    const key = normalizeTechLabel(lines[i]);
+    if (key === "caracteristiques" || key.startsWith("caracteristiques ")) sectionCandidates.push(i);
+  }
+  const start = sectionCandidates.length ? sectionCandidates[sectionCandidates.length - 1] : -1;
+  if (start < 0) return { specs: [], warranty: "" };
+
+  const stopWords = ["avis client", "voir les avis", "options de livraison", "ajouter au panier"];
+  let end = Math.min(lines.length, start + 100);
+  if (eanIndex > start) end = Math.min(end, eanIndex + 1);
+  for (let i = start + 1; i < end; i++) {
+    const line = normalizeTechLabel(lines[i]);
+    if (stopWords.some(word => line.startsWith(word))) {
+      end = i;
+      break;
+    }
+  }
+
+  const pairs = [];
+  for (let i = start + 1; i < end - 1; i++) {
+    const label = lines[i];
+    const value = lines[i + 1];
+    const labelKey = normalizeTechLabel(label);
+    if (!label || !value || label.length > 72 || value.length > 240) continue;
+    if (/^(voir|en savoir|caracteristiques|avis|acheter|prix|ean)$/.test(labelKey)) continue;
+    if (/^[0-9]{13}$/.test(label) || /^[0-9]+([.,][0-9]+)?\s*(€|eur)$/.test(value.toLowerCase())) continue;
+    if (pairs.some(pair => normalizeTechLabel(pair.label) === labelKey)) continue;
+    pairs.push({ label, value });
+  }
+
+  let warranty = "";
+  const mapped = [];
+  const used = new Set();
+  const add = (outputLabel, pair) => {
+    if (!pair || used.has(outputLabel) || mapped.length >= 6) return;
+    mapped.push({ label: outputLabel, value: pair.value.slice(0, 180) });
+    used.add(outputLabel);
+  };
+
+  const find = regex => pairs.find(pair => regex.test(normalizeTechLabel(pair.label)));
+  const normalizedPairs = pairs.map(pair => ({ ...pair, key: normalizeTechLabel(pair.label) }));
+
+  const warrantyPair = normalizedPairs.find(pair => pair.key.includes("garantie"));
+  if (warrantyPair) warranty = warrantyPair.value;
+
+  const tvCategory = /tele|tv|television|ecran|moniteur/.test(lines.slice(0, start + 1).join(" ").toLowerCase());
+  if (tvCategory) {
+    add("Taille écran", find(/taille.*(ecran|pouces)|diagonale/));
+    add("Technologie", find(/technologie hd|type de television|technologie de dalle|type d'ecran/));
+    add("Résolution", find(/resolution native|resolution|definition/));
+    add("Fluidité", find(/frequence de rafraichissement|frequence native|frequence/));
+    add("Smart TV", find(/smart tv|systeme d'exploitation/));
+    add("HDR", find(/compatible hdr|hdr/));
+    add("Audio", find(/puissance totale|puissance son|nombre de haut-parleurs|dolby atmos/));
+    add("Connectique", find(/connectivite sans fil|wifi|bluetooth|nombre entrees hdmi|prises hdmi/));
+    add("Réparabilité", find(/indice de reparabilite/));
+    add("Classe énergétique", find(/classe d'efficacite energetique|classe energetique/));
+  } else {
+    add("Marque", find(/^marque$/));
+    add("Modèle", find(/modele|reference fabricant/));
+    for (const pair of normalizedPairs) {
+      if (mapped.length >= 6) break;
+      if (/^(ean|prix|stock|vendeur|disponibilite|dimensions|poids|garantie|marque)$/.test(pair.key)) continue;
+      add(pair.label.slice(0, 32), pair);
+    }
+  }
+
+  return { specs: mapped, warranty };
+}
+
+async function enrichWithLeclercPage(product, apiKey) {
+  const source = product.sources && product.sources[0] && product.sources[0].url;
+  if (!source || !source.startsWith("https://www.e.leclerc/")) return product;
+
+  const endpoint = new URL("https://api.piloterr.com/v2/website/crawler");
+  endpoint.searchParams.set("query", source);
+  endpoint.searchParams.set("return_page_source", "true");
+  try {
+    const response = await fetch(endpoint.toString(), {
+      headers: { "Accept": "application/json", "x-api-key": apiKey }
+    });
+    if (!response.ok) {
+      console.warn("E.Leclerc page crawler returned HTTP", response.status);
+      product.notice = "Produit identifié sur E.Leclerc. La récupération détaillée de ses caractéristiques a échoué ; consultez la fiche source.";
+      return product;
+    }
+    const body = await response.json();
+    const html = typeof body === "string"
+      ? body
+      : firstText(body.html, body.content, body.page_source, body.source, body.data);
+    if (!html) return product;
+
+    const parsed = parseLeclercProductPage(html, product.ean);
+    if (parsed.specs.length) {
+      product.specs = parsed.specs;
+      if (!product.warranty && parsed.warranty) product.warranty = parsed.warranty;
+      product.notice = "Caractéristiques extraites de la fiche E.Leclerc. Vérifiez la référence exacte avant impression.";
+    } else {
+      product.notice = "Produit identifié sur E.Leclerc, mais la page n'a pas fourni de caractéristiques exploitables automatiquement. Consultez la fiche source.";
+    }
+  } catch (error) {
+    console.warn("E.Leclerc page crawl failed:", error);
+    product.notice = "Produit identifié sur E.Leclerc. La récupération des caractéristiques a échoué ; consultez la fiche source.";
+  }
+  return product;
+}
+
 async function lookupLeclerc(ean, apiKey) {
   const endpoint = new URL("https://api.piloterr.com/v2/eleclerc/product");
   endpoint.searchParams.set("query", ean);
@@ -219,8 +362,12 @@ async function lookupLeclerc(ean, apiKey) {
   if (response.status === 402) return { error: "Le solde de crédits E.Leclerc est épuisé." };
   if (response.status === 429) return { error: "Le fournisseur E.Leclerc a temporairement limité les requêtes de cette clé." };
   if (!response.ok) return { error: firstText(raw.error, "Erreur de recherche E.Leclerc (HTTP " + response.status + ").") };
-  const product = makeLeclercProduct(raw, ean);
-  return product ? { product } : { notFound: true };
+  let product = makeLeclercProduct(raw, ean);
+  if (!product) return { notFound: true };
+  if (!product.specs || product.specs.length < 3) {
+    product = await enrichWithLeclercPage(product, apiKey);
+  }
+  return { product };
 }
 
 function mapDatakick(item, ean) {
