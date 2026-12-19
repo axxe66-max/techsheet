@@ -76,3 +76,11 @@ Paramètres de build :
 - Build output directory : `.`
 
 Les nouveaux commits sur `main` déclenchent un déploiement automatique.
+
+
+## Vérification de D1
+
+Après avoir configuré le binding `TECHSHEET_DB` et déployé le projet, ouvrir :
+`https://techsheet.pages.dev/api/health`
+
+La réponse doit indiquer `"ok": true`, `"d1Configured": true` et `"tablesAccessible": true`. Ce point de contrôle ne renvoie aucune donnée produit, seulement l'état des deux tables et leurs compteurs.
