@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10233f">
+  <meta name="description" content="TechSheet - créez des fiches techniques produits au format A6 à partir de codes EAN.">
+  <title>TechSheet — Fiches produits A6</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.6/JsBarcode.all.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="TechSheet accueil"><span class="brand-mark">T</span><span>Tech<span class="brand-light">Sheet</span></span></a>
+    <div class="top-note"><span class="status-dot"></span> Générateur de fiches produits</div>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <div class="eyebrow">FICHES TECHNIQUES PRODUITS</div>
+      <h1>Une fiche claire.<br><span>En quelques secondes.</span></h1>
+      <p>Renseignez un ou plusieurs codes EAN pour préparer vos fiches produits au format A6, prêtes à imprimer.</p>
+    </section>
+    <section class="workspace">
+      <div class="panel input-panel">
+        <div class="panel-heading"><div><div class="step">ÉTAPE 01</div><h2>Ajouter des produits</h2></div><span class="pill">EAN-13</span></div>
+        <label for="eanInput">Codes-barres produits</label>
+        <textarea id="eanInput" rows="5" placeholder="Ex. : 0195951411163&#10;Un code par ligne ou séparé par une virgule"></textarea>
+        <div class="helper"><span>Vous pouvez saisir plusieurs EAN.</span><span id="countLabel">0 code</span></div>
+        <button id="generateBtn" class="primary-btn"><span>Préparer les fiches</span><span aria-hidden="true">→</span></button>
+        <p class="privacy-note"><span>🔒</span> Pas de compte, pas d'inscription. Les codes saisis ne sont pas publiés.</p>
+      </div>
+      <div class="panel preview-panel">
+        <div class="panel-heading"><div><div class="step">ÉTAPE 02</div><h2>Vos fiches A6</h2></div><span class="format-tag">105 × 148 mm</span></div>
+        <div id="emptyState" class="empty-state"><div class="sheet-icon"><span></span><span></span><span></span></div><strong>Votre aperçu apparaîtra ici</strong><p>Ajoutez des codes EAN pour commencer.</p></div>
+        <div id="results" class="results" aria-live="polite"></div>
+        <button id="downloadBtn" class="secondary-btn" disabled>Télécharger le PDF <span>↓</span></button>
+        <p id="status" class="status" role="status">Le PDF contiendra une page A6 par produit.</p>
+      </div>
+    </section>
+    <section class="how"><div><span class="step">SIMPLE ET RAPIDE</span><h2>De l'EAN à la fiche imprimable.</h2></div><div class="how-items"><div><b>01</b><span>Saisir les codes produits</span></div><div><b>02</b><span>Vérifier les informations</span></div><div><b>03</b><span>Imprimer au format A6</span></div></div></section>
+    <footer><span>TechSheet <span class="muted">— outil de création de fiches produits</span></span><span>Version prototype</span></footer>
+  </main>
+</body>
+</html>
