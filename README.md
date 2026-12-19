@@ -121,3 +121,12 @@ Sources réglementaires à maintenir à jour :
 - Légifrance - abrogation de l'ancien indice français des smartphones : https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000051849718
 
 Le PDF ne calcule jamais un indice ou une classe réglementaire : il restitue uniquement une donnée fournie par E.Leclerc, le fabricant ou une source officielle identifiée. Une valeur manquante reste absente de la fiche jusqu'à vérification.
+
+
+## Formats d'impression et corrections avant export
+
+- Le sélecteur de format propose A6 (105 × 148 mm), A5 (148 × 210 mm) et A4 (210 × 297 mm), en portrait.
+- Un produit correspond à une page ; plusieurs produits produisent un PDF multipage au format choisi.
+- Le modèle graphique de la fiche A6 est agrandi proportionnellement pour les formats A5 et A4.
+- Avant l'export, l'utilisateur peut modifier la désignation, la famille, la garantie, les indices, la classe énergétique, la consommation, la disponibilité des pièces détachées et les caractéristiques techniques (une ligne par caractéristique).
+- Les corrections saisies sont appliquées au PDF exporté. Elles restent locales à la préparation en cours et ne modifient pas automatiquement le catalogue commun D1 ; cela évite qu'une correction propre à une fiche en magasin écrase les données partagées pour tous.
