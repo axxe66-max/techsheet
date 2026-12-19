@@ -256,11 +256,23 @@ async function readCachedLookup(db, ean) {
 }
 
 async function storeProduct(db, product, source) {
-  if (!db) return;
-  await db.prepare(
-    "INSERT INTO products (ean, product_json, source, updated_at) VALUES (?, ?, ?, CURRENT_TIMESTAMP) ON CONFLICT(ean) DO UPDATE SET product_json = excluded.product_json, source = excluded.source, updated_at = CURRENT_TIMESTAMP"
-  ).bind(product.ean, JSON.stringify(product), source).run();
-  await db.prepare("DELETE FROM lookup_cache WHERE ean = ?").bind(product.ean).run();
+  if (!db) return { ok: false, reason: "D1_BINDING_MISSING" };
+  try {
+    await db.prepare(
+      "INSERT INTO products (ean, product_json, source, updated_at) VALUES (?, ?, ?, CURRENT_TIMESTAMP) ON CONFLICT(ean) DO UPDATE SET product_json = excluded.product_json, source = excluded.source, updated_at = CURRENT_TIMESTAMP"
+    ).bind(product.ean, JSON.stringify(product), source).run();
+    await db.prepare("DELETE FROM lookup_cache WHERE ean = ?").bind(product.ean).run();
+    const row = await db.prepare("SELECT ean FROM products WHERE ean = ?").bind(product.ean).first();
+    if (!row) return { ok: false, reason: "D1_VERIFY_FAILED" };
+    return { ok: true, source };
+  } catch (error) {
+    console.error("TechSheet D1 product write failed:", error);
+    return { ok: false, reason: "D1_WRITE_FAILED", detail: String(error && error.message || error).slice(0, 180) };
+  }
+}
+
+function withCatalogStatus(product, catalogStatus) {
+  return { ...product, catalog: catalogStatus };
 }
 
 async function storeLookup(db, ean, data, status, secondsToLive) {
@@ -293,8 +305,8 @@ export async function onRequestGet({ request, env }) {
   // 2. Bundled records remain available until the shared DB is configured.
   const verified = VERIFIED_PRODUCTS[ean];
   if (verified) {
-    try { await storeProduct(db, verified, "catalogue-vérifié"); } catch (error) { console.error("D1 write failed:", error); }
-    return json(verified, 200, 86400);
+    const catalogStatus = await storeProduct(db, verified, "catalogue-vérifié");
+    return json(withCatalogStatus(verified, catalogStatus), 200, 0);
   }
 
   // 3. E.Leclerc is the primary external source.
@@ -303,8 +315,8 @@ export async function onRequestGet({ request, env }) {
     try {
       const result = await lookupLeclerc(ean, env.PILOTERR_API_KEY);
       if (result.product) {
-        try { await storeProduct(db, result.product, "E.Leclerc"); } catch (error) { console.error("D1 product storage failed:", error); }
-        return json(result.product, 200, 86400);
+        const catalogStatus = await storeProduct(db, result.product, "E.Leclerc");
+        return json(withCatalogStatus(result.product, catalogStatus), 200, 0);
       }
       if (result.error) leclercMessage = result.error;
     } catch (error) {
@@ -317,8 +329,8 @@ export async function onRequestGet({ request, env }) {
   try {
     const openProduct = await lookupDatakick(ean);
     if (openProduct) {
-      try { await storeProduct(db, openProduct, "Datakick"); } catch (error) { console.error("D1 fallback storage failed:", error); }
-      return json(openProduct, 200, 86400);
+      const catalogStatus = await storeProduct(db, openProduct, "Datakick");
+      return json(withCatalogStatus(openProduct, catalogStatus), 200, 0);
     }
   } catch (error) {
     console.warn("Datakick lookup failed:", error);
