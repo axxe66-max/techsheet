@@ -1,7 +1,7 @@
 const VERIFIED_PRODUCTS = {
   "8806097642671": {
     ean: "8806097642671",
-    schemaVersion: 4,
+    schemaVersion: 5,
     found: true,
     name: "Samsung Galaxy A17 5G noir 128 Go",
     brand: "Samsung",
@@ -35,7 +35,7 @@ const VERIFIED_PRODUCTS = {
 
   "8718863051726": {
     ean: "8718863051726",
-    schemaVersion: 4,
+    schemaVersion: 5,
     found: true,
     name: "TV PHILIPS Ambilight 139 cm 4K 55PUS8001 HDR10+ Dolby Atmos et DTS:X",
     brand: "Philips",
@@ -68,7 +68,7 @@ const VERIFIED_PRODUCTS = {
 
   "6942351429359": {
     ean: "6942351429359",
-    schemaVersion: 4,
+    schemaVersion: 5,
     found: true,
     name: "Hisense SMART TV Full HD 40A4S 40 pouces",
     brand: "Hisense",
@@ -101,7 +101,7 @@ const VERIFIED_PRODUCTS = {
   },
   "8806094908114": {
     ean: "8806094908114",
-    schemaVersion: 4,
+    schemaVersion: 5,
     found: true,
     name: "Samsung TQ65Q80CAT 65 pouces QLED 4K UHD",
     brand: "Samsung",
@@ -131,7 +131,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Classe énergétique G, consommation SDR/HDR et indice de réparabilité repris de la fiche E.Leclerc et de l'étiquette énergie Samsung. Indice de durabilité non indiqué pour cette référence."
   },
   "8806097322672": {
-    ean: "8806097322672", schemaVersion: 4, found: true,
+    ean: "8806097322672", schemaVersion: 5, found: true,
     name: "Samsung The Frame TV 65 pouces QLED 4K (2025)",
     brand: "Samsung", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -149,7 +149,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Caractéristiques reprises en priorité de la fiche E.Leclerc et complétées avec la documentation fabricant."
   },
   "8806099121037": {
-    ean: "8806099121037", schemaVersion: 4, found: true,
+    ean: "8806099121037", schemaVersion: 5, found: true,
     name: "Samsung Neo QLED 65 pouces 4K QN72H (2026)",
     brand: "Samsung", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -167,7 +167,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Caractéristiques recoupées avec la documentation fabricant. Vérifiez la référence exacte avant impression."
   },
   "6942351431710": {
-    ean: "6942351431710", schemaVersion: 4, found: true,
+    ean: "6942351431710", schemaVersion: 5, found: true,
     name: "Hisense 65E7S - TV QLED 4K UHD 65 pouces",
     brand: "Hisense", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -244,9 +244,154 @@ function familyFrom(text) {
   return "autre";
 }
 
-function collectLeclercSpecs(raw) {
-  const specs = [];
-  const ignored = /^(ean|code.?barre|prix|price|stock|vendeur|seller|offre|offer|eco.?contribution|disponibilit|avis|rating|note|livraison|delivery|cat.gorie|category|marque|brand)$/i;
+function cleanProductTitle(title, brand = "", category = "") {
+  const original = String(title || "").replace(/\s+/g, " ").trim();
+  if (!original) return "";
+
+  const kind = normalizeTechLabel(category + " " + original);
+  if (/ordinateur portable|laptop|macbook|notebook/.test(kind)) {
+    const model = original.match(/\b(MacBook\s+(?:Air|Pro))\b/i);
+    const screen = original.match(/\(\s*([0-9]{1,2}(?:[.,][0-9]+)?)\s*["”]\s*\)/) ||
+      original.match(/\b([0-9]{1,2}(?:[.,][0-9]+)?)\s*(?:pouces|inch|in)\b/i);
+    if (model) {
+      const size = screen ? screen[1].replace(".", ",") + " pouces" : "";
+      return (model[1].replace(/\s+/g, " ") + (size ? " " + size : "")).trim();
+    }
+  }
+
+  if (/tele|televiseur|television|\btv\b/.test(kind)) {
+    const model = original.match(/\b([0-9]{2,3}[A-Z]{1,5}[0-9]{2,5}[A-Z0-9]*)\b/i);
+    const type = original.match(/\b(SMART TV|TV|TÉLÉVISEUR)\b/i);
+    const resolution = original.match(/\b(4K|8K|Full HD|HD)\b/i);
+    const parts = [type && type[1].toUpperCase(), resolution && resolution[1], model && model[1].toUpperCase()].filter(Boolean);
+    if (parts.length >= 2) return parts.join(" ");
+  }
+
+  let short = original;
+  if (brand && short.toLowerCase().startsWith(brand.toLowerCase() + " ")) {
+    short = short.slice(brand.length).trim();
+  }
+  short = short.replace(/\s+/g, " ").trim();
+  return short.length > 78 ? short.slice(0, 75).trim() + "..." : short;
+}
+
+function formatSpecValue(value, unit, suffix = "") {
+  let text = String(value || "").trim();
+  if (!text) return "";
+  text = text.replace(/\s+/g, " ");
+  if (/^[0-9]+(?:[.,][0-9]+)?$/.test(text)) {
+    text = text.replace(".", ",") + (unit ? " " + unit : "");
+  }
+  if (suffix && !text.toLowerCase().includes(suffix.toLowerCase())) {
+    text += " " + suffix;
+  }
+  return text;
+}
+
+function mapTechnicalSpecs(candidates, productTitle = "", category = "") {
+  const title = String(productTitle || "");
+  const kind = normalizeTechLabel(category + " " + title);
+  const isLaptop = /ordinateur portable|laptop|macbook|notebook/.test(kind);
+  const isPhone = /smartphone|telephone mobile|iphone|galaxy|tablette|tablet/.test(kind);
+
+  const pick = regex => candidates.find(item => regex.test(normalizeTechLabel(item.label))) || null;
+  const output = [];
+  const add = (label, value) => {
+    const text = String(value || "").trim();
+    if (!text || output.length >= 6) return;
+    if (output.some(item => item.label === label)) return;
+    output.push({ label, value: text.slice(0, 180) });
+  };
+
+  if (isLaptop) {
+    const screenPair = pick(/taille.*ecran|diagonale|screen size/);
+    let screen = screenPair && screenPair.value;
+    if (!screen) {
+      const match = title.match(/\(\s*([0-9]{1,2}(?:[.,][0-9]+)?)\s*["”]\s*\)/) ||
+        title.match(/\b([0-9]{1,2}(?:[.,][0-9]+)?)\s*(?:pouces|inch|in)\b/i);
+      screen = match ? match[1] : "";
+    }
+    if (screen) add("Écran", formatSpecValue(screen, "pouces"));
+
+    const resolution = pick(/resolution native|resolution.*ecran|screen resolution/);
+    if (resolution) add("Résolution", /pixels?/i.test(resolution.value) ? resolution.value : resolution.value + " pixels");
+
+    const processor = pick(/modele.*processeur|processor model|type processeur|cpu model/);
+    const processorFamily = pick(/famille.*processeur|processor family/);
+    const cores = pick(/nombre.*coeur|nombre.*core|cpu cores/);
+    const processorName = processor ? processor.value : (processorFamily ? processorFamily.value : "");
+    if (processorName) {
+      const coreText = cores ? cores.value : "";
+      add("Processeur", processorName + (coreText ? " - " + coreText : ""));
+    }
+
+    const memory = pick(/memoire vive|ram|installed memory/);
+    let memoryValue = memory ? memory.value : "";
+    if (!memoryValue) {
+      const match = title.match(/\b([0-9]{1,3})\s*Go\s+(?:[0-9]{2,4}\s*Go\s+SSD)/i);
+      memoryValue = match ? match[1] : "";
+    }
+    if (memoryValue) add("Mémoire vive", formatSpecValue(memoryValue, "Go"));
+
+    const storage = pick(/capacite.*disque|capacite.*stockage|stockage.*ssd|disque.*dur|ssd capacity/);
+    let storageValue = storage ? storage.value : "";
+    if (!storageValue) {
+      const match = title.match(/\b([0-9]{2,4})\s*Go\s+SSD\b/i);
+      storageValue = match ? match[1] : "";
+    }
+    if (storageValue) add("Stockage", formatSpecValue(storageValue, "Go", "SSD"));
+
+    const connectivity = [];
+    const wifi = pick(/wifi|wi.?fi/);
+    const bluetooth = pick(/bluetooth/);
+    const operatingSystem = pick(/systeme d'exploitation|operating system/);
+    const ports = pick(/ports?|connectique|thunderbolt|usb.?c/);
+    if (wifi) connectivity.push(wifi.value);
+    else {
+      const match = title.match(/\bWi-?Fi\s*[0-9]+\b/i);
+      if (match) connectivity.push(match[0].replace(/^Wi-?Fi/i, "Wi-Fi "));
+    }
+    if (bluetooth) connectivity.push("Bluetooth " + bluetooth.value);
+    if (operatingSystem) connectivity.push(operatingSystem.value);
+    else {
+      const match = title.match(/\bmacOS\s+[A-Za-z0-9.]+/i);
+      if (match) connectivity.push(match[0]);
+    }
+    if (ports) connectivity.push(ports.value);
+    if (connectivity.length) add("Système / connectivité", [...new Set(connectivity)].join(" ; "));
+
+    const graphics = pick(/carte graphique|gpu|modele.*graphique/);
+    if (output.length < 6 && graphics) add("Graphismes", graphics.value);
+
+    return output;
+  }
+
+  if (isPhone) {
+    const groups = [
+      ["Écran", /taille.*ecran|diagonale|type.*ecran/],
+      ["Processeur", /processeur|chipset|cpu/],
+      ["Mémoire / stockage", /memoire vive|ram|capacite.*stockage|stockage interne/],
+      ["Photo", /appareil photo|camera|capteur photo/],
+      ["Batterie", /batterie|capacite.*mah|autonomie/],
+      ["Connectivité", /5g|wifi|bluetooth|usb|connectivite/]
+    ];
+    for (const [label, regex] of groups) {
+      const pair = pick(regex);
+      if (pair) add(label, pair.value);
+    }
+    if (output.length) return output;
+  }
+
+  const generic = candidates.filter(item =>
+    !/^(marque|brand|vendeur|stock|ean|code.?barre|prix|modele du processeur|marque du processeur|detail)$/i.test(item.label)
+  );
+  for (const item of generic) add(item.label.slice(0, 32), item.value);
+  return output;
+}
+
+function collectLeclercSpecs(raw, productTitle = "", category = "") {
+  const candidates = [];
+  const ignored = /^(ean|code.?barre|prix|price|stock|vendeur|seller|offre|offer|eco.?contribution|avis|rating|livraison|delivery|cat.gorie|category|marque|brand|marque du processeur|detail)$/i;
   const add = (labelInput, valueInput) => {
     const label = clean(labelInput);
     let value = "";
@@ -254,22 +399,23 @@ function collectLeclercSpecs(raw) {
     else if (valueInput && typeof valueInput === "object") {
       value = firstText(valueInput.value, valueInput.text, valueInput.label, valueInput.name);
     } else value = clean(valueInput);
-    if (!label || !value || ignored.test(label) || specs.length >= 6) return;
-    if (specs.some(item => item.label.toLowerCase() === label.toLowerCase())) return;
-    specs.push({ label: label.slice(0, 32), value: value.slice(0, 180) });
+    if (!label || !value || ignored.test(label) || candidates.length >= 60) return;
+    if (candidates.some(item => normalizeTechLabel(item.label) === normalizeTechLabel(label))) return;
+    candidates.push({ label: label.slice(0, 80), value: value.slice(0, 240) });
   };
 
   const buckets = [
     raw.attributes, raw.product_attributes, raw.characteristics,
     raw.specifications, raw.technical_features, raw.features,
     raw.caracteristiques, raw.caractéristiques, raw.product_details,
-    raw.details, raw.details_techniques
+    raw.details, raw.details_techniques, raw.specs, raw.product_specs,
+    raw.technicalSpecifications, raw.technical_specifications
   ];
   for (const bucket of buckets) {
     if (Array.isArray(bucket)) {
       for (const entry of bucket) {
         if (typeof entry === "string") {
-          const match = entry.match(/^([^:：]{1,32})\s*[:：]\s*(.+)$/);
+          const match = entry.match(/^([^:：|]{1,80})\s*[:：|]\s*(.+)$/);
           if (match) add(match[1], match[2]);
         } else if (entry && typeof entry === "object") {
           add(firstText(entry.label, entry.name, entry.key, entry.title, entry.attribute, entry.libelle),
@@ -279,11 +425,16 @@ function collectLeclercSpecs(raw) {
     } else if (bucket && typeof bucket === "object") {
       for (const [label, value] of Object.entries(bucket)) add(label, value);
     }
-    if (specs.length >= 6) break;
   }
-  return specs;
-}
 
+  const description = firstText(raw.description, raw.product_description, raw.productDescription, raw.long_description);
+  if (description) {
+    const matches = description.matchAll(/([^|:：.]{2,80})\s*[|:：]\s*([^|.]{1,180})/g);
+    for (const match of matches) add(match[1], match[2]);
+  }
+
+  return mapTechnicalSpecs(candidates, productTitle, category);
+}
 
 
 function makeLeclercProduct(raw, ean) {
@@ -341,7 +492,8 @@ function makeLeclercProduct(raw, ean) {
     productUrl = "https://www.e.leclerc/";
   }
 
-  const specs = collectLeclercSpecs(item);
+  const cleanTitle = cleanProductTitle(title, brand, category);
+  const specs = collectLeclercSpecs(item, title, category);
   const warranty = firstText(item.warranty, item.guarantee, item.garantie, item.legal_warranty);
   const energyClass = parseEnergyClass(firstText(
     item.energy_class, item.energyClass, item.energy_efficiency_class,
@@ -375,9 +527,9 @@ function makeLeclercProduct(raw, ean) {
 
   return {
     ean,
-    schemaVersion: 4,
+    schemaVersion: 5,
     found: true,
-    name: title,
+    name: cleanTitle || title,
     brand,
     category,
     family: familyFrom(category + " " + title),
@@ -651,11 +803,16 @@ function parseLeclercProductPage(html, ean, productTitle = "") {
     ].filter(Boolean).join(" ; ");
     if (connection) add("Connectique", { value: connection });
   } else {
+    const laptopCategory = /ordinateur portable|laptop|macbook|notebook/i.test(productTitle + " " + lines.slice(0, 30).join(" "));
+    if (laptopCategory) {
+      const laptopSpecs = mapTechnicalSpecs(pairs, productTitle, "ordinateur portable");
+      return { specs: laptopSpecs, ...environmental, image };
+    }
     add("Marque", find(/^marque$/));
     add("Modèle", find(/modele|reference fabricant/));
     for (const pair of pairs) {
       if (mapped.length >= 6) break;
-      if (/^(ean|prix|stock|vendeur|disponibilite|dimensions|poids|garantie|marque)$/.test(normalizeTechLabel(pair.label))) continue;
+      if (/^(ean|prix|stock|vendeur|disponibilite|dimensions|poids|garantie|marque|detail|marque du processeur)$/.test(normalizeTechLabel(pair.label))) continue;
       add(pair.label.slice(0, 32), pair);
     }
   }
@@ -826,7 +983,7 @@ function mapDatakick(item, ean) {
     if (typeof feature === "string") add("Détail", feature);
   });
   return {
-    ean, schemaVersion: 4, found: true, name,
+    ean, schemaVersion: 5, found: true, name,
     brand: firstText(item.brand_name, item.brand, item.manufacturer),
     category: "", family: "autre", warranty: "", sparePartsDuration: "",
     image: imageCandidate(item.images || item.image || item.thumbnail),
@@ -950,7 +1107,7 @@ export async function onRequestGet({ request, env }) {
   if (db) {
     try {
       const cachedProduct = await readCachedProduct(db, ean);
-      if (cachedProduct && cachedProduct.schemaVersion >= 3 &&
+      if (cachedProduct && cachedProduct.schemaVersion >= 5 &&
           Array.isArray(cachedProduct.specs) && cachedProduct.specs.length >= 3) {
         return json(cachedProduct, 200, 86400);
       }
@@ -970,7 +1127,8 @@ export async function onRequestGet({ request, env }) {
       if (transientCachedFailure) {
         await db.prepare("DELETE FROM lookup_cache WHERE ean = ?").bind(ean).run();
       } else if (cachedLookup && (cachedLookup.status !== 200 ||
-          (cachedLookup.data && Array.isArray(cachedLookup.data.specs) && cachedLookup.data.specs.length >= 3))) {
+          (cachedLookup.data && cachedLookup.data.schemaVersion >= 5 &&
+           Array.isArray(cachedLookup.data.specs) && cachedLookup.data.specs.length >= 3))) {
         return json(cachedLookup.data, cachedLookup.status, 300);
       }
     } catch (error) {
