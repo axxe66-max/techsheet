@@ -244,7 +244,11 @@ function leclercHtmlLines(html) {
 }
 
 function normalizeTechLabel(value) {
-  return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  return String(value || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[’‘]/g, "'")
+    .toLowerCase();
 }
 
 function imageCandidate(value) {
@@ -300,6 +304,15 @@ function extractMetaImage(html) {
   return "";
 }
 
+function scoreNearLines(lines, index) {
+  for (const offset of [0, 1, -1, 2, -2, 3, -3]) {
+    const candidate = lines[index + offset];
+    const parsed = parseScore(candidate);
+    if (parsed !== null) return parsed;
+  }
+  return null;
+}
+
 function extractLeclercEnvironmentalData(lines) {
   let energyClass = "";
   let energyConsumption = "";
@@ -315,7 +328,7 @@ function extractLeclercEnvironmentalData(lines) {
     const previous = String(lines[i - 1] || "").trim();
     const next = String(lines[i + 1] || "").trim();
 
-    if (/classe energetique|classe d efficacite energetique/.test(key)) {
+    if (/classe energetique|classe d.?efficacite energetique/.test(key)) {
       const inline = line.match(/(?:\||est|:|：)\s*([A-G])\s*$/i);
       if (inline) energyClass = inline[1].toUpperCase();
       for (let j = i + 1; !energyClass && j <= Math.min(i + 3, lines.length - 1); j++) {
@@ -325,10 +338,10 @@ function extractLeclercEnvironmentalData(lines) {
     }
 
     if (/indice de reparabilite/.test(key)) {
-      repairabilityIndex = parseScore(line) ?? parseScore(next) ?? parseScore(previous) ?? repairabilityIndex;
+      repairabilityIndex = scoreNearLines(lines, i) ?? repairabilityIndex;
     }
     if (/indice de durabilite/.test(key)) {
-      durabilityIndex = parseScore(line) ?? parseScore(next) ?? parseScore(previous) ?? durabilityIndex;
+      durabilityIndex = scoreNearLines(lines, i) ?? durabilityIndex;
     }
     if (/classe de reparabilite/.test(key)) {
       repairabilityClass = parseRepairabilityClass(line) || parseRepairabilityClass(next) || repairabilityClass;
@@ -341,7 +354,7 @@ function extractLeclercEnvironmentalData(lines) {
       const match = line.match(/(\d+\s*(?:ans?|annees?))/i);
       warranty = match ? match[1] : (next || warranty);
     }
-    if (/consommation.*(?:1000|1000h|1000 heures)/.test(key)) {
+    if (/consommation.*(?:1000|1000h|1000 heures)|on mode power demand/.test(key)) {
       const value = line.match(/(?:\||:|：)\s*(.+)$/)?.[1] || next;
       if (value) energyConsumption = value;
     }
