@@ -549,17 +549,20 @@ function mapTechnicalSpecs(candidates, productTitle = "", category = "") {
     ].filter(Boolean).join(" ; ");
 
     const photoExisting = pick(/^appareils photo$/, /^photo$/);
-    const rearCamera = pick(/^resolution camera arriere$/, /^resolution apn arriere$/, /^resolution appareil photo arriere$/, /^camera arriere$/);
-    const frontCamera = pick(/^resolution camera avant$/, /^resolution camera selfie$/, /^resolution de l appareil photo selfie$/, /^resolution appareil photo selfie$/, /^resolution apn avant$/, /^camera avant$/);
+    const rearCamera = pick(/^resolution camera arriere$/, /^resolution apn arriere$/, /^resolution appareil photo arriere$/, /^resolution.*camera arriere$/, /^camera arriere$/);
+    const frontCamera = pick(/^resolution camera avant$/, /^resolution camera selfie$/, /^resolution de l appareil photo selfie$/, /^resolution appareil photo selfie$/, /^resolution.*appareil photo selfie$/, /^resolution apn avant$/, /^camera avant$/);
     const photos = photoExisting || [
       rearCamera ? "Arrière : " + rearCamera : "",
       frontCamera ? "Avant : " + frontCamera : ""
     ].filter(Boolean).join(" ; ");
 
     const batteryExisting = pick(/^batterie$/);
-    const batteryCapacity = pick(/^capacite de la batterie$/, /^capacite batterie mah$/, /^battery capacity$/);
-    const videoRuntime = pick(/^autonomie en lecture video heures$/, /^duree lecture video$/, /^autonomie video$/);
-    const charging = pick(/^puissance de charge$/, /^charge rapide$/);
+    const batteryCapacity = pick(/^capacite de la batterie$/, /^capacite de la batterie en mah$/, /^capacite batterie mah$/, /^battery capacity$/) ||
+      (highlights.match(/batterie\s*:??\s*([0-9]{4,5})\s*mAh/i) || [])[1] || "";
+    const videoRuntime = pick(/^autonomie en lecture video heures$/, /^duree lecture video$/, /^autonomie video$/) ||
+      (highlights.match(/jusqu a?\s*([0-9]{1,2})\s*h(?:eures)?\s*(?:de )?lecture video/i) || [])[1] || "";
+    const charging = pick(/^puissance de charge$/, /^charge rapide$/) ||
+      (highlights.match(/charge(?: rapide)?\s*:??\s*([0-9]{1,3})\s*W/i) || [])[1] || "";
     const battery = batteryExisting || [
       batteryCapacity ? withUnit(batteryCapacity, "mAh") : "",
       charging ? (/\bw\b/i.test(charging) ? charging : charging + " W charge") : "",
