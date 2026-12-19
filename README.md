@@ -164,3 +164,10 @@ The order and labels remain identical for all products within a family. Product-
 
 
 Implementation note: the current fixed templates are enforced by the API mapping layer, including the HTML-page parser and curated catalogue path. A new schema version invalidates older dynamic-label records in D1; missing slots remain editable as `À compléter` and are not filled with unrelated scraped attributes.
+
+
+## Tablet family template
+- Galaxy Tab / Android tablets are detected before smartphone naming rules, so "Galaxy Tab" is not misclassified as a phone.
+- Tablets are assigned to the Multimedia family and use the fixed six fields: Écran; Processeur; Mémoire / stockage; Appareils photo; Batterie; Connectivité.
+- Verified catalogue entry added for EAN 8806097855040 (Samsung Galaxy Tab A11+ Wi-Fi 128 Go).
+- The tablet-specific catalogue schema invalidates older records where the family was "Autre" or smartphone specs were empty.
