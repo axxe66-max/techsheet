@@ -1,8 +1,39 @@
 const VERIFIED_PRODUCTS = {
 
+  "4711474426161": {
+    ean: "4711474426161",
+    schemaVersion: 24,
+    found: true,
+    name: "Acer Swift Lite 16",
+    brand: "Acer",
+    category: "PC portable",
+    family: "multimedia",
+    warranty: "2 ans",
+    sparePartsDuration: "Non",
+    image: "https://media.e.leclerc/4711474426161_2?fit=fit&fmt=pjpeg&hei=450&op_sharpen=1&qlt=85&resmode=bilin&trim=0.5&wid=450",
+    energyClass: "",
+    energyConsumption: "",
+    energyLabelUrl: "",
+    repairabilityIndex: 6.8,
+    durabilityIndex: null,
+    repairabilityClass: "",
+    specs: [
+      { label: "Écran", value: "16 pouces IPS LCD, WUXGA 1920 × 1200 pixels, format 16:10, 60 Hz" },
+      { label: "Processeur", value: "Intel Core 3 N355, 8 cœurs, fréquence de base 1,90 GHz" },
+      { label: "Mémoire vive", value: "8 Go LPDDR5" },
+      { label: "Stockage", value: "512 Go SSD M.2 PCIe" },
+      { label: "Graphismes", value: "Intel Graphics intégrée, mémoire partagée" },
+      { label: "Système / connectivité", value: "Windows 11 Home ; Wi-Fi 6 (802.11ax) ; Bluetooth 5.0 ; HDMI ; USB-A et USB-C" }
+    ],
+    sources: [
+      { label: "E.Leclerc - fiche produit", url: "https://www.e.leclerc/fp/pc-portable-acer-sfl16-31p-3217-16-full-hd-intel-core-i3-n355-8-go-ram-512-go-ssd-windows-11-4711474426161" },
+      { label: "Acer France - caractéristiques officielles", url: "https://www.acer.com/fr-fr/laptops/swift/swift-lite/pdp/NX.D4TEF.001" }
+    ],
+    notice: "E.Leclerc confirme la référence SFL16-31P-3217, le processeur Core i3, 8 Go de RAM, 512 Go SSD, l'écran 16 pouces et Windows 11 Home. La fiche Acer précise le processeur Core 3 N355 octa-core, l'écran IPS WUXGA, Intel Graphics, la mémoire LPDDR5, le Wi-Fi 6 et le Bluetooth 5.0. Indice de réparabilité E.Leclerc : 6,8/10. Disponibilité des pièces détachées : Non."
+  },
   "0199274055424": {
     ean: "0199274055424",
-    schemaVersion: 23,
+    schemaVersion: 24,
     found: true,
     name: "IdeaPad Slim 3 15AMN8 15,6 pouces",
     brand: "Lenovo",
@@ -36,7 +67,7 @@ const VERIFIED_PRODUCTS = {
 
   "8806097855040": {
     ean: "8806097855040",
-    schemaVersion: 23,
+    schemaVersion: 24,
     found: true,
     name: "Galaxy Tab A11+ 128 Go Wi-Fi Gris Anthracite",
     brand: "Samsung",
@@ -68,7 +99,7 @@ const VERIFIED_PRODUCTS = {
 
   "0195951378718": {
     ean: "0195951378718",
-    schemaVersion: 23,
+    schemaVersion: 24,
     found: true,
     name: "AirPods 5",
     brand: "Apple",
@@ -100,7 +131,7 @@ const VERIFIED_PRODUCTS = {
   },
   "6932554405632": {
     ean: "6932554405632",
-    schemaVersion: 23,
+    schemaVersion: 24,
     found: true,
     name: "Xiaomi Redmi Note 14 5G 8 Go / 256 Go Midnight Black",
     brand: "Xiaomi",
@@ -132,7 +163,7 @@ const VERIFIED_PRODUCTS = {
   },
   "6939093020425": {
     ean: "6939093020425",
-    schemaVersion: 23,
+    schemaVersion: 24,
     found: true,
     name: "Redmi Note 17 5G 256 Go Noir",
     brand: "Xiaomi",
@@ -164,7 +195,7 @@ const VERIFIED_PRODUCTS = {
   },
   "8806097642671": {
     ean: "8806097642671",
-    schemaVersion: 23,
+    schemaVersion: 24,
     found: true,
     name: "Samsung Galaxy A17 5G noir 128 Go",
     brand: "Samsung",
@@ -198,7 +229,7 @@ const VERIFIED_PRODUCTS = {
 
   "8718863051726": {
     ean: "8718863051726",
-    schemaVersion: 23,
+    schemaVersion: 24,
     found: true,
     name: "TV PHILIPS Ambilight 139 cm 4K 55PUS8001 HDR10+ Dolby Atmos et DTS:X",
     brand: "Philips",
@@ -231,7 +262,7 @@ const VERIFIED_PRODUCTS = {
 
   "6942351429359": {
     ean: "6942351429359",
-    schemaVersion: 23,
+    schemaVersion: 24,
     found: true,
     name: "Hisense SMART TV Full HD 40A4S 40 pouces",
     brand: "Hisense",
@@ -264,7 +295,7 @@ const VERIFIED_PRODUCTS = {
   },
   "8806094908114": {
     ean: "8806094908114",
-    schemaVersion: 23,
+    schemaVersion: 24,
     found: true,
     name: "Samsung TQ65Q80CAT 65 pouces QLED 4K UHD",
     brand: "Samsung",
@@ -294,7 +325,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Classe énergétique G, consommation SDR/HDR et indice de réparabilité repris de la fiche E.Leclerc et de l'étiquette énergie Samsung. Indice de durabilité non indiqué pour cette référence."
   },
   "8806097322672": {
-    ean: "8806097322672", schemaVersion: 23, found: true,
+    ean: "8806097322672", schemaVersion: 24, found: true,
     name: "Samsung The Frame TV 65 pouces QLED 4K (2025)",
     brand: "Samsung", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -312,7 +343,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Caractéristiques reprises en priorité de la fiche E.Leclerc et complétées avec la documentation fabricant."
   },
   "8806099121037": {
-    ean: "8806099121037", schemaVersion: 23, found: true,
+    ean: "8806099121037", schemaVersion: 24, found: true,
     name: "Samsung Neo QLED 65 pouces 4K QN72H (2026)",
     brand: "Samsung", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -330,7 +361,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Caractéristiques recoupées avec la documentation fabricant. Vérifiez la référence exacte avant impression."
   },
   "6942351431710": {
-    ean: "6942351431710", schemaVersion: 23, found: true,
+    ean: "6942351431710", schemaVersion: 24, found: true,
     name: "Hisense 65E7S - TV QLED 4K UHD 65 pouces",
     brand: "Hisense", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -417,6 +448,10 @@ function cleanProductTitle(title, brand = "", category = "") {
     const model = original.match(/\bAirPods?\s+(Pro\s*\d+|Max(?:\s*\d+)?|\d+)\b/i);
     if (model) return "AirPods " + model[1].replace(/\s+/g, " ").trim();
     return "AirPods";
+  }
+
+  if (/\bSFL16-31P-\d+\b/i.test(original) || /\bSwift\s+Lite\s+16\b/i.test(original)) {
+    return (brand ? brand + " " : "Acer ") + "Swift Lite 16";
   }
 
   if (/ordinateur portable|pc portable|laptop|macbook|notebook/.test(kind)) {
@@ -731,8 +766,23 @@ function mapTechnicalSpecs(candidates, productTitle = "", category = "") {
       screenResolution
     ].filter(Boolean).join(" ; ");
 
-    const processor = pick(/^processeur$/, /^modele du processeur(?: ordinateurs?)?$/, /^modele processeur$/, /^processor model$/, /^famille processeur$/) ||
-      ((title.match(/\b(?:AMD\s+Ryzen\s+[3579]\s*[A-Z0-9-]+|Intel\s+Core\s+(?:Ultra\s+)?[3579]\s*[A-Z0-9-]+|Intel\s+Celeron\s+[A-Z0-9-]+|Apple\s+M[1-9](?:\s+Pro|\s+Max)?|Snapdragon\s+[A-Z0-9 ]+)\b/i) || [])[0] || "");
+    const processorExisting = pick(/^processeur$/);
+    const processorBrand = pick(/^marque du processeur$/, /^fabricant du processeur$/);
+    const processorModel = pick(/^modele du processeur(?: ordinateurs?)?$/, /^modele processeur$/, /^processor model$/, /^famille processeur$/);
+    const processorCores = pick(/^coeur processeur$/, /^coeurs processeur$/, /^nombre de coeurs$/, /^nombre de coeur s$/, /^coeurs cpu$/);
+    const processorSpeed = pick(/^frequence processeur(?: en)? ghz$/, /^frequence processeur$/, /^vitesse du processeur$/);
+    const processorFromTitle = (() => {
+      const match = title.match(/\bIntel\s+Core\s+i([3579])\s*[- ]\s*([A-Z]?\d{3,5}[A-Z]?)\b/i);
+      if (match) return "Intel Core " + match[1] + " " + match[2].toUpperCase();
+      return (title.match(/\b(?:AMD\s+Ryzen\s+[3579]\s*[A-Z0-9-]+|Intel\s+Core\s+(?:Ultra\s+)?[3579]\s*[A-Z0-9-]+|Intel\s+Core\s+[3579]\s+[A-Z]?\d{3,5}|Intel\s+Celeron\s+[A-Z0-9-]+|Intel\s+Processor\s+[A-Z0-9-]+|Apple\s+M[1-9](?:\s+Pro|\s+Max)?|Snapdragon\s+[A-Z0-9 ]+)\b/i) || [])[0] || "";
+    })();
+    const processorBase = processorExisting || processorFromTitle ||
+      [processorBrand, processorModel].filter(Boolean).join(" ");
+    const processor = [
+      processorBase,
+      processorCores,
+      processorSpeed ? (/\bghz\b/i.test(processorSpeed) ? processorSpeed : processorSpeed + " GHz") : ""
+    ].filter(Boolean).join(" ; ");
 
     const ram = pick(/^memoire vive$/, /^memoire vive ram$/, /^memoire vive lpddr\d(?: \d+)?$/, /^memoire ram$/, /^ram$/) ||
       ((title.match(/\b([0-9]{1,3})\s*Go\s*RAM\b/i) || [])[1] || "");
@@ -740,8 +790,13 @@ function mapTechnicalSpecs(candidates, productTitle = "", category = "") {
     const storage = pick(/^stockage$/, /^capacite stockage$/, /^capacite de stockage$/, /^capacite du disque dur$/, /^capacite ssd$/, /^stockage ssd$/, /^disque dur$/, /^ssd$/) ||
       ((title.match(/\b([0-9]{2,4})\s*Go\s*(?:SSD|NVMe)\b/i) || [])[1] || "");
 
-    const graphics = pick(/^graphismes$/, /^carte graphique$/, /^gpu$/, /^modele carte graphique$/, /^processeur graphique$/) ||
-      ((title.match(/\bAMD\s+Radeon\s+(?:RX\s*)?\d{3,4}[A-Z]{0,2}\b|\bAMD\s+Radeon\s+(?:Graphics|Vega\s*\d+)\b|\bIntel\s+(?:Arc\s+[A-Z]?\d{3,4}M?|Iris\s+Xe|UHD\s+Graphics)\b|\bNVIDIA\s+GeForce\s+(?:RTX|GTX)\s*\d{3,4}(?:\s*(?:Ti|SUPER))?\b/i) || [])[0] || "");
+    const graphicsExisting = pick(/^graphismes$/, /^carte graphique$/, /^gpu$/, /^modele carte graphique$/, /^processeur graphique$/);
+    const graphicsModel = pick(/^modele du controleur graphique$/, /^modele controleur graphique$/, /^type de controleur graphique$/);
+    const graphicsMaker = pick(/^fabricant du controleur graphique$/, /^fabricant controleur graphique$/);
+    const graphics = graphicsExisting || [
+      graphicsMaker ? (graphicsModel ? graphicsMaker + " " + graphicsModel : graphicsMaker + " (graphismes intégrés)") : "",
+      (title.match(/\bAMD\s+Radeon\s+(?:RX\s*)?\d{3,4}[A-Z]{0,2}\b|\bAMD\s+Radeon\s+(?:Graphics|Vega\s*\d+)\b|\bIntel\s+(?:Arc\s+[A-Z]?\d{3,4}M?|Iris\s+Xe|UHD\s+Graphics|Graphics)\b|\bNVIDIA\s+GeForce\s+(?:RTX|GTX)\s*\d{3,4}(?:\s*(?:Ti|SUPER))?\b/i) || [])[0] || ""
+    ].filter(Boolean).join(" ; ");
 
     const system = pick(/^systeme connectivite$/, /^systeme d exploitation$/, /^systeme d exploitation ordinateur$/, /^systeme exploitation$/, /^connectivite$/, /^os$/) ||
       ((title.match(/\bWindows\s+1[01](?:\s+(?:Home|Pro))?|ChromeOS|macOS\s+[A-Za-z0-9.]+/i) || [])[0] || "");
@@ -1075,7 +1130,7 @@ function makeLeclercProduct(raw, ean) {
 
   return {
     ean,
-    schemaVersion: 23,
+    schemaVersion: 24,
     found: true,
     name: cleanTitle || title,
     brand,
@@ -1509,7 +1564,7 @@ function mapDatakick(item, ean) {
     if (typeof feature === "string") add("Détail", feature);
   });
   return {
-    ean, schemaVersion: 23, found: true, name,
+    ean, schemaVersion: 24, found: true, name,
     brand: firstText(item.brand_name, item.brand, item.manufacturer),
     category: "", family: "autre", warranty: "", sparePartsDuration: "",
     image: imageCandidate(item.images || item.image || item.thumbnail),
@@ -1570,7 +1625,7 @@ async function storeProduct(db, product, source) {
 function withCatalogStatus(product, catalogStatus) {
   return {
     ...product,
-    apiRelease: "2026-12-19-airpods5-audio-fix-v23",
+    apiRelease: "2026-12-19-acer-swift-lite-fix-v24",
     catalog: catalogStatus
   };
 }
@@ -1608,7 +1663,7 @@ export async function onRequestGet({ request, env }) {
       staleCacheCleared = true;
     }
     return json({
-      apiRelease: "2026-12-19-airpods5-audio-fix-v23",
+      apiRelease: "2026-12-19-acer-swift-lite-fix-v24",
       mapperAvailable: typeof makeLeclercProduct === "function",
       requestedEan: ean,
       curatedRecord: Boolean(VERIFIED_PRODUCTS[ean]),
@@ -1627,7 +1682,7 @@ export async function onRequestGet({ request, env }) {
   if (verified) {
     const normalizedVerified = {
       ...verified,
-      schemaVersion: 23,
+      schemaVersion: 24,
       specs: canonicalizeProductSpecs(verified.specs, verified.name, verified.category)
     };
     const catalogStatus = await storeProduct(db, normalizedVerified, "catalogue-vérifié");
@@ -1638,7 +1693,7 @@ export async function onRequestGet({ request, env }) {
   if (db) {
     try {
       const cachedProduct = await readCachedProduct(db, ean);
-      if (cachedProduct && cachedProduct.schemaVersion >= 23 &&
+      if (cachedProduct && cachedProduct.schemaVersion >= 24 &&
           meaningfulSpecCount(cachedProduct.specs) >= 3) {
         return json(cachedProduct, 200, 86400);
       }
@@ -1658,7 +1713,7 @@ export async function onRequestGet({ request, env }) {
       if (transientCachedFailure) {
         await db.prepare("DELETE FROM lookup_cache WHERE ean = ?").bind(ean).run();
       } else if (cachedLookup && (cachedLookup.status !== 200 ||
-          (cachedLookup.data && cachedLookup.data.schemaVersion >= 23 &&
+          (cachedLookup.data && cachedLookup.data.schemaVersion >= 24 &&
            meaningfulSpecCount(cachedLookup.data.specs) >= 3))) {
         return json(cachedLookup.data, cachedLookup.status, 300);
       }
@@ -1710,5 +1765,5 @@ export async function onRequestGet({ request, env }) {
     try { await storeLookup(db, ean, failure, 404, 900); }
     catch (error) { console.error("D1 lookup cache write failed:", error); }
   }
-  return json({ ...failure, apiRelease: "2026-12-19-airpods5-audio-fix-v23" }, transientFailure ? 503 : 404, 0);
+  return json({ ...failure, apiRelease: "2026-12-19-acer-swift-lite-fix-v24" }, transientFailure ? 503 : 404, 0);
 }
