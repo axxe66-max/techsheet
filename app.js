@@ -138,6 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       card.append(createField('DÉSIGNATION DU PRODUIT', product.name, 'Nom commercial du produit', value => product.name = value));
+      card.append(createField('MARQUE', product.brand, 'Ex. : Samsung, Philips, Hisense', value => product.brand = value));
 
       const row = document.createElement('div');
       row.className = 'field-row';
@@ -472,6 +473,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const familyName = (families.find(item => item[0] === product.family) || families[4])[1];
     const specs = parseSpecs(product.specs);
     const title = product.name.trim() || 'Désignation à renseigner';
+    const brand = String(product.brand || '').trim();
 
     // Header inspired by the E.Leclerc store-sheet model.
     doc.setFillColor(16, 35, 63);
@@ -484,15 +486,18 @@ document.addEventListener('DOMContentLoaded', () => {
     doc.setFontSize(6.5);
     doc.text('FICHE PRODUIT', pageW - margin, 8, { align: 'right' });
 
-    // Product title and photograph sit side by side, like the supplied store example.
+    // Compact title/photo area. The brand and product family share one line below.
     doc.setTextColor(24, 39, 59);
     doc.setFont('helvetica', 'bold');
-    addWrappedText(doc, title, margin, 21, 60, 10.5, 3);
+    const titleFont = title.length > 58 ? 8.3 : title.length > 38 ? 8.8 : 9.4;
+    const titleLines = doc.splitTextToSize(title, 62).slice(0, 3);
+    doc.setFontSize(titleFont);
+    doc.text(titleLines, margin, 20);
 
     const photoX = 75;
     const photoY = 15;
     const photoW = 22;
-    const photoH = 26;
+    const photoH = 25;
     doc.setFillColor(255, 255, 255);
     doc.setDrawColor(222, 229, 237);
     doc.roundedRect(photoX, photoY, photoW, photoH, 1.5, 1.5, 'FD');
@@ -510,28 +515,43 @@ document.addEventListener('DOMContentLoaded', () => {
         doc.setTextColor(130, 144, 161);
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(4.5);
-        doc.text('PHOTO', photoX + photoW / 2, photoY + 14, { align: 'center' });
+        doc.text('PHOTO', photoX + photoW / 2, photoY + 13, { align: 'center' });
       }
     } else {
       doc.setTextColor(130, 144, 161);
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(4.5);
-      doc.text('PHOTO PRODUIT', photoX + photoW / 2, photoY + 14, { align: 'center' });
+      doc.text('PHOTO PRODUIT', photoX + photoW / 2, photoY + 13, { align: 'center' });
     }
 
-    doc.setFillColor(235, 242, 250);
-    doc.roundedRect(margin, 42, 40, 6.5, 1.5, 1.5, 'F');
-    doc.setTextColor(54, 94, 143);
+    // Brand badge + family badge, using the formerly empty space above the divider.
+    let badgeX = margin;
+    if (brand) {
+      const brandLabel = brand.toUpperCase();
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(5.2);
+      const brandWidth = Math.min(30, Math.max(19, doc.getTextWidth(brandLabel) + 5));
+      doc.setFillColor(236, 241, 248);
+      doc.roundedRect(badgeX, 37, brandWidth, 6, 1.2, 1.2, 'F');
+      doc.setTextColor(54, 75, 103);
+      doc.text(brandLabel, badgeX + 2.5, 40.9);
+      badgeX += brandWidth + 2;
+    }
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(5.8);
-    doc.text(familyName.toUpperCase(), margin + 2.5, 46.2);
+    doc.setFontSize(5.1);
+    const familyWidth = Math.min(43, Math.max(28, doc.getTextWidth(familyName.toUpperCase()) + 5));
+    doc.setFillColor(235, 242, 250);
+    doc.roundedRect(badgeX, 37, familyWidth, 6, 1.2, 1.2, 'F');
+    doc.setTextColor(54, 94, 143);
+    doc.text(familyName.toUpperCase(), badgeX + 2.5, 40.9);
+
     doc.setDrawColor(218, 227, 238);
-    doc.line(margin, 52, pageW - margin, 52);
+    doc.line(margin, 46, pageW - margin, 46);
 
     doc.setTextColor(49, 68, 91);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(6.5);
-    doc.text('CARACTÉRISTIQUES', margin, 57);
+    doc.text('CARACTÉRISTIQUES', margin, 51);
     const colGap = 3;
     const colW = (pageW - margin * 2 - colGap) / 2;
     const rowH = 11.5;
@@ -539,24 +559,17 @@ document.addEventListener('DOMContentLoaded', () => {
       const col = i % 2;
       const row = Math.floor(i / 2);
       const x = margin + col * (colW + colGap);
-      const y = 60 + row * (rowH + 2);
+      const y = 54 + row * (rowH + 2);
       if (!specs[i]) continue;
       doc.setFillColor(242, 246, 251);
       doc.roundedRect(x, y, colW, rowH, 1.2, 1.2, 'F');
-      if (specs[i]) {
-        doc.setTextColor(91, 112, 137);
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(5.1);
-        doc.text(specs[i].label.toUpperCase(), x + 2.5, y + 3.8);
-        doc.setTextColor(25, 43, 66);
-        doc.setFont('helvetica', 'normal');
-        addWrappedText(doc, specs[i].value, x + 2.5, y + 8.0, colW - 5, 6.1, 2);
-      } else {
-        doc.setTextColor(142, 153, 167);
-        doc.setFont('helvetica', 'normal');
-        doc.setFontSize(4.8);
-        doc.text('À COMPLÉTER', x + 2.5, y + 7);
-      }
+      doc.setTextColor(91, 112, 137);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(5.1);
+      doc.text(specs[i].label.toUpperCase(), x + 2.5, y + 3.8);
+      doc.setTextColor(25, 43, 66);
+      doc.setFont('helvetica', 'normal');
+      addWrappedText(doc, specs[i].value, x + 2.5, y + 8.0, colW - 5, 6.1, 2);
     }
 
     // Display only sourced indicators that apply to the product category.
@@ -583,27 +596,36 @@ document.addEventListener('DOMContentLoaded', () => {
       const gap = 2;
       const width = (pageW - margin * 2 - gap * (count - 1)) / count;
       indicators.slice(0, 4).forEach((item, i) => {
-        drawEnvironmentalCard(doc, margin + i * (width + gap), 101, width, item.label, item.value, item.type, item.detail || '');
+        drawEnvironmentalCard(doc, margin + i * (width + gap), 94, width, item.label, item.value, item.type, item.detail || '');
       });
     }
 
-    // Legal warranty and spare-parts duration.
+    // Warranty text now wraps inside a taller card instead of overflowing the page.
     doc.setFillColor(247, 249, 252);
-    doc.roundedRect(margin, 116, pageW - margin * 2, 7.5, 1.2, 1.2, 'F');
+    doc.setDrawColor(228, 234, 241);
+    doc.roundedRect(margin, 109, pageW - margin * 2, 16, 1.2, 1.2, 'FD');
     doc.setTextColor(69, 87, 109);
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(5.7);
-    doc.text('GARANTIE LÉGALE', margin + 2.5, 120.8);
+    doc.setFontSize(5.2);
+    doc.text('GARANTIE LÉGALE', margin + 2.5, 112.6);
     doc.setFont('helvetica', 'normal');
     doc.setTextColor(35, 52, 74);
-    doc.setFontSize(6.3);
-    doc.text(product.warranty.trim() || 'Voir conditions du fabricant', margin + 31, 120.8);
+    const warrantyText = String(product.warranty || '').trim() || 'Voir conditions du fabricant';
+    doc.setFontSize(5.0);
+    let warrantyLines = doc.splitTextToSize(warrantyText, pageW - margin * 2 - 5).slice(0, 3);
+    if (warrantyLines.length === 3 && doc.splitTextToSize(warrantyText, pageW - margin * 2 - 5).length > 3) {
+      const last = warrantyLines[2];
+      warrantyLines[2] = last.length > 3 ? last.slice(0, -3) + '...' : last + '...';
+    }
+    doc.text(warrantyLines, margin + 2.5, 116.4, { lineHeightFactor: 1.05 });
 
     if (product.sparePartsDuration) {
       doc.setTextColor(67, 82, 101);
       doc.setFont('helvetica', 'normal');
-      doc.setFontSize(5.2);
-      doc.text('Disponibilité des pièces détachées : ' + product.sparePartsDuration, margin, 128.5);
+      doc.setFontSize(4.9);
+      const spareText = 'Disponibilité des pièces détachées : ' + product.sparePartsDuration;
+      const spareLines = doc.splitTextToSize(spareText, pageW - margin * 2).slice(0, 2);
+      doc.text(spareLines, margin, 128.2, { lineHeightFactor: 1.0 });
     }
 
     const canvas = document.createElement('canvas');
@@ -611,7 +633,7 @@ document.addEventListener('DOMContentLoaded', () => {
       format: 'EAN13', width: 2, height: 38, displayValue: false, margin: 0,
       lineColor: '#14263d', background: '#ffffff'
     });
-    doc.addImage(canvas.toDataURL('image/png'), 'PNG', margin, 132, 36, 8);
+    doc.addImage(canvas.toDataURL('image/png'), 'PNG', margin, 133, 36, 8);
     doc.setTextColor(35, 52, 74);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(6.8);
