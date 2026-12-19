@@ -349,7 +349,7 @@ function mapTechnicalSpecs(candidates, productTitle = "", category = "") {
     if (wifi) connectivity.push(wifi.value);
     else {
       const match = title.match(/\bWi-?Fi\s*[0-9]+\b/i);
-      if (match) connectivity.push(match[0].replace(/^Wi-?Fi/i, "Wi-Fi "));
+      if (match) connectivity.push(match[0].replace(/^Wi-?Fi\s*/i, "Wi-Fi "));
     }
     if (bluetooth) connectivity.push("Bluetooth " + bluetooth.value);
     if (operatingSystem) connectivity.push(operatingSystem.value);
@@ -1082,7 +1082,7 @@ export async function onRequestGet({ request, env }) {
       staleCacheCleared = true;
     }
     return json({
-      apiRelease: "2026-12-19-durability-score-fix-4",
+      apiRelease: "2026-12-19-laptop-specs-fix-5",
       mapperAvailable: typeof makeLeclercProduct === "function",
       requestedEan: ean,
       curatedRecord: Boolean(VERIFIED_PRODUCTS[ean]),
@@ -1179,5 +1179,5 @@ export async function onRequestGet({ request, env }) {
     try { await storeLookup(db, ean, failure, 404, 900); }
     catch (error) { console.error("D1 lookup cache write failed:", error); }
   }
-  return json({ ...failure, apiRelease: "2026-12-19-durability-score-fix-4" }, transientFailure ? 503 : 404, 0);
+  return json({ ...failure, apiRelease: "2026-12-19-laptop-specs-fix-5" }, transientFailure ? 503 : 404, 0);
 }
