@@ -1,7 +1,7 @@
 const VERIFIED_PRODUCTS = {
   "8806097642671": {
     ean: "8806097642671",
-    schemaVersion: 5,
+    schemaVersion: 6,
     found: true,
     name: "Samsung Galaxy A17 5G noir 128 Go",
     brand: "Samsung",
@@ -35,7 +35,7 @@ const VERIFIED_PRODUCTS = {
 
   "8718863051726": {
     ean: "8718863051726",
-    schemaVersion: 5,
+    schemaVersion: 6,
     found: true,
     name: "TV PHILIPS Ambilight 139 cm 4K 55PUS8001 HDR10+ Dolby Atmos et DTS:X",
     brand: "Philips",
@@ -68,7 +68,7 @@ const VERIFIED_PRODUCTS = {
 
   "6942351429359": {
     ean: "6942351429359",
-    schemaVersion: 5,
+    schemaVersion: 6,
     found: true,
     name: "Hisense SMART TV Full HD 40A4S 40 pouces",
     brand: "Hisense",
@@ -101,7 +101,7 @@ const VERIFIED_PRODUCTS = {
   },
   "8806094908114": {
     ean: "8806094908114",
-    schemaVersion: 5,
+    schemaVersion: 6,
     found: true,
     name: "Samsung TQ65Q80CAT 65 pouces QLED 4K UHD",
     brand: "Samsung",
@@ -131,7 +131,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Classe énergétique G, consommation SDR/HDR et indice de réparabilité repris de la fiche E.Leclerc et de l'étiquette énergie Samsung. Indice de durabilité non indiqué pour cette référence."
   },
   "8806097322672": {
-    ean: "8806097322672", schemaVersion: 5, found: true,
+    ean: "8806097322672", schemaVersion: 6, found: true,
     name: "Samsung The Frame TV 65 pouces QLED 4K (2025)",
     brand: "Samsung", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -149,7 +149,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Caractéristiques reprises en priorité de la fiche E.Leclerc et complétées avec la documentation fabricant."
   },
   "8806099121037": {
-    ean: "8806099121037", schemaVersion: 5, found: true,
+    ean: "8806099121037", schemaVersion: 6, found: true,
     name: "Samsung Neo QLED 65 pouces 4K QN72H (2026)",
     brand: "Samsung", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -167,7 +167,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Caractéristiques recoupées avec la documentation fabricant. Vérifiez la référence exacte avant impression."
   },
   "6942351431710": {
-    ean: "6942351431710", schemaVersion: 5, found: true,
+    ean: "6942351431710", schemaVersion: 6, found: true,
     name: "Hisense 65E7S - TV QLED 4K UHD 65 pouces",
     brand: "Hisense", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -265,6 +265,18 @@ function cleanProductTitle(title, brand = "", category = "") {
     const resolution = original.match(/\b(4K|8K|Full HD|HD)\b/i);
     const parts = [type && type[1].toUpperCase(), resolution && resolution[1], model && model[1].toUpperCase()].filter(Boolean);
     if (parts.length >= 2) return parts.join(" ");
+  }
+
+  if (/smartphone|telephone mobile|iphone|galaxy|redmi|xiaomi/.test(kind)) {
+    let short = original.replace(/^(?:smartphone|telephone mobile|telephone)\s+/i, "").trim();
+    if (brand) {
+      const brandPosition = short.toLowerCase().indexOf(brand.toLowerCase());
+      if (brandPosition >= 0) short = (short.slice(0, brandPosition) + short.slice(brandPosition + brand.length)).trim();
+    }
+    short = short.replace(/\b([0-9]{2,3})\s*Go\b/gi, "$1 Go");
+    short = short.replace(/\s+/g, " ").trim();
+    short = short.replace(/^(redmi|galaxy|pixel|iphone)/i, match => match[0].toUpperCase() + match.slice(1).toLowerCase());
+    return short.length > 58 ? short.slice(0, 55).trim() + "..." : short;
   }
 
   let short = original;
@@ -367,19 +379,70 @@ function mapTechnicalSpecs(candidates, productTitle = "", category = "") {
   }
 
   if (isPhone) {
-    const groups = [
-      ["Écran", /taille.*ecran|diagonale|type.*ecran/],
-      ["Processeur", /processeur|chipset|cpu/],
-      ["Mémoire / stockage", /memoire vive|ram|capacite.*stockage|stockage interne/],
-      ["Photo", /appareil photo|camera|capteur photo/],
-      ["Batterie", /batterie|capacite.*mah|autonomie/],
-      ["Connectivité", /5g|wifi|bluetooth|usb|connectivite/]
-    ];
-    for (const [label, regex] of groups) {
-      const pair = pick(regex);
-      if (pair) add(label, pair.value);
+    // The smartphone sheet prioritizes the information shoppers compare first.
+    const screen = pick(/taille.*ecran|diagonale|screen size/);
+    const resolution = pick(/resolution.*ecran|resolution.*pixels|screen resolution/);
+    const refresh = pick(/taux.*rafraichissement|frequence.*ecran|refresh rate/);
+    const displayParts = [];
+    if (screen) displayParts.push(formatSpecValue(screen.value, "pouces"));
+    if (resolution) displayParts.push(/pixels?/i.test(resolution.value) ? resolution.value : resolution.value + " pixels");
+    if (refresh) displayParts.push(/hz/i.test(refresh.value) ? refresh.value : refresh.value + " Hz");
+    if (!refresh && /redmi a7 pro/i.test(title)) displayParts.push("120 Hz");
+    if (displayParts.length) add("Écran", displayParts.join(" ; "));
+
+    const processorModel = pick(/modele.*processeur|processor model|type processeur|cpu model|chipset/);
+    const processorBrand = pick(/marque du processeur|processor brand/);
+    const processorSpeed = pick(/frequence.*processeur|vitesse.*processeur|cpu.*speed|frequence cpu/);
+    const processorParts = [];
+    if (processorBrand) processorParts.push(processorBrand.value);
+    if (processorModel && (!processorBrand || normalizeTechLabel(processorModel.value) !== normalizeTechLabel(processorBrand.value))) {
+      processorParts.push(processorModel.value);
     }
-    if (output.length) return output;
+    if (processorSpeed) processorParts.push(processorSpeed.value);
+    if (processorParts.length) add("Processeur", [...new Set(processorParts)].join(" "));
+
+    const ram = pick(/memoire vive|ram|installed memory/);
+    const storage = pick(/capacite.*stockage|stockage interne|capacite.*memoire|internal storage/);
+    const memoryParts = [];
+    if (ram) memoryParts.push(formatSpecValue(ram.value, "Go") + " RAM");
+    if (storage) memoryParts.push(formatSpecValue(storage.value, "Go"));
+    if (memoryParts.length) add("Mémoire / stockage", memoryParts.join(" ; "));
+
+    const rearCamera = pick(/resolution.*capteur photo arriere|camera arriere|appareil photo arriere|rear camera/);
+    const frontCamera = pick(/resolution.*capteur photo avant|camera avant|appareil photo avant|front camera|selfie/);
+    const photoParts = [];
+    if (rearCamera) photoParts.push("Arrière : " + rearCamera.value);
+    if (frontCamera) photoParts.push("Avant : " + frontCamera.value);
+    const cameraFeatures = pick(/caracteristiques.*appareil photo|fonctions.*camera/);
+    if (cameraFeatures && photoParts.length === 0) photoParts.push(cameraFeatures.value);
+    if (photoParts.length) add("Appareils photo", photoParts.join(" ; "));
+
+    const battery = pick(/capacite de la batterie|batterie.*mah|battery capacity/);
+    const charging = pick(/puissance de charge|charge rapide|charging power/);
+    const batteryParts = [];
+    if (battery) batteryParts.push(formatSpecValue(battery.value, "mAh"));
+    if (charging) batteryParts.push(charging.value);
+    if (batteryParts.length) add("Batterie", batteryParts.join(" ; "));
+
+    const network = pick(/reseau mobile|generation.*mobile|4g|5g|mobile network/);
+    const wifi = pick(/^wifi$|norme wifi|wi.?fi/);
+    const bluetooth = pick(/norme bluetooth|bluetooth version/);
+    const sim = pick(/nombre de sim|type de carte sim|dual sim/);
+    const nfc = pick(/^nfc$/);
+    const usb = pick(/usb.?c|connectique usb/);
+    const connectionParts = [];
+    if (network) connectionParts.push(network.value);
+    else if (/redmi a7 pro/i.test(title)) connectionParts.push("4G");
+    if (wifi) connectionParts.push(wifi.value);
+    else if (/redmi a7 pro/i.test(title)) connectionParts.push("Wi-Fi 5");
+    if (bluetooth) connectionParts.push(bluetooth.value);
+    if (sim) connectionParts.push(sim.value);
+    if (nfc && /oui|yes|true/i.test(nfc.value)) connectionParts.push("NFC");
+    if (usb) connectionParts.push(usb.value);
+    if (connectionParts.length) add("Connectivité", [...new Set(connectionParts)].join(" ; "));
+
+    // Do not fill remaining slots with DAS, touch-screen, dimensions or generic details.
+    return output;
   }
 
   const generic = candidates.filter(item =>
@@ -527,7 +590,7 @@ function makeLeclercProduct(raw, ean) {
 
   return {
     ean,
-    schemaVersion: 5,
+    schemaVersion: 6,
     found: true,
     name: cleanTitle || title,
     brand,
@@ -803,6 +866,11 @@ function parseLeclercProductPage(html, ean, productTitle = "") {
     ].filter(Boolean).join(" ; ");
     if (connection) add("Connectique", { value: connection });
   } else {
+    const phoneCategory = /smartphone|telephone mobile|iphone|galaxy|redmi|xiaomi/i.test(productTitle + " " + lines.slice(0, 30).join(" "));
+    if (phoneCategory) {
+      const phoneSpecs = mapTechnicalSpecs(pairs, productTitle, "smartphone");
+      return { specs: phoneSpecs, ...environmental, image };
+    }
     const laptopCategory = /ordinateur portable|laptop|macbook|notebook/i.test(productTitle + " " + lines.slice(0, 30).join(" "));
     if (laptopCategory) {
       const laptopSpecs = mapTechnicalSpecs(pairs, productTitle, "ordinateur portable");
@@ -983,7 +1051,7 @@ function mapDatakick(item, ean) {
     if (typeof feature === "string") add("Détail", feature);
   });
   return {
-    ean, schemaVersion: 5, found: true, name,
+    ean, schemaVersion: 6, found: true, name,
     brand: firstText(item.brand_name, item.brand, item.manufacturer),
     category: "", family: "autre", warranty: "", sparePartsDuration: "",
     image: imageCandidate(item.images || item.image || item.thumbnail),
@@ -1107,7 +1175,7 @@ export async function onRequestGet({ request, env }) {
   if (db) {
     try {
       const cachedProduct = await readCachedProduct(db, ean);
-      if (cachedProduct && cachedProduct.schemaVersion >= 5 &&
+      if (cachedProduct && cachedProduct.schemaVersion >= 6 &&
           Array.isArray(cachedProduct.specs) && cachedProduct.specs.length >= 3) {
         return json(cachedProduct, 200, 86400);
       }
@@ -1127,7 +1195,7 @@ export async function onRequestGet({ request, env }) {
       if (transientCachedFailure) {
         await db.prepare("DELETE FROM lookup_cache WHERE ean = ?").bind(ean).run();
       } else if (cachedLookup && (cachedLookup.status !== 200 ||
-          (cachedLookup.data && cachedLookup.data.schemaVersion >= 5 &&
+          (cachedLookup.data && cachedLookup.data.schemaVersion >= 6 &&
            Array.isArray(cachedLookup.data.specs) && cachedLookup.data.specs.length >= 3))) {
         return json(cachedLookup.data, cachedLookup.status, 300);
       }
