@@ -27,11 +27,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function getCodes() {
-    return [...new Set(input.value.split(/[\\s,;]+/).map(code => code.trim()).filter(Boolean))];
+    return [...new Set(input.value.split(/[\s,;]+/).map(code => code.trim()).filter(Boolean))];
   }
 
   function isValidEan13(code) {
-    if (!/^\\d{13}$/.test(code)) return false;
+    if (!/^\d{13}$/.test(code)) return false;
     const sum = code.slice(0, 12).split('').reduce((total, digit, index) => {
       return total + Number(digit) * (index % 2 === 0 ? 1 : 3);
     }, 0);
@@ -229,7 +229,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function parseSpecs(text) {
     return (text || '').split('\\n').map(line => line.trim()).filter(Boolean).slice(0, 6).map(line => {
-      const match = line.match(/^([^:：]{1,24})\\s*[:：]\\s*(.+)$/);
+      const match = line.match(/^([^:：]{1,24})\s*[:：]\s*(.+)$/);
       return match ? { label: match[1].trim(), value: match[2].trim() } : { label: 'DÉTAIL', value: line };
     });
   }
