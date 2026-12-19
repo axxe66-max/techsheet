@@ -184,6 +184,205 @@ function collectLeclercSpecs(raw) {
   return specs;
 }
 
+
+function decodeHtmlText(value) {
+  return String(value || "")
+    .replace(/&nbsp;|&#160;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
+    .replace(/&#([0-9]+);/g, (_, num) => String.fromCodePoint(parseInt(num, 10)));
+}
+
+function leclercHtmlLines(html) {
+  return decodeHtmlText(String(html || "")
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
+    .replace(/<!--[\s\S]*?-->/g, " ")
+    .replace(/<(?:br|hr)\b[^>]*>/gi, "\n")
+    .replace(/<\/(?:div|p|li|tr|td|th|dt|dd|span|strong|label|b|small|h[1-6]|section|article|ul|ol|table|main|header|footer)\s*>/gi, "\n")
+    .replace(/<[^>]+>/g, " "))
+    .split(/\n+/)
+    .map(line => line.replace(/\s+/g, " ").trim())
+    .filter(Boolean);
+}
+
+function normalizeTechLabel(value) {
+  return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+
+function imageCandidate(value) {
+  if (typeof value === "string") {
+    const url = value.startsWith("//") ? "https:" + value : value;
+    return /^https:\/\/[^ ]+$/i.test(url) ? url : "";
+  }
+  if (Array.isArray(value)) {
+    for (const item of value) {
+      const result = imageCandidate(item);
+      if (result) return result;
+    }
+  }
+  if (value && typeof value === "object") {
+    for (const key of ["url", "src", "href", "image_url", "imageUrl", "original", "large", "medium", "thumbnail"]) {
+      const result = imageCandidate(value[key]);
+      if (result) return result;
+    }
+  }
+  return "";
+}
+
+function parseScore(value) {
+  const match = String(value || "").match(/(?:^|[^0-9])([0-9]{1,2}(?:[.,][0-9]+)?)\s*(?:\/\s*10)?/);
+  if (!match) return null;
+  const score = Number(match[1].replace(",", "."));
+  return Number.isFinite(score) && score >= 0 && score <= 10 ? score : null;
+}
+
+function parseRepairabilityClass(value) {
+  const match = String(value || "").trim().match(/\b([A-E])\b/i);
+  return match ? match[1].toUpperCase() : "";
+}
+
+function parseEnergyClass(value) {
+  const match = String(value || "").trim().match(/\b([A-G])\b/i);
+  return match ? match[1].toUpperCase() : "";
+}
+
+function extractMetaImage(html) {
+  const tags = String(html || "").match(/<meta\b[^>]*>/gi) || [];
+  for (const tag of tags) {
+    const attrs = {};
+    for (const match of tag.matchAll(/([a-zA-Z_:.-]+)\s*=\s*["']([^"']*)["']/g)) {
+      attrs[match[1].toLowerCase()] = match[2];
+    }
+    const key = (attrs.property || attrs.name || "").toLowerCase();
+    if (["og:image", "og:image:url", "twitter:image", "twitter:image:src"].includes(key)) {
+      const image = imageCandidate(attrs.content);
+      if (image) return image;
+    }
+  }
+  return "";
+}
+
+function extractLeclercEnvironmentalData(lines) {
+  let energyClass = "";
+  let energyConsumption = "";
+  let repairabilityIndex = null;
+  let durabilityIndex = null;
+  let repairabilityClass = "";
+  let sparePartsDuration = "";
+  let warranty = "";
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = String(lines[i] || "").trim();
+    const key = normalizeTechLabel(line);
+    if (/classe energetique|classe d efficacite energetique/.test(key)) {
+      const inline = line.match(/(?:est|:|：)?\s*([A-G])\s*$/i);
+      if (inline) energyClass = inline[1].toUpperCase();
+      for (let j = i + 1; !energyClass && j <= Math.min(i + 3, lines.length - 1); j++) {
+        const candidate = parseEnergyClass(lines[j]);
+        if (candidate && /^[A-G]$/i.test(String(lines[j]).trim())) energyClass = candidate;
+      }
+    }
+    if (/indice de reparabilite/.test(key)) {
+      repairabilityIndex = parseScore(line) ?? parseScore(lines[i + 1]) ?? repairabilityIndex;
+    }
+    if (/indice de durabilite/.test(key)) {
+      durabilityIndex = parseScore(line) ?? parseScore(lines[i + 1]) ?? durabilityIndex;
+    }
+    if (/classe de reparabilite/.test(key)) {
+      repairabilityClass = parseRepairabilityClass(line) || parseRepairabilityClass(lines[i + 1]) || repairabilityClass;
+    }
+    if (/disponibilite des pieces detachees|pieces detachees/.test(key)) {
+      const match = line.match(/(\d+\s*ans?)/i);
+      sparePartsDuration = match ? match[1] : (String(lines[i + 1] || "").trim() || sparePartsDuration);
+    }
+    if (/garantie legale|garantie constructeur/.test(key)) {
+      const match = line.match(/(\d+\s*ans?)/i);
+      warranty = match ? match[1] : (String(lines[i + 1] || "").trim() || warranty);
+    }
+    if (/consommation.*(?:1000|1000h|1000 heures)/.test(key)) {
+      const value = String(lines[i + 1] || "").trim();
+      if (value) energyConsumption = value;
+    }
+  }
+  return { energyClass, energyConsumption, repairabilityIndex, durabilityIndex, repairabilityClass, sparePartsDuration, warranty };
+}
+
+function parseLeclercProductPage(html, ean, productTitle = "") {
+  const lines = leclercHtmlLines(html);
+  if (!lines.length) return { specs: [], warranty: "", energyClass: "", energyConsumption: "", repairabilityIndex: null, durabilityIndex: null, repairabilityClass: "", sparePartsDuration: "", image: "" };
+
+  const environmental = extractLeclercEnvironmentalData(lines);
+  const image = extractMetaImage(html);
+  const eanIndex = lines.findIndex(line => line === ean || line.includes(ean));
+  const sectionCandidates = [];
+  for (let i = 0; i < (eanIndex >= 0 ? eanIndex : lines.length); i++) {
+    const key = normalizeTechLabel(lines[i]);
+    if (key === "caracteristiques" || key.startsWith("caracteristiques ")) sectionCandidates.push(i);
+  }
+  const start = sectionCandidates.length ? sectionCandidates[sectionCandidates.length - 1] : -1;
+  const pairs = [];
+  if (start >= 0) {
+    let end = Math.min(lines.length, start + 140);
+    for (let i = start + 1; i < end; i++) {
+      const key = normalizeTechLabel(lines[i]);
+      if (["avis client", "voir les avis", "options de livraison", "ajouter au panier"].some(word => key.startsWith(word))) {
+        end = i;
+        break;
+      }
+    }
+    for (let i = start + 1; i < end - 1; i++) {
+      const label = lines[i];
+      const value = lines[i + 1];
+      const key = normalizeTechLabel(label);
+      if (!label || !value || label.length > 72 || value.length > 240) continue;
+      if (/^(voir|en savoir|caracteristiques|avis|acheter|prix|ean)$/.test(key)) continue;
+      if (/^[0-9]{13}$/.test(label) || /^[0-9]+([.,][0-9]+)?\s*(€|eur)$/.test(value.toLowerCase())) continue;
+      if (/indice de (reparabilite|durabilite)|classe energetique|classe d efficacite energetique|garantie legale|pieces detachees/.test(key)) continue;
+      if (pairs.some(pair => normalizeTechLabel(pair.label) === key)) continue;
+      pairs.push({ label, value });
+    }
+  }
+
+  const mapped = [];
+  const add = (label, pair) => {
+    if (!pair || mapped.length >= 6) return;
+    if (mapped.some(item => item.label === label)) return;
+    mapped.push({ label, value: String(pair.value).slice(0, 180) });
+  };
+  const find = regex => pairs.find(pair => regex.test(normalizeTechLabel(pair.label)));
+  const tvCategory = /\b(tv|tele|téléviseur|television)\b/i.test(productTitle);
+  if (tvCategory) {
+    add("Taille écran", find(/taille.*(ecran|pouces)|diagonale/));
+    add("Technologie", find(/technologie de dalle|type d'ecran|type de television/));
+    add("Résolution", find(/resolution native|resolution|definition/));
+    add("Fluidité", find(/frequence de rafraichissement|frequence native|frequence/));
+    add("Smart TV", find(/smart tv|systeme d'exploitation/));
+    add("HDR", find(/compatible hdr|hdr/));
+    add("Audio", find(/puissance totale|puissance son|nombre de haut-parleurs|dolby atmos/));
+    const connection = [
+      (find(/connectivite sans fil|wifi/) || {}).value,
+      (find(/bluetooth/) || {}).value,
+      (find(/nombre.*hdmi|prises hdmi/) || {}).value
+    ].filter(Boolean).join(" ; ");
+    if (connection) add("Connectique", { value: connection });
+  } else {
+    add("Marque", find(/^marque$/));
+    add("Modèle", find(/modele|reference fabricant/));
+    for (const pair of pairs) {
+      if (mapped.length >= 6) break;
+      if (/^(ean|prix|stock|vendeur|disponibilite|dimensions|poids|garantie|marque)$/.test(normalizeTechLabel(pair.label))) continue;
+      add(pair.label.slice(0, 32), pair);
+    }
+  }
+
+  return { specs: mapped, ...environmental, image };
+}
+
 function makeLeclercProduct(raw, ean) {
   if (!raw || typeof raw !== "object") return null;
   const responseEan = firstText(raw.ean, raw.data_layer && raw.data_layer.ean);
