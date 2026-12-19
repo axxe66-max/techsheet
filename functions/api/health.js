@@ -13,7 +13,7 @@ export async function onRequestGet({ env }) {
   if (!db) {
     return json({
       ok: false,
-      apiRelease: "2026-12-19-tablet-template-fix-v11",
+      apiRelease: "2026-12-19-pc-portable-template-fix-v12",
       d1Configured: false,
       message: "La liaison TECHSHEET_DB n'est pas disponible dans cet environnement Cloudflare."
     }, 503);
@@ -24,7 +24,7 @@ export async function onRequestGet({ env }) {
     const cache = await db.prepare("SELECT COUNT(*) AS count FROM lookup_cache").first();
     return json({
       ok: true,
-      apiRelease: "2026-12-19-tablet-template-fix-v11",
+      apiRelease: "2026-12-19-pc-portable-template-fix-v12",
       d1Configured: true,
       tablesAccessible: true,
       productsCount: Number(products && products.count || 0),
@@ -35,7 +35,7 @@ export async function onRequestGet({ env }) {
     console.error("TechSheet D1 health check failed:", error);
     return json({
       ok: false,
-      apiRelease: "2026-12-19-tablet-template-fix-v11",
+      apiRelease: "2026-12-19-pc-portable-template-fix-v12",
       d1Configured: true,
       tablesAccessible: false,
       message: "La liaison existe, mais les tables D1 sont inaccessibles. Vérifiez le schéma SQL.",
