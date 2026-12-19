@@ -867,6 +867,11 @@ export async function onRequestGet({ request, env }) {
       cached.status >= 500 ||
       /(piloterr|erreur technique|connexion|clé api|credits|crédits|limite temporaire|not defined|n'a pas pu lire|indisponible)/i.test(cachedError)
     ));
+    let staleCacheCleared = false;
+    if (transientCachedFailure && db) {
+      await db.prepare("DELETE FROM lookup_cache WHERE ean = ?").bind(ean).run();
+      staleCacheCleared = true;
+    }
     return json({
       apiRelease: "2026-12-19-makeleclercproduct-fix-3",
       mapperAvailable: typeof makeLeclercProduct === "function",
@@ -876,7 +881,8 @@ export async function onRequestGet({ request, env }) {
       cachedLookupExists: Boolean(cached),
       cachedLookupStatus: cached ? cached.status : null,
       cachedLookupError: cachedError || null,
-      transientCachedFailure
+      transientCachedFailure,
+      staleCacheCleared
     }, 200, 0);
   }
 
