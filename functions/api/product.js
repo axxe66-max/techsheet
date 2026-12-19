@@ -1,41 +1,43 @@
-const SAMPLE_EAN = "0195951411163";
-
-const sampleProduct = {
-  ean: SAMPLE_EAN,
-  found: true,
-  name: "Apple iPhone 18 Pro Max 256 Go - Bordeaux",
-  brand: "Apple",
-  category: "Smartphone",
-  family: "multimedia",
-  warranty: "2 ans",
-  image: "",
-  specs: [
-    { label: "Stockage", value: "256 Go" },
-    { label: "Écran", value: "Super Retina XDR OLED 6,9 pouces, ProMotion 120 Hz" },
-    { label: "Processeur", value: "Puce A20 Pro" },
-    { label: "Photo", value: "Caméra principale Fusion 48 MP" },
-    { label: "Connectivité", value: "5G, Wi-Fi 7 et Bluetooth 6" },
-    { label: "Pièces détachées", value: "Disponibilité annoncée : 7 ans" }
-  ],
-  sources: [
-    { label: "E.Leclerc", url: "https://www.e.leclerc/fp/iphone-18-pro-max-256gb-burgundy-0195951411163" },
-    { label: "Auchan", url: "https://www.auchan.fr/apple-iphone-18-pro-max-256go-bordeaux/pr-C1892652" }
-  ]
+const VERIFIED_PRODUCTS = {
+  "6942351431710": {
+    ean: "6942351431710",
+    found: true,
+    name: "Hisense 65E7S - TV QLED 4K UHD 65 pouces",
+    brand: "Hisense",
+    category: "Téléviseur",
+    family: "multimedia",
+    warranty: "2 ans de garantie légale de conformité",
+    image: "",
+    specs: [
+      { label: "Taille écran", value: "65 pouces (164 cm)" },
+      { label: "Image", value: "QLED - 4K UHD 3840 × 2160" },
+      { label: "HDR", value: "Dolby Vision IQ, Dolby Vision, HDR10+, HDR10 et HLG" },
+      { label: "Smart TV", value: "VIDAA Smart OS" },
+      { label: "Jeu vidéo", value: "Dalle 60 Hz ; VRR jusqu'à 120 Hz en 2K" },
+      { label: "Audio", value: "2 × 10 W, Dolby Atmos et DTS:X" }
+    ],
+    sources: [
+      { label: "Fiche produit Hisense", url: "https://hisense.fr/produit/televiseurs/hi-qled/TV-SET-65E7S-HSN/p/000000000020018153" },
+      { label: "Fiche technique Hisense (PDF)", url: "https://www.hisense.pt/wp-content/uploads/2026/03/PT-Hisense-Ficha-E7S.pdf" },
+      { label: "Garantie légale - MDA", url: "https://www.mda-electromenager.com/fr/a/tv-led-65-hisense-65e7s" }
+    ],
+    notice: "Caractéristiques recoupées avec la documentation fabricant. Vérifiez la référence exacte avant impression."
+  }
 };
 
-function json(data, status = 200) {
+function json(data, status = 200, maxAge = 3600) {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Access-Control-Allow-Origin": "*",
-      "Cache-Control": "public, max-age=3600"
+      "Cache-Control": "public, max-age=" + maxAge
     }
   });
 }
 
 function isValidEan13(code) {
-  if (!/^\d{13}$/.test(code)) return false;
+  if (!/^\\d{13}$/.test(code)) return false;
   const sum = code.slice(0, 12).split("").reduce((total, digit, index) => {
     return total + Number(digit) * (index % 2 === 0 ? 1 : 3);
   }, 0);
@@ -46,66 +48,84 @@ function clean(value) {
   return typeof value === "string" ? value.trim() : "";
 }
 
+function firstText(...values) {
+  for (const value of values) {
+    const text = clean(value);
+    if (text) return text;
+  }
+  return "";
+}
+
+function mapDatakick(item, ean) {
+  if (!item || typeof item !== "object") return null;
+  const name = firstText(item.name, item.title, item.product_name, item.productName);
+  if (!name) return null;
+
+  const specs = [];
+  const add = (label, value) => {
+    const text = clean(value);
+    if (text && specs.length < 6) specs.push({ label, value: text });
+  };
+  add("Marque", firstText(item.brand_name, item.brand, item.manufacturer));
+  add("Modèle", firstText(item.model, item.reference));
+  add("Format", item.size);
+  add("Description", item.description);
+  if (Array.isArray(item.features)) {
+    item.features.forEach(feature => {
+      if (specs.length < 6 && typeof feature === "string") add("Détail", feature);
+    });
+  }
+
+  return {
+    ean,
+    found: true,
+    name,
+    brand: firstText(item.brand_name, item.brand, item.manufacturer),
+    category: "",
+    family: "autre",
+    warranty: "",
+    image: "",
+    specs,
+    sources: [{ label: "Datakick - base ouverte", url: "https://www.gtinsearch.org/api" }],
+    notice: "Données issues d'une base contributive. Vérifiez les caractéristiques avec le fabricant avant impression."
+  };
+}
+
+async function lookupDatakick(ean) {
+  const response = await fetch("https://www.gtinsearch.org/api/items/" + encodeURIComponent(ean), {
+    headers: { "Accept": "application/json" },
+    cf: { cacheTtl: 86400, cacheEverything: true }
+  });
+  if (response.status === 404) return null;
+  if (!response.ok) return null;
+  const raw = await response.json();
+  const item = Array.isArray(raw) ? raw[0] : (raw.item || raw.product || raw);
+  return mapDatakick(item, ean);
+}
+
 export async function onRequestGet({ request }) {
   const url = new URL(request.url);
   const ean = (url.searchParams.get("ean") || "").trim();
 
   if (!isValidEan13(ean)) {
-    return json({ found: false, error: "Veuillez fournir un EAN-13 valide." }, 400);
+    return json({ found: false, error: "Veuillez fournir un EAN-13 valide." }, 400, 60);
   }
 
-  // This known record is verified against the cited retailer product pages.
-  if (ean === SAMPLE_EAN) return json(sampleProduct);
+  const verified = VERIFIED_PRODUCTS[ean];
+  if (verified) return json(verified, 200, 86400);
 
-  // General catalogue fallback. The free Explorer tier currently documents
-  // 100 combined requests per day; results may be incomplete or absent.
   try {
-    const lookupUrl = "https://api.upcitemdb.com/prod/trial/lookup?upc=" + encodeURIComponent(ean);
-    const upstream = await fetch(lookupUrl, {
-      headers: { "Accept": "application/json" },
-      cf: { cacheTtl: 3600, cacheEverything: true }
-    });
-
-    if (upstream.status === 429) {
-      return json({ found: false, error: "La limite quotidienne de la base de codes-barres est atteinte. Réessayez demain." }, 429);
-    }
-    if (!upstream.ok) {
-      return json({ found: false, error: "La base de produits est momentanément indisponible." }, 502);
-    }
-
-    const data = await upstream.json();
-    const item = Array.isArray(data.items) ? data.items[0] : null;
-    if (!item) {
-      return json({ found: false, ean, error: "Produit introuvable dans la base consultée. Vous pouvez compléter la fiche manuellement." }, 404);
-    }
-
-    const specs = [];
-    const pushSpec = (label, value) => {
-      const v = clean(value);
-      if (v && specs.length < 6) specs.push({ label, value: v });
-    };
-    pushSpec("Marque", item.brand);
-    pushSpec("Modèle", item.model);
-    pushSpec("Couleur", item.color);
-    pushSpec("Format", item.size);
-    pushSpec("Catégorie", item.category);
-    if (!specs.length && item.description) pushSpec("Description", item.description.slice(0, 150));
-
-    const image = Array.isArray(item.images) && item.images.length ? item.images[0] : "";
-    return json({
-      ean,
-      found: true,
-      name: clean(item.title) || "Produit identifié",
-      brand: clean(item.brand),
-      category: clean(item.category),
-      family: "autre",
-      warranty: "",
-      image,
-      specs,
-      sources: [{ label: "UPCitemdb", url: "https://www.upcitemdb.com/" }],
-      notice: "Données issues d'une base de codes-barres ; vérifiez les caractéristiques avant impression."
-    });
+    const openRecord = await lookupDatakick(ean);
+    if (openRecord) return json(openRecord, 200, 86400);
   } catch (error) {
-    return json({ found: false, ean, error: "Impossible de joindre la base de produits pour le moment." }, 502);
+    // A public open database is best-effort; do not make a lookup failure fatal.
+    console.warn("Datakick lookup failed", error);
   }
+
+  return json({
+    found: false,
+    ean,
+    error: "EAN valide, mais produit absent du catalogue consulté pour le moment. Ajoutez les informations manuellement ; nous pourrons ensuite enrichir le catalogue commun.",
+    notice: "Aucune caractéristique n'est inventée lorsque les sources ne permettent pas d'identifier le produit."
+  }, 404, 300);
 }
