@@ -130,3 +130,6 @@ Le PDF ne calcule jamais un indice ou une classe réglementaire : il restitue un
 - Le modèle graphique de la fiche A6 est agrandi proportionnellement pour les formats A5 et A4.
 - Avant l'export, l'utilisateur peut modifier la désignation, la famille, la garantie, les indices, la classe énergétique, la consommation, la disponibilité des pièces détachées et les caractéristiques techniques (une ligne par caractéristique).
 - Les corrections saisies sont appliquées au PDF exporté. Elles restent locales à la préparation en cours et ne modifient pas automatiquement le catalogue commun D1 ; cela évite qu'une correction propre à une fiche en magasin écrase les données partagées pour tous.
+
+
+<!-- Cloudflare Pages redeploy trigger: verify API release 2026-12-19-makeleclercproduct-fix-2 at /api/health. -->
