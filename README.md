@@ -147,3 +147,17 @@ Le PDF ne calcule jamais un indice ou une classe réglementaire : il restitue un
 - For laptops, TechSheet prioritizes screen size, native resolution, processor model/core count, RAM, SSD capacity, then system/connectivity or graphics.
 - Generic labels such as "Marque du processeur" and "Détail" are filtered from the six printed characteristic slots.
 - Product/D1 cache schema is versioned to force old, unstructured cards to be looked up again after this mapping change.
+
+
+## Fixed technical-specification templates
+
+TechSheet uses a fixed six-field structure per product family. Source websites and manufacturers supply values only; scraped attribute names are never copied directly into the PDF headings. Missing facts remain marked "À compléter" for manual correction.
+
+- **Smartphones / tablets:** Écran; Processeur; Mémoire / stockage; Appareils photo; Batterie; Connectivité.
+- **Laptops:** Écran; Processeur; Mémoire vive; Stockage; Graphismes; Système / connectivité.
+- **Televisions:** Écran; Résolution; Fluidité / HDR; Smart TV / système; Audio; Connectique.
+- **Culture:** Auteur / marque; Format / édition; Genre / thème; Contenu; Compatibilité; Public conseillé.
+- **Permanent / seasonal bazaar:** Usage / fonction; Capacité; Puissance / autonomie; Fonctions principales; Matériaux / conception; Accessoires inclus.
+- **Other categories:** Type / technologie; Capacité / puissance; Fonctions clés; Connectivité; Compatibilité; Accessoires inclus.
+
+The order and labels remain identical for all products within a family. Product-specific source values fill only the corresponding approved fields. Values that cannot be verified are not replaced with unrelated attributes; they remain manually editable as "À compléter". PDF export is prevented until at least one genuine technical value has been supplied.
