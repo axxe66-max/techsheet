@@ -1,8 +1,42 @@
 const VERIFIED_PRODUCTS = {
 
+  "0199274055424": {
+    ean: "0199274055424",
+    schemaVersion: 12,
+    found: true,
+    name: "IdeaPad Slim 3 15AMN8 15,6 pouces",
+    brand: "Lenovo",
+    category: "PC portable",
+    family: "multimedia",
+    warranty: "2 ans",
+    sparePartsDuration: "5 ans",
+    image: "https://media.e.leclerc/0199274055424_1?fit=fit&fmt=webP&hei=450&op_sharpen=1&qlt=85&resmode=bilin&trim=0.5%2Cwhites&wid=450",
+    energyClass: "",
+    energyConsumption: "",
+    energyLabelUrl: "",
+    repairabilityIndex: 8.6,
+    durabilityIndex: null,
+    repairabilityClass: "",
+    specs: [
+      { label: "Écran", value: "15,6 pouces Full HD (1920 × 1080), dalle TN, 250 nits, 60 Hz" },
+      { label: "Processeur", value: "AMD Ryzen 3 7320U (4 cœurs / 8 threads, 2,4 à 4,1 GHz)" },
+      { label: "Mémoire vive", value: "8 Go LPDDR5-5500" },
+      { label: "Stockage", value: "512 Go SSD M.2 PCIe 4.0 NVMe" },
+      { label: "Graphismes", value: "AMD Radeon 610M intégrée" },
+      { label: "Système / connectivité", value: "Windows 11 Home ; Wi-Fi 6 ; Bluetooth 5.2 ; clavier AZERTY ; chargeur non fourni" }
+    ],
+    sources: [
+      { label: "E.Leclerc - fiche produit", url: "https://www.e.leclerc/fp/pc-portable-ips3-82xq015vfr-15-6-full-hd-amd-ryzen-3-7320u-8-go-ram-512-go-ssd-0199274055424" },
+      { label: "Topbiz - spécifications de la référence exacte", url: "https://www.topbiz.fr/ordinateurs-portables/403636-lenovo-ideapad-slim-3-15amn8-amd-ry-0199274055424.html" },
+      { label: "Picata - Lenovo IdeaPad Slim 3 15AMN8", url: "https://www.picata.fr/lenovo-ideapad-slim-3-15amn8-171155" }
+    ],
+    notice: "Données prioritaires reprises de la fiche E.Leclerc et complétées par les spécifications de la référence constructeur 82XQ015VFR. Indice de réparabilité 8,6/10. Chargeur non fourni, information explicitement indiquée par E.Leclerc."
+  },
+
+
   "8806097855040": {
     ean: "8806097855040",
-    schemaVersion: 11,
+    schemaVersion: 12,
     found: true,
     name: "Galaxy Tab A11+ 128 Go Wi-Fi Gris Anthracite",
     brand: "Samsung",
@@ -34,7 +68,7 @@ const VERIFIED_PRODUCTS = {
 
   "6939093020425": {
     ean: "6939093020425",
-    schemaVersion: 11,
+    schemaVersion: 12,
     found: true,
     name: "Redmi Note 17 5G 256 Go Noir",
     brand: "Xiaomi",
@@ -66,7 +100,7 @@ const VERIFIED_PRODUCTS = {
   },
   "8806097642671": {
     ean: "8806097642671",
-    schemaVersion: 11,
+    schemaVersion: 12,
     found: true,
     name: "Samsung Galaxy A17 5G noir 128 Go",
     brand: "Samsung",
@@ -100,7 +134,7 @@ const VERIFIED_PRODUCTS = {
 
   "8718863051726": {
     ean: "8718863051726",
-    schemaVersion: 11,
+    schemaVersion: 12,
     found: true,
     name: "TV PHILIPS Ambilight 139 cm 4K 55PUS8001 HDR10+ Dolby Atmos et DTS:X",
     brand: "Philips",
@@ -133,7 +167,7 @@ const VERIFIED_PRODUCTS = {
 
   "6942351429359": {
     ean: "6942351429359",
-    schemaVersion: 11,
+    schemaVersion: 12,
     found: true,
     name: "Hisense SMART TV Full HD 40A4S 40 pouces",
     brand: "Hisense",
@@ -166,7 +200,7 @@ const VERIFIED_PRODUCTS = {
   },
   "8806094908114": {
     ean: "8806094908114",
-    schemaVersion: 11,
+    schemaVersion: 12,
     found: true,
     name: "Samsung TQ65Q80CAT 65 pouces QLED 4K UHD",
     brand: "Samsung",
@@ -196,7 +230,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Classe énergétique G, consommation SDR/HDR et indice de réparabilité repris de la fiche E.Leclerc et de l'étiquette énergie Samsung. Indice de durabilité non indiqué pour cette référence."
   },
   "8806097322672": {
-    ean: "8806097322672", schemaVersion: 11, found: true,
+    ean: "8806097322672", schemaVersion: 12, found: true,
     name: "Samsung The Frame TV 65 pouces QLED 4K (2025)",
     brand: "Samsung", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -214,7 +248,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Caractéristiques reprises en priorité de la fiche E.Leclerc et complétées avec la documentation fabricant."
   },
   "8806099121037": {
-    ean: "8806099121037", schemaVersion: 11, found: true,
+    ean: "8806099121037", schemaVersion: 12, found: true,
     name: "Samsung Neo QLED 65 pouces 4K QN72H (2026)",
     brand: "Samsung", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -232,7 +266,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Caractéristiques recoupées avec la documentation fabricant. Vérifiez la référence exacte avant impression."
   },
   "6942351431710": {
-    ean: "6942351431710", schemaVersion: 11, found: true,
+    ean: "6942351431710", schemaVersion: 12, found: true,
     name: "Hisense 65E7S - TV QLED 4K UHD 65 pouces",
     brand: "Hisense", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -314,7 +348,7 @@ function cleanProductTitle(title, brand = "", category = "") {
   if (!original) return "";
 
   const kind = normalizeTechLabel(category + " " + original);
-  if (/ordinateur portable|laptop|macbook|notebook/.test(kind)) {
+  if (/ordinateur portable|pc portable|laptop|macbook|notebook/.test(kind)) {
     const model = original.match(/\b(MacBook\s+(?:Air|Pro))\b/i);
     const screen = original.match(/\(\s*([0-9]{1,2}(?:[.,][0-9]+)?)\s*["”]\s*\)/) ||
       original.match(/\b([0-9]{1,2}(?:[.,][0-9]+)?)\s*(?:pouces|inch|in)\b/i);
@@ -406,7 +440,7 @@ function mapTechnicalSpecs(candidates, productTitle = "", category = "") {
   };
 
   const isTV = /\b(tv|tele|televiseur|television|smart tv)\b/.test(kind);
-  const isLaptop = /ordinateur portable|laptop|macbook|notebook/.test(kind);
+  const isLaptop = /ordinateur portable|pc portable|laptop|macbook|notebook/.test(kind);
   const isTablet = /tablette|tablettes|tablet|ipad|galaxy\s*tab|\btab\s*a\d/.test(kind);
   const isPhone = !isTablet && /smartphone|telephone mobile|iphone|galaxy|redmi|xiaomi/.test(kind);
 
@@ -595,10 +629,10 @@ function mapTechnicalSpecs(candidates, productTitle = "", category = "") {
     const screenSize = pick(/^taille ecran$/, /^taille de l ecran en pouces$/, /^screen size/);
     const screen = screenExisting || [screenSize ? withUnit(screenSize, "pouces") : titleSizeInches(), pick(/^resolution native$/, /^resolution ecran$/)].filter(Boolean).join(" ; ");
     const processor = pick(/^processeur$/, /^modele du processeur(?: ordinateurs?)?$/, /^modele processeur$/, /^processor model$/, /^famille processeur$/);
-    const ram = pick(/^memoire vive$/, /^memoire vive ram$/, /^ram$/);
+    const ram = pick(/^memoire vive$/, /^memoire vive ram$/, /^memoire vive lpddr\d(?: \d+)?$/, /^ram$/);
     const storage = pick(/^stockage$/, /^capacite stockage$/, /^capacite de stockage$/, /^capacite du disque dur$/, /^disque dur$/, /^ssd$/);
     const graphics = pick(/^graphismes$/, /^carte graphique$/, /^gpu$/, /^modele carte graphique$/);
-    const system = pick(/^systeme connectivite$/, /^systeme d exploitation$/, /^systeme exploitation$/, /^connectivite$/);
+    const system = pick(/^systeme connectivite$/, /^systeme d exploitation$/, /^systeme d exploitation ordinateur$/, /^systeme exploitation$/, /^connectivite$/);
     return slot(
       ["Écran", "Processeur", "Mémoire vive", "Stockage", "Graphismes", "Système / connectivité"],
       [screen, processor, ram ? withUnit(ram, "Go") : "", storage, graphics, system]
@@ -822,7 +856,7 @@ function makeLeclercProduct(raw, ean) {
 
   return {
     ean,
-    schemaVersion: 11,
+    schemaVersion: 12,
     found: true,
     name: cleanTitle || title,
     brand,
@@ -1236,7 +1270,7 @@ function mapDatakick(item, ean) {
     if (typeof feature === "string") add("Détail", feature);
   });
   return {
-    ean, schemaVersion: 11, found: true, name,
+    ean, schemaVersion: 12, found: true, name,
     brand: firstText(item.brand_name, item.brand, item.manufacturer),
     category: "", family: "autre", warranty: "", sparePartsDuration: "",
     image: imageCandidate(item.images || item.image || item.thumbnail),
@@ -1297,7 +1331,7 @@ async function storeProduct(db, product, source) {
 function withCatalogStatus(product, catalogStatus) {
   return {
     ...product,
-    apiRelease: "2026-12-19-tablet-template-fix-v11",
+    apiRelease: "2026-12-19-pc-portable-template-fix-v12",
     catalog: catalogStatus
   };
 }
@@ -1335,7 +1369,7 @@ export async function onRequestGet({ request, env }) {
       staleCacheCleared = true;
     }
     return json({
-      apiRelease: "2026-12-19-tablet-template-fix-v11",
+      apiRelease: "2026-12-19-pc-portable-template-fix-v12",
       mapperAvailable: typeof makeLeclercProduct === "function",
       requestedEan: ean,
       curatedRecord: Boolean(VERIFIED_PRODUCTS[ean]),
@@ -1354,7 +1388,7 @@ export async function onRequestGet({ request, env }) {
   if (verified) {
     const normalizedVerified = {
       ...verified,
-      schemaVersion: 11,
+      schemaVersion: 12,
       specs: canonicalizeProductSpecs(verified.specs, verified.name, verified.category)
     };
     const catalogStatus = await storeProduct(db, normalizedVerified, "catalogue-vérifié");
@@ -1365,7 +1399,7 @@ export async function onRequestGet({ request, env }) {
   if (db) {
     try {
       const cachedProduct = await readCachedProduct(db, ean);
-      if (cachedProduct && cachedProduct.schemaVersion >= 11 &&
+      if (cachedProduct && cachedProduct.schemaVersion >= 12 &&
           meaningfulSpecCount(cachedProduct.specs) >= 3) {
         return json(cachedProduct, 200, 86400);
       }
@@ -1385,7 +1419,7 @@ export async function onRequestGet({ request, env }) {
       if (transientCachedFailure) {
         await db.prepare("DELETE FROM lookup_cache WHERE ean = ?").bind(ean).run();
       } else if (cachedLookup && (cachedLookup.status !== 200 ||
-          (cachedLookup.data && cachedLookup.data.schemaVersion >= 11 &&
+          (cachedLookup.data && cachedLookup.data.schemaVersion >= 12 &&
            meaningfulSpecCount(cachedLookup.data.specs) >= 3))) {
         return json(cachedLookup.data, cachedLookup.status, 300);
       }
@@ -1437,5 +1471,5 @@ export async function onRequestGet({ request, env }) {
     try { await storeLookup(db, ean, failure, 404, 900); }
     catch (error) { console.error("D1 lookup cache write failed:", error); }
   }
-  return json({ ...failure, apiRelease: "2026-12-19-tablet-template-fix-v11" }, transientFailure ? 503 : 404, 0);
+  return json({ ...failure, apiRelease: "2026-12-19-pc-portable-template-fix-v12" }, transientFailure ? 503 : 404, 0);
 }
