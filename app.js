@@ -456,6 +456,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const row = Math.floor(i / 2);
       const x = margin + col * (colW + colGap);
       const y = 60 + row * (rowH + 2);
+      if (!specs[i]) continue;
       doc.setFillColor(242, 246, 251);
       doc.roundedRect(x, y, colW, rowH, 1.2, 1.2, 'F');
       if (specs[i]) {
