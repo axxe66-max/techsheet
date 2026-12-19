@@ -1,7 +1,39 @@
 const VERIFIED_PRODUCTS = {
+  "6939093020425": {
+    ean: "6939093020425",
+    schemaVersion: 7,
+    found: true,
+    name: "Redmi Note 17 5G 256 Go Noir",
+    brand: "Xiaomi",
+    category: "Smartphone Android",
+    family: "multimedia",
+    warranty: "2 ans",
+    sparePartsDuration: "5 ans",
+    image: "https://media.e.leclerc/6939093020425_1?fit=fit&fmt=webP&hei=450&op_sharpen=1&qlt=85&resmode=bilin&trim=0.5%2Cwhites&wid=450",
+    energyClass: "B",
+    energyConsumption: "",
+    energyLabelUrl: "https://eprel.ec.europa.eu/qr/2759229",
+    repairabilityIndex: null,
+    durabilityIndex: null,
+    repairabilityClass: "C",
+    specs: [
+      { label: "Écran", value: "AMOLED 6,99 pouces FHD+ (2396 × 1080 pixels), jusqu'à 120 Hz" },
+      { label: "Processeur", value: "Qualcomm Snapdragon 4 Gen 4, 8 cœurs, jusqu'à 2,3 GHz" },
+      { label: "Mémoire / stockage", value: "6 Go RAM ; 256 Go de stockage, extensible jusqu'à 2 To" },
+      { label: "Appareils photo", value: "Arrière 50 MP ; avant 16 MP" },
+      { label: "Batterie", value: "7 700 mAh ; charge rapide 45 W" },
+      { label: "Connectivité", value: "5G, double SIM, Wi-Fi 5 GHz, Bluetooth 5.1, NFC, USB-C" }
+    ],
+    sources: [
+      { label: "E.Leclerc - fiche produit", url: "https://www.e.leclerc/fp/smartphone-xiaomi-redmi-note-17-5g-256go-noir-6939093020425" },
+      { label: "Xiaomi France - fiche technique officielle", url: "https://www.mi.com/fr/product/redmi-note-17-5g/specs/" },
+      { label: "EPREL - étiquette énergie et réparabilité", url: "https://eprel.ec.europa.eu/qr/2759229" }
+    ],
+    notice: "Caractéristiques prioritaires recoupées avec E.Leclerc et Xiaomi. Classe énergétique B et classe européenne de réparabilité C vérifiées via EPREL. L'indice européen de réparabilité n'est pas présenté comme un indice français sur 10."
+  },
   "8806097642671": {
     ean: "8806097642671",
-    schemaVersion: 6,
+    schemaVersion: 7,
     found: true,
     name: "Samsung Galaxy A17 5G noir 128 Go",
     brand: "Samsung",
@@ -35,7 +67,7 @@ const VERIFIED_PRODUCTS = {
 
   "8718863051726": {
     ean: "8718863051726",
-    schemaVersion: 6,
+    schemaVersion: 7,
     found: true,
     name: "TV PHILIPS Ambilight 139 cm 4K 55PUS8001 HDR10+ Dolby Atmos et DTS:X",
     brand: "Philips",
@@ -68,7 +100,7 @@ const VERIFIED_PRODUCTS = {
 
   "6942351429359": {
     ean: "6942351429359",
-    schemaVersion: 6,
+    schemaVersion: 7,
     found: true,
     name: "Hisense SMART TV Full HD 40A4S 40 pouces",
     brand: "Hisense",
@@ -101,7 +133,7 @@ const VERIFIED_PRODUCTS = {
   },
   "8806094908114": {
     ean: "8806094908114",
-    schemaVersion: 6,
+    schemaVersion: 7,
     found: true,
     name: "Samsung TQ65Q80CAT 65 pouces QLED 4K UHD",
     brand: "Samsung",
@@ -131,7 +163,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Classe énergétique G, consommation SDR/HDR et indice de réparabilité repris de la fiche E.Leclerc et de l'étiquette énergie Samsung. Indice de durabilité non indiqué pour cette référence."
   },
   "8806097322672": {
-    ean: "8806097322672", schemaVersion: 6, found: true,
+    ean: "8806097322672", schemaVersion: 7, found: true,
     name: "Samsung The Frame TV 65 pouces QLED 4K (2025)",
     brand: "Samsung", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -149,7 +181,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Caractéristiques reprises en priorité de la fiche E.Leclerc et complétées avec la documentation fabricant."
   },
   "8806099121037": {
-    ean: "8806099121037", schemaVersion: 6, found: true,
+    ean: "8806099121037", schemaVersion: 7, found: true,
     name: "Samsung Neo QLED 65 pouces 4K QN72H (2026)",
     brand: "Samsung", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -167,7 +199,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Caractéristiques recoupées avec la documentation fabricant. Vérifiez la référence exacte avant impression."
   },
   "6942351431710": {
-    ean: "6942351431710", schemaVersion: 6, found: true,
+    ean: "6942351431710", schemaVersion: 7, found: true,
     name: "Hisense 65E7S - TV QLED 4K UHD 65 pouces",
     brand: "Hisense", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -379,73 +411,110 @@ function mapTechnicalSpecs(candidates, productTitle = "", category = "") {
   }
 
   if (isPhone) {
-    // The smartphone sheet prioritizes the information shoppers compare first.
-    const screen = pick(/taille.*ecran|diagonale|screen size/);
-    const resolution = pick(/resolution.*ecran|resolution.*pixels|screen resolution/);
-    const refresh = pick(/taux.*rafraichissement|frequence.*ecran|refresh rate/);
+    // Exact label matching prevents camera descriptions or memory-card metadata
+    // from being mistaken for RAM or internal storage.
+    const pickExact = (...patterns) => {
+      for (const pattern of patterns) {
+        const found = candidates.find(item => pattern.test(normalizeTechLabel(item.label)));
+        if (found) return found;
+      }
+      return null;
+    };
+
+    const screenInches = pickExact(
+      /^taille de l ecran \(en pouces\)$/,
+      /^taille de l ecran.*pouces$/,
+      /^taille ecran.*pouces$/,
+      /^screen size.*inch/
+    );
+    const screenCm = pickExact(
+      /^taille de l ecran \(en cm\)$/,
+      /^taille de l ecran.*cm$/,
+      /^taille ecran.*cm$/
+    );
+    let screenValue = "";
+    if (screenInches) {
+      screenValue = formatSpecValue(screenInches.value, "pouces");
+    } else if (screenCm) {
+      const centimetres = Number(String(screenCm.value).replace(",", ".").match(/[0-9]+(?:\.[0-9]+)?/)?.[0]);
+      if (Number.isFinite(centimetres) && centimetres > 0) {
+        screenValue = (centimetres / 2.54).toFixed(2).replace(".", ",") + " pouces";
+      }
+    }
+
+    const technology = pickExact(/^technologie d ecran$/, /^type d ecran$/);
+    const resolution = pickExact(/^resolution d ecran \(en pixels\)$/, /^resolution ecran$/, /^screen resolution$/);
+    const refresh = pickExact(/^taux de rafraichissement$/, /^frequence de rafraichissement$/, /^refresh rate$/);
     const displayParts = [];
-    if (screen) displayParts.push(formatSpecValue(screen.value, "pouces"));
-    if (resolution) displayParts.push(/pixels?/i.test(resolution.value) ? resolution.value : resolution.value + " pixels");
+    if (technology) displayParts.push(technology.value);
+    if (screenValue) displayParts.push(screenValue);
+    if (resolution) displayParts.push(resolution.value);
     if (refresh) displayParts.push(/hz/i.test(refresh.value) ? refresh.value : refresh.value + " Hz");
-    if (!refresh && /redmi a7 pro/i.test(title)) displayParts.push("120 Hz");
     if (displayParts.length) add("Écran", displayParts.join(" ; "));
 
-    const processorModel = pick(/modele.*processeur|processor model|type processeur|cpu model|chipset/);
-    const processorBrand = pick(/marque du processeur|processor brand/);
-    const processorSpeed = pick(/frequence.*processeur|vitesse.*processeur|cpu.*speed|frequence cpu/);
+    const processorModel = pickExact(
+      /^modele de processeur$/,
+      /^modele processeur$/,
+      /^nom du processeur$/,
+      /^chipset$/,
+      /^processor model$/
+    );
+    const processorFamily = pickExact(/^famille de processeur$/, /^processor family$/);
+    const processorBrand = pickExact(/^marque du processeur$/, /^processor brand$/);
+    const processorSpeed = pickExact(/^frequence processeur \(en ghz\)$/, /^frequence processeur$/, /^processor frequency$/);
     const processorParts = [];
-    if (processorBrand) processorParts.push(processorBrand.value);
-    if (processorModel && (!processorBrand || normalizeTechLabel(processorModel.value) !== normalizeTechLabel(processorBrand.value))) {
+    if (processorModel) {
       processorParts.push(processorModel.value);
+    } else if (processorFamily || processorBrand) {
+      const family = processorFamily ? processorFamily.value : processorBrand.value;
+      processorParts.push(family);
     }
-    if (!processorModel && /redmi a7 pro/i.test(title) && /unisoc/i.test(processorBrand && processorBrand.value || "")) {
-      processorParts.push("T7250");
+    const speedValue = processorSpeed && processorSpeed.value
+      ? String(processorSpeed.value).replace(/ghz/i, "").trim().replace(",", ".")
+      : "";
+    if (speedValue && /^\d+(?:\.\d+)?$/.test(speedValue)) {
+      processorParts.push("jusqu'à " + speedValue.replace(".", ",") + " GHz");
     }
-    if (processorSpeed) processorParts.push(processorSpeed.value);
-    else if (/redmi a7 pro/i.test(title)) processorParts.push("8 cœurs, jusqu'à 1,8 GHz");
-    if (processorParts.length) add("Processeur", [...new Set(processorParts)].join(" "));
+    if (processorParts.length) add("Processeur", processorParts.join(" ; "));
 
-    const ram = pick(/memoire vive|ram|installed memory/);
-    const storage = pick(/capacite.*stockage|stockage interne|capacite.*memoire|internal storage/);
+    const ram = pickExact(/^memoire vive \(ram\)$/, /^memoire vive$/, /^ram$/);
+    const storage = pickExact(/^capacite de stockage$/, /^capacite de stockage interne$/, /^stockage interne$/);
     const memoryParts = [];
     if (ram) memoryParts.push(formatSpecValue(ram.value, "Go") + " RAM");
     if (storage) memoryParts.push(formatSpecValue(storage.value, "Go"));
     if (memoryParts.length) add("Mémoire / stockage", memoryParts.join(" ; "));
 
-    const rearCamera = pick(/resolution.*capteur photo arriere|camera arriere|appareil photo arriere|rear camera/);
-    const frontCamera = pick(/resolution.*capteur photo avant|camera avant|appareil photo avant|front camera|selfie/);
+    const rearCamera = pickExact(/^resolution du capteur photo arriere$/, /^camera arriere$/, /^appareil photo arriere$/, /^rear camera$/);
+    const frontCamera = pickExact(/^resolution du capteur photo avant$/, /^camera avant$/, /^appareil photo avant$/, /^front camera$/, /^camera selfie$/);
     const photoParts = [];
     if (rearCamera) photoParts.push("Arrière : " + rearCamera.value);
     if (frontCamera) photoParts.push("Avant : " + frontCamera.value);
-    const cameraFeatures = pick(/caracteristiques.*appareil photo|fonctions.*camera/);
-    if (cameraFeatures && photoParts.length === 0) photoParts.push(cameraFeatures.value);
     if (photoParts.length) add("Appareils photo", photoParts.join(" ; "));
 
-    const battery = pick(/capacite de la batterie|batterie.*mah|battery capacity/);
-    const charging = pick(/puissance de charge|charge rapide|charging power/);
+    const battery = pickExact(/^capacite de la batterie \(en mah\)$/, /^capacite de la batterie$/, /^battery capacity$/);
+    const charging = pickExact(/^puissance de charge$/, /^charge rapide$/, /^charging power$/);
     const batteryParts = [];
     if (battery) batteryParts.push(formatSpecValue(battery.value, "mAh"));
     if (charging) batteryParts.push(charging.value);
     if (batteryParts.length) add("Batterie", batteryParts.join(" ; "));
 
-    const network = pick(/reseau mobile|generation.*mobile|4g|5g|mobile network/);
-    const wifi = pick(/norme wifi|wifi standard/) || pick(/^wifi$/);
-    const bluetooth = pick(/norme bluetooth|bluetooth version/);
-    const sim = pick(/nombre de sim|type de carte sim|dual sim/);
-    const nfc = pick(/^nfc$/);
-    const usb = pick(/usb.?c|connectique usb/);
+    const network = pickExact(/^reseau mobile$/, /^technologie reseau mobile$/);
+    const wifi = pickExact(/^norme wi.?fi$/, /^norme wifi$/, /^wifi standard$/);
+    const bluetooth = pickExact(/^norme bluetooth$/);
+    const sim = pickExact(/^nombre de sim$/, /^capacite de la carte sim$/);
+    const nfc = pickExact(/^nfc$/);
+    const usb = pickExact(/^type de connecteur usb$/, /^connectique usb$/);
     const connectionParts = [];
-    if (network) connectionParts.push(network.value);
-    else if (/redmi a7 pro/i.test(title)) connectionParts.push("4G");
-    if (wifi && !/^(oui|yes|true)$/i.test(wifi.value)) connectionParts.push(wifi.value);
-    else if (wifi || /redmi a7 pro/i.test(title)) connectionParts.push("Wi-Fi 5");
+    if (network && !/^(4g\+\+|oui)$/i.test(network.value)) connectionParts.push(network.value);
+    if (wifi && !/^(oui|yes|true)$/i.test(wifi.value)) connectionParts.push("Wi-Fi " + wifi.value);
     if (bluetooth) connectionParts.push(bluetooth.value);
     if (sim) connectionParts.push(sim.value);
     if (nfc && /oui|yes|true/i.test(nfc.value)) connectionParts.push("NFC");
     if (usb) connectionParts.push(usb.value);
     if (connectionParts.length) add("Connectivité", [...new Set(connectionParts)].join(" ; "));
 
-    // Do not fill remaining slots with DAS, touch-screen, dimensions or generic details.
+    // No generic fall-through for smartphones: DAS, camera modes, dimensions,
+    // touch-screen and card-slot details must not occupy the six sales specs.
     return output;
   }
 
@@ -594,7 +663,7 @@ function makeLeclercProduct(raw, ean) {
 
   return {
     ean,
-    schemaVersion: 6,
+    schemaVersion: 7,
     found: true,
     name: cleanTitle || title,
     brand,
@@ -1055,7 +1124,7 @@ function mapDatakick(item, ean) {
     if (typeof feature === "string") add("Détail", feature);
   });
   return {
-    ean, schemaVersion: 6, found: true, name,
+    ean, schemaVersion: 7, found: true, name,
     brand: firstText(item.brand_name, item.brand, item.manufacturer),
     category: "", family: "autre", warranty: "", sparePartsDuration: "",
     image: imageCandidate(item.images || item.image || item.thumbnail),
@@ -1154,7 +1223,7 @@ export async function onRequestGet({ request, env }) {
       staleCacheCleared = true;
     }
     return json({
-      apiRelease: "2026-12-19-smartphone-specs-fix-6",
+      apiRelease: "2026-12-19-smartphone-data-layout-fix-7",
       mapperAvailable: typeof makeLeclercProduct === "function",
       requestedEan: ean,
       curatedRecord: Boolean(VERIFIED_PRODUCTS[ean]),
@@ -1179,7 +1248,7 @@ export async function onRequestGet({ request, env }) {
   if (db) {
     try {
       const cachedProduct = await readCachedProduct(db, ean);
-      if (cachedProduct && cachedProduct.schemaVersion >= 6 &&
+      if (cachedProduct && cachedProduct.schemaVersion >= 7 &&
           Array.isArray(cachedProduct.specs) && cachedProduct.specs.length >= 3) {
         return json(cachedProduct, 200, 86400);
       }
@@ -1199,7 +1268,7 @@ export async function onRequestGet({ request, env }) {
       if (transientCachedFailure) {
         await db.prepare("DELETE FROM lookup_cache WHERE ean = ?").bind(ean).run();
       } else if (cachedLookup && (cachedLookup.status !== 200 ||
-          (cachedLookup.data && cachedLookup.data.schemaVersion >= 6 &&
+          (cachedLookup.data && cachedLookup.data.schemaVersion >= 7 &&
            Array.isArray(cachedLookup.data.specs) && cachedLookup.data.specs.length >= 3))) {
         return json(cachedLookup.data, cachedLookup.status, 300);
       }
@@ -1251,5 +1320,5 @@ export async function onRequestGet({ request, env }) {
     try { await storeLookup(db, ean, failure, 404, 900); }
     catch (error) { console.error("D1 lookup cache write failed:", error); }
   }
-  return json({ ...failure, apiRelease: "2026-12-19-smartphone-specs-fix-6" }, transientFailure ? 503 : 404, 0);
+  return json({ ...failure, apiRelease: "2026-12-19-smartphone-data-layout-fix-7" }, transientFailure ? 503 : 404, 0);
 }
