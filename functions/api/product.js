@@ -833,7 +833,11 @@ async function storeProduct(db, product, source) {
 }
 
 function withCatalogStatus(product, catalogStatus) {
-  return { ...product, catalog: catalogStatus };
+  return {
+    ...product,
+    apiRelease: "2026-12-19-makeleclercproduct-fix-2",
+    catalog: catalogStatus
+  };
 }
 
 async function storeLookup(db, ean, data, status, secondsToLive) {
