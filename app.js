@@ -298,6 +298,11 @@ document.addEventListener('DOMContentLoaded', () => {
         doc.setTextColor(25, 43, 66);
         doc.setFont('helvetica', 'normal');
         addWrappedText(doc, specs[i].value, x + 3, y + 10, colW - 6, 7.2, 2);
+      } else {
+        doc.setTextColor(142, 153, 167);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(5.4);
+        doc.text('À COMPLÉTER', x + 3, y + 9);
       }
     }
 
