@@ -2,26 +2,25 @@ const VERIFIED_PRODUCTS = {
   "8806097322672": {
     ean: "8806097322672",
     found: true,
-    name: "Samsung The Frame TV 65 pouces QLED 4K (2025)",
+    name: "Samsung The Frame TV 65'' QLED 2025",
     brand: "Samsung",
     category: "Téléviseur",
     family: "multimedia",
-    warranty: "2 ans de garantie légale de conformité",
+    warranty: "2 ans",
     image: "",
     specs: [
       { label: "Écran", value: "65 pouces (163 cm), QLED 4K UHD 3840 × 2160" },
-      { label: "Fluidité", value: "100 Hz (jusqu'à 144 Hz selon Samsung)" },
-      { label: "Processeur", value: "NQ4 AI Gen2" },
-      { label: "Affichage", value: "Écran mat sans reflet, Quantum Dot" },
-      { label: "Smart TV", value: "Tizen, mode Art et Samsung Vision AI" },
-      { label: "Audio", value: "40 W, Dolby Atmos et OTS Lite" }
+      { label: "Fréquence", value: "100 Hz" },
+      { label: "Smart TV", value: "Tizen" },
+      { label: "Connectivité", value: "Wi-Fi et Bluetooth" },
+      { label: "Audio", value: "Puissance totale : 40 W" },
+      { label: "Fixation", value: "Norme VESA 400 × 300 mm" }
     ],
     sources: [
-      { label: "Samsung - fiche officielle", url: "https://www.samsung.com/fr/lifestyle-tvs/the-frame/ls03f-65-inch-art-store-black-tq65ls03fauxxc/" },
       { label: "E.Leclerc - fiche produit", url: "https://www.e.leclerc/fp/samsung-the-frame-tv-65-qled-2025-8806097322672" },
-      { label: "Fnac - fiche technique", url: "https://www.fnac.com/TV-QLED-Samsung-The-Frame-TQ65LS03FA-163-cm-4K-UHD-2025/a21517310/w-4" }
+      { label: "Samsung - fiche officielle", url: "https://www.samsung.com/fr/lifestyle-tvs/the-frame/ls03f-65-inch-art-store-black-tq65ls03fauxxc/" }
     ],
-    notice: "Caractéristiques recoupées avec Samsung et E.Leclerc. Le taux de rafraîchissement dépend du mode d'affichage ; vérifiez la notice avant impression."
+    notice: "Caractéristiques reprises en priorité de la fiche E.Leclerc. Les caractéristiques complémentaires sont sourcées fabricant."
   },
   "8806099121037": {
     ean: "8806099121037",
@@ -54,7 +53,7 @@ const VERIFIED_PRODUCTS = {
     brand: "Hisense",
     category: "Téléviseur",
     family: "multimedia",
-    warranty: "2 ans de garantie légale de conformité",
+    warranty: "2 ans",
     image: "",
     specs: [
       { label: "Taille écran", value: "65 pouces (164 cm)" },
@@ -78,7 +77,6 @@ function json(data, status = 200, maxAge = 3600) {
     status,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
-      "Access-Control-Allow-Origin": "*",
       "Cache-Control": "public, max-age=" + maxAge
     }
   });
@@ -93,7 +91,9 @@ function isValidEan13(code) {
 }
 
 function clean(value) {
-  return typeof value === "string" ? value.trim() : "";
+  return typeof value === "string" || typeof value === "number"
+    ? String(value).trim()
+    : "";
 }
 
 function firstText(...values) {
@@ -104,11 +104,108 @@ function firstText(...values) {
   return "";
 }
 
+function makeLeclercProduct(raw, ean) {
+  if (!raw || typeof raw !== "object") return null;
+  const responseEan = firstText(raw.ean, raw.data_layer && raw.data_layer.ean);
+  if (responseEan && responseEan !== ean) return null;
+
+  const title = firstText(raw.title, raw.name, raw.data_layer && raw.data_layer.name);
+  if (!title) return null;
+
+  const specs = [];
+  const ignore = /^(ean|code.?barre|prix|price|stock|vendeur|seller|offre|offer|eco.?contribution|disponibilit|availability|avis|rating|note|livraison|delivery|cat.gorie|category|marque|brand)$/i;
+
+  function addSpec(labelValue, valueValue) {
+    const label = clean(labelValue);
+    let value = "";
+    if (Array.isArray(valueValue)) value = valueValue.map(clean).filter(Boolean).join(", ");
+    else value = clean(valueValue);
+    if (!label || !value || ignore.test(label) || specs.length >= 6) return;
+    if (specs.some(item => item.label.toLowerCase() === label.toLowerCase())) return;
+    specs.push({ label: label.slice(0, 32), value: value.slice(0, 180) });
+  }
+
+  const candidates = [
+    raw.attributes, raw.product_attributes, raw.characteristics,
+    raw.specifications, raw.technical_features, raw.features,
+    raw.caracteristiques, raw.caractéristiques
+  ];
+  for (const candidate of candidates) {
+    if (Array.isArray(candidate)) {
+      for (const entry of candidate) {
+        if (typeof entry === "string") {
+          const match = entry.match(/^([^:：]{1,32})\s*[:：]\s*(.+)$/);
+          if (match) addSpec(match[1], match[2]);
+        } else if (entry && typeof entry === "object") {
+          addSpec(
+            firstText(entry.label, entry.name, entry.key, entry.title, entry.attribute, entry.libelle),
+            entry.value ?? entry.values ?? entry.content ?? entry.valeur
+          );
+        }
+      }
+    } else if (candidate && typeof candidate === "object") {
+      for (const [label, value] of Object.entries(candidate)) addSpec(label, value);
+    }
+    if (specs.length >= 6) break;
+  }
+
+  const section = firstText(raw.data_layer && raw.data_layer.section, raw.section);
+  const category = firstText(raw.data_layer && raw.data_layer.category, raw.category);
+  const familyText = (section + " " + category + " " + title).toLowerCase();
+  let family = "autre";
+  if (/télé|tv|smartphone|tablette|ordinateur|pc|audio|multim.dia|console|écran/.test(familyText)) family = "multimedia";
+  else if (/jardin|piscine|barbecue|chauffage|ventilat/.test(familyText)) family = "bazar-saisonnier";
+  else if (/livre|musique|dvd|papeterie/.test(familyText)) family = "culture";
+  else if (/maison|cuisine|rangement|outil|bricolage/.test(familyText)) family = "bazar-permanent";
+
+  let productUrl = firstText(raw.url, raw.product_url, raw.canonical_url);
+  if (!productUrl && raw.offer && raw.offer.elected_offer && raw.offer.elected_offer.slug) {
+    productUrl = new URL(raw.offer.elected_offer.slug, "https://www.e.leclerc/").toString();
+  }
+  if (!productUrl) productUrl = "https://www.e.leclerc/";
+
+  const image = firstText(raw.image, raw.image_url, raw.data_layer && raw.data_layer.image);
+  const warranty = firstText(raw.warranty, raw.guarantee, raw.garantie);
+  if (warranty) addSpec("Garantie", warranty);
+
+  return {
+    ean,
+    found: true,
+    name: title,
+    brand: firstText(raw.brand, raw.data_layer && raw.data_layer.brand),
+    category,
+    family,
+    warranty,
+    image,
+    specs,
+    sources: [{ label: "E.Leclerc - fiche produit", url: productUrl }],
+    notice: specs.length
+      ? "Fiche E.Leclerc prioritaire. Vérifiez les caractéristiques avant impression."
+      : "Produit retrouvé sur E.Leclerc, mais les caractéristiques techniques détaillées ne sont pas fournies par la réponse. Vérifiez la fiche source avant impression."
+  };
+}
+
+async function lookupLeclerc(ean, apiKey) {
+  if (!apiKey) return { unavailable: true };
+  const lookupUrl = new URL("https://api.piloterr.com/v2/eleclerc/product");
+  lookupUrl.searchParams.set("query", ean);
+  const response = await fetch(lookupUrl.toString(), {
+    headers: { "Accept": "application/json", "x-api-key": apiKey }
+  });
+  if (response.status === 404) return { notFound: true };
+  if (response.status === 401) return { error: "La clé de recherche E.Leclerc n'est pas valide." };
+  if (response.status === 402) return { error: "Le solde de crédits de recherche E.Leclerc est épuisé." };
+  if (response.status === 429) return { error: "La limite de débit du fournisseur E.Leclerc est temporairement atteinte." };
+  if (!response.ok) return { error: "La recherche E.Leclerc est momentanément indisponible (HTTP " + response.status + ")." };
+  const raw = await response.json();
+  const product = makeLeclercProduct(raw, ean);
+  return product ? { product } : { notFound: true };
+}
+
 function mapDatakick(item, ean) {
   if (!item || typeof item !== "object") return null;
   const name = firstText(item.name, item.title, item.product_name, item.productName);
   if (!name) return null;
-
   const specs = [];
   const add = (label, value) => {
     const text = clean(value);
@@ -118,12 +215,9 @@ function mapDatakick(item, ean) {
   add("Modèle", firstText(item.model, item.reference));
   add("Format", item.size);
   add("Description", item.description);
-  if (Array.isArray(item.features)) {
-    item.features.forEach(feature => {
-      if (specs.length < 6 && typeof feature === "string") add("Détail", feature);
-    });
-  }
-
+  if (Array.isArray(item.features)) item.features.forEach(feature => {
+    if (specs.length < 6 && typeof feature === "string") add("Détail", feature);
+  });
   return {
     ean,
     found: true,
@@ -135,7 +229,7 @@ function mapDatakick(item, ean) {
     image: "",
     specs,
     sources: [{ label: "Datakick - base ouverte", url: "https://www.gtinsearch.org/api" }],
-    notice: "Données issues d'une base contributive. Vérifiez les caractéristiques avec le fabricant avant impression."
+    notice: "E.Leclerc n'a pas fourni de fiche pour cet EAN. Données de secours issues d'une base contributive ; vérifiez-les avant impression."
   };
 }
 
@@ -144,36 +238,50 @@ async function lookupDatakick(ean) {
     headers: { "Accept": "application/json" },
     cf: { cacheTtl: 86400, cacheEverything: true }
   });
-  if (response.status === 404) return null;
-  if (!response.ok) return null;
+  if (response.status === 404 || !response.ok) return null;
   const raw = await response.json();
   const item = Array.isArray(raw) ? raw[0] : (raw.item || raw.product || raw);
   return mapDatakick(item, ean);
 }
 
-export async function onRequestGet({ request }) {
+export async function onRequestGet({ request, env }) {
   const url = new URL(request.url);
   const ean = (url.searchParams.get("ean") || "").trim();
-
   if (!isValidEan13(ean)) {
     return json({ found: false, error: "Veuillez fournir un EAN-13 valide." }, 400, 60);
   }
 
+  // Local catalogue records are cached facts, originally checked against Leclerc first.
   const verified = VERIFIED_PRODUCTS[ean];
   if (verified) return json(verified, 200, 86400);
 
+  // Primary source: E.Leclerc product catalogue. Piloterr requires a private API key.
+  let leclercMessage = "";
+  if (env && env.PILOTERR_API_KEY) {
+    try {
+      const result = await lookupLeclerc(ean, env.PILOTERR_API_KEY);
+      if (result.product) return json(result.product, 200, 86400);
+      if (result.error) leclercMessage = result.error;
+    } catch (error) {
+      console.error("E.Leclerc product lookup failed", error);
+      leclercMessage = "La recherche E.Leclerc a échoué. Vérifiez la clé API et le solde de crédits.";
+    }
+  }
+
+  // Secondary source: open product database, only when E.Leclerc has no result.
   try {
     const openRecord = await lookupDatakick(ean);
     if (openRecord) return json(openRecord, 200, 86400);
   } catch (error) {
-    // A public open database is best-effort; do not make a lookup failure fatal.
     console.warn("Datakick lookup failed", error);
   }
 
   return json({
     found: false,
     ean,
-    error: "EAN valide, mais produit absent du catalogue consulté pour le moment. Ajoutez les informations manuellement ; nous pourrons ensuite enrichir le catalogue commun.",
+    error: leclercMessage || (env && env.PILOTERR_API_KEY
+      ? "EAN valide, mais produit absent du catalogue E.Leclerc et des bases ouvertes consultées."
+      : "Catalogue E.Leclerc prioritaire prêt, mais pas encore activé : ajoutez la clé API Piloterr dans Cloudflare. La recherche généraliste n'a pas trouvé ce produit."),
     notice: "Aucune caractéristique n'est inventée lorsque les sources ne permettent pas d'identifier le produit."
   }, 404, 300);
 }
