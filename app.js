@@ -491,10 +491,10 @@ document.addEventListener('DOMContentLoaded', () => {
     doc.setFont('helvetica', 'bold');
     const photoX = 77;
     const titleMaxWidth = photoX - margin - 5;
-    let titleFont = title.length > 58 ? 8.0 : title.length > 38 ? 8.6 : 9.2;
+    let titleFont = title.length > 58 ? 9.4 : title.length > 38 ? 10.8 : 12.2;
     doc.setFontSize(titleFont);
     let allTitleLines = doc.splitTextToSize(title, titleMaxWidth);
-    while (allTitleLines.length > 3 && titleFont > 7.0) {
+    while (allTitleLines.length > 3 && titleFont > 8.8) {
       titleFont -= 0.4;
       doc.setFontSize(titleFont);
       allTitleLines = doc.splitTextToSize(title, titleMaxWidth);
