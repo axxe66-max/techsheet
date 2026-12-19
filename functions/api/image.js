@@ -30,7 +30,7 @@ export async function onRequestGet({ request }) {
 
   try {
     const upstream = await fetch(target.toString(), {
-      headers: { "Accept": "image/avif,image/webp,image/png,image/jpeg,image/*;q=0.8" },
+      headers: { "Accept": "image/webp,image/png,image/jpeg,image/*;q=0.8" },
       redirect: "follow"
     });
     if (!upstream.ok) return new Response("Image indisponible.", { status: upstream.status });
@@ -40,7 +40,7 @@ export async function onRequestGet({ request }) {
     }
 
     const type = (upstream.headers.get("content-type") || "").split(";")[0].toLowerCase();
-    if (!["image/jpeg", "image/png", "image/webp", "image/avif"].includes(type)) {
+    if (!["image/jpeg", "image/png", "image/webp",].includes(type)) {
       return new Response("Le contenu récupéré n'est pas une image.", { status: 415 });
     }
 
