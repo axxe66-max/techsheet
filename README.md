@@ -179,7 +179,7 @@ Implementation note: the current fixed templates are enforced by the API mapping
 - The verified record includes the 8.6/10 repairability index and the E.Leclerc notice that the charger is not supplied.
 
 
-## Product-family and parser audit (schema v14)
+## Product-family and parser audit (schema v16)
 - Fixed family detection now uses accent-normalized, word-bounded phrases, preventing "jeu de société" from being misclassified because of the substring "été".
 - Added classification coverage for Xiaomi Pad / Redmi Pad / OnePlus Pad / Honor Pad / MatePad / Lenovo Tab / Surface tablets; desktop PCs; audio products; peripherals; appliances; lighting; toys and board games.
 - Added fixed templates for desktop PCs, monitors and audio products.
@@ -187,3 +187,9 @@ Implementation note: the current fixed templates are enforced by the API mapping
 - Improved laptop screen-size handling for values in inches or centimetres and added title-based fallbacks for processor, RAM, SSD, graphics and operating system.
 - Removed a duplicate Samsung Neo QLED EAN entry so the catalogue contains one canonical record per EAN.
 - Bumped the D1 schema threshold to v14 so older dynamically mapped product records are looked up again instead of replayed.
+
+### Additional v16 validation
+- Laptop titles now accept quoted display sizes such as "15,6" and extract known CPU, RAM, SSD, graphics and Windows values from the title when the structured source omits an attribute.
+- TV resolution can be filled from an explicit title token such as 4K or Full HD, but no resolution is guessed when the title does not state it.
+- Regression checks covered PC portable, desktop PC, Xiaomi Pad / Redmi Pad / Galaxy Tab, smartphone, TV, audio devices, appliances, culture, seasonal bazaar and permanent bazaar.
+- The current verified catalogue has 10 unique EANs and no duplicate keys. Two entries intentionally retain one "À compléter" field each because the source record does not yet contain a reliable value: Samsung Neo QLED 65 QN72H (audio) and Hisense 65E7S (connectique).
