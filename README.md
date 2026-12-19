@@ -161,3 +161,6 @@ TechSheet uses a fixed six-field structure per product family. Source websites a
 - **Other categories:** Type / technologie; Capacité / puissance; Fonctions clés; Connectivité; Compatibilité; Accessoires inclus.
 
 The order and labels remain identical for all products within a family. Product-specific source values fill only the corresponding approved fields. Values that cannot be verified are not replaced with unrelated attributes; they remain manually editable as "À compléter". PDF export is prevented until at least one genuine technical value has been supplied.
+
+
+Implementation note: the current fixed templates are enforced by the API mapping layer, including the HTML-page parser and curated catalogue path. A new schema version invalidates older dynamic-label records in D1; missing slots remain editable as `À compléter` and are not filled with unrelated scraped attributes.
