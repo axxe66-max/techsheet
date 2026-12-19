@@ -433,15 +433,15 @@ function mapTechnicalSpecs(candidates, productTitle = "", category = "") {
     ].filter(Boolean).join(" ; ");
 
     const existingPhoto = pick(/^appareils photo$/, /^photo$/);
-    const rear = pick(/^resolution capteur photo arriere$/, /^camera arriere$/, /^appareil photo arriere$/, /^rear camera$/);
-    const front = pick(/^resolution capteur photo avant$/, /^camera avant$/, /^appareil photo avant$/, /^camera selfie$/, /^front camera$/);
+    const rear = pick(/^resolution du capteur photo arriere$/, /^resolution capteur photo arriere$/, /^camera arriere$/, /^appareil photo arriere$/, /^rear camera$/);
+    const front = pick(/^resolution du capteur photo avant$/, /^resolution capteur photo avant$/, /^camera avant$/, /^appareil photo avant$/, /^camera selfie$/, /^front camera$/);
     const photo = existingPhoto || [
       rear ? "Arrière : " + rear : "",
       front ? "Avant : " + front : ""
     ].filter(Boolean).join(" ; ");
 
     const existingBattery = pick(/^batterie$/);
-    const batteryCapacity = pick(/^capacite de la batterie(?: mah)?$/, /^battery capacity$/);
+    const batteryCapacity = pick(/^capacite de la batterie(?: en)? mah$/, /^capacite de la batterie$/, /^battery capacity$/);
     const charging = pick(/^puissance de charge$/, /^charge rapide$/, /^charging power$/);
     const battery = existingBattery || [
       batteryCapacity ? withUnit(batteryCapacity, "mAh") : "",
