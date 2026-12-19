@@ -260,6 +260,9 @@ document.addEventListener('DOMContentLoaded', () => {
       product.specs = Array.isArray(data.specs)
         ? data.specs.map(spec => spec.label + ' : ' + spec.value).join('\n')
         : '';
+      if (!product.specs.trim()) {
+        product.notice = 'Produit identifié, mais aucune caractéristique technique fiable n’a été récupérée. Complétez la fiche avant de créer le PDF.';
+      }
       product.sources = Array.isArray(data.sources) ? data.sources : [];
       product.notice = data.notice || '';
       product.found = true;
@@ -623,6 +626,12 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       if (!products.length) {
         setStatus('Ajoutez au moins une fiche avant de télécharger le PDF.', true);
+        return;
+      }
+      const productsWithoutSpecs = products.filter(product => parseSpecs(product.specs).length === 0);
+      if (productsWithoutSpecs.length) {
+        const codes = productsWithoutSpecs.map(product => product.ean).join(', ');
+        setStatus('Fiche(s) sans caractéristiques : ' + codes + '. Complétez au moins une caractéristique avant l’export.', true);
         return;
       }
       if (!window.jspdf || !window.jspdf.jsPDF || !window.JsBarcode) {
