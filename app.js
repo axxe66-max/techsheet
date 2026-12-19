@@ -489,12 +489,27 @@ document.addEventListener('DOMContentLoaded', () => {
     // Compact title/photo area. The brand and product family share one line below.
     doc.setTextColor(24, 39, 59);
     doc.setFont('helvetica', 'bold');
-    const titleFont = title.length > 58 ? 8.3 : title.length > 38 ? 8.8 : 9.4;
-    const titleLines = doc.splitTextToSize(title, 62).slice(0, 3);
+    const photoX = 77;
+    const titleMaxWidth = photoX - margin - 5;
+    let titleFont = title.length > 58 ? 8.0 : title.length > 38 ? 8.6 : 9.2;
     doc.setFontSize(titleFont);
-    doc.text(titleLines, margin, 20);
+    let allTitleLines = doc.splitTextToSize(title, titleMaxWidth);
+    while (allTitleLines.length > 3 && titleFont > 7.0) {
+      titleFont -= 0.4;
+      doc.setFontSize(titleFont);
+      allTitleLines = doc.splitTextToSize(title, titleMaxWidth);
+    }
+    let titleLines = allTitleLines.slice(0, 3);
+    if (allTitleLines.length > 3 && titleLines.length === 3) {
+      let lastLine = titleLines[2];
+      while (lastLine && doc.getTextWidth(lastLine + "...") > titleMaxWidth) {
+        lastLine = lastLine.slice(0, -1).trimEnd();
+      }
+      titleLines[2] = lastLine + "...";
+    }
+    doc.setFontSize(titleFont);
+    doc.text(titleLines, margin, 20, { lineHeightFactor: 1.05 });
 
-    const photoX = 75;
     const photoY = 15;
     const photoW = 22;
     const photoH = 25;
