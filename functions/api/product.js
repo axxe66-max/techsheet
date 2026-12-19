@@ -408,6 +408,7 @@ function mapTechnicalSpecs(candidates, productTitle = "", category = "") {
     const existingProcessor = pick(/^processeur$/);
     const processorModel = pick(
       /^modele de processeur$/,
+      /^modele de processeur ordinateurs?$/,
       /^modele processeur$/,
       /^nom du processeur$/,
       /^chipset$/,
