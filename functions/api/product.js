@@ -1,4 +1,38 @@
 const VERIFIED_PRODUCTS = {
+  "8806097642671": {
+    ean: "8806097642671",
+    schemaVersion: 3,
+    found: true,
+    name: "Samsung Galaxy A17 5G noir 128 Go",
+    brand: "Samsung",
+    category: "Smartphone",
+    family: "multimedia",
+    warranty: "2 ans",
+    sparePartsDuration: "7 ans",
+    image: "https://media.e.leclerc/8806097642671_1?fit=fit&fmt=webP&hei=450&op_sharpen=1&qlt=85&resmode=bilin&trim=0.5%2Cwhites&wid=450",
+    energyClass: "B",
+    energyConsumption: "",
+    energyLabelUrl: "https://eprel.ec.europa.eu/labels/smartphonestablets20231669/Label_2364744.pdf",
+    repairabilityIndex: 8.0,
+    durabilityIndex: null,
+    repairabilityClass: "C",
+    specs: [
+      { label: "Écran", value: "6,7 pouces Super AMOLED FHD+ (1080 × 2340), 90 Hz" },
+      { label: "Mémoire", value: "128 Go de stockage ; 4 Go de RAM" },
+      { label: "Photo", value: "Triple capteur arrière 50 + 5 + 2 MP avec stabilisation optique ; selfie 13 MP" },
+      { label: "Processeur", value: "Octa-Core, jusqu'à 2,4 GHz" },
+      { label: "Batterie", value: "5 000 mAh ; autonomie étiquette UE : 43 h 52 par cycle ; 1 200 cycles" },
+      { label: "Connectivité", value: "5G, double SIM, Wi-Fi 5, Bluetooth 5.3, USB-C ; résistance IP54" }
+    ],
+    sources: [
+      { label: "E.Leclerc - fiche produit", url: "https://www.e.leclerc/fp/galaxy-a17-5g-noir-128-go-8806097642671" },
+      { label: "Samsung - fiche officielle", url: "https://www.samsung.com/fr/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkaeub/" },
+      { label: "EPREL - étiquette énergie officielle", url: "https://eprel.ec.europa.eu/labels/smartphonestablets20231669/Label_2364744.pdf" },
+      { label: "EPREL - fiche information produit", url: "https://eprel.ec.europa.eu/fiches/smartphonestablets20231669/Fiche_2364744_EN.pdf" }
+    ],
+    notice: "Caractéristiques E.Leclerc et Samsung. Classe énergie B et classe européenne de réparabilité C vérifiées dans EPREL. L'indice 8/10 correspond à la valeur de réparabilité affichée sur la fiche E.Leclerc ; il est distinct de la classe européenne C."
+  },
+
   "8718863051726": {
     ean: "8718863051726",
     schemaVersion: 3,
@@ -548,17 +582,45 @@ async function enrichWithLeclercPage(product, apiKey) {
 async function lookupLeclerc(ean, apiKey) {
   const endpoint = new URL("https://api.piloterr.com/v2/eleclerc/product");
   endpoint.searchParams.set("query", ean);
-  const response = await fetch(endpoint.toString(), {
-    headers: { "Accept": "application/json", "x-api-key": apiKey }
-  });
-  const raw = await response.json().catch(() => ({}));
+  endpoint.searchParams.set("soft_fail", "true");
+
+  let response;
+  try {
+    response = await fetch(endpoint.toString(), {
+      headers: { "Accept": "application/json", "x-api-key": apiKey }
+    });
+  } catch (error) {
+    const detail = String(error && error.message || error).slice(0, 160);
+    return { error: "Connexion à Piloterr impossible (" + detail + "). Réessayez dans quelques instants." };
+  }
+
+  const responseText = await response.text().catch(() => "");
+  let raw = {};
+  try { raw = responseText ? JSON.parse(responseText) : {}; }
+  catch { raw = { message: responseText.slice(0, 300) }; }
+
+  const piloterrError = firstText(
+    raw && raw.error,
+    raw && raw.message,
+    raw && raw.detail,
+    raw && raw.description
+  );
   if (response.status === 404) return { notFound: true };
-  if (response.status === 401) return { error: "La clé API E.Leclerc n'est pas valide." };
-  if (response.status === 402) return { error: "Le solde de crédits E.Leclerc est épuisé." };
-  if (response.status === 429) return { error: "Le fournisseur E.Leclerc a temporairement limité les requêtes de cette clé." };
-  if (!response.ok) return { error: firstText(raw.error, "Erreur de recherche E.Leclerc (HTTP " + response.status + ").") };
-  let product = makeLeclercProduct(raw, ean);
+  if (response.status === 401) return { error: "Piloterr refuse la clé API (HTTP 401). Vérifiez le secret PILOTERR_API_KEY dans Cloudflare." };
+  if (response.status === 402) return { error: "Crédits Piloterr insuffisants (HTTP 402). Vérifiez votre solde." };
+  if (response.status === 429) return { error: "Limite temporaire de requêtes Piloterr atteinte (HTTP 429). Réessayez plus tard." };
+  if (!response.ok) return { error: "Piloterr a renvoyé une erreur HTTP " + response.status + (piloterrError ? " : " + piloterrError : ".") };
+  if (piloterrError) return { error: "Piloterr signale une erreur : " + piloterrError };
+
+  let product;
+  try {
+    product = makeLeclercProduct(raw, ean);
+  } catch (error) {
+    console.error("Piloterr product parsing failed:", error);
+    return { error: "Piloterr a répondu, mais TechSheet n'a pas pu lire les données du produit (" + String(error && error.message || error).slice(0, 120) + ")." };
+  }
   if (!product) return { notFound: true };
+
   const productType = normalizeTechLabel(product.category + " " + product.name);
   const energyLabelApplicable = /\b(tv|tele|television|televiseur|ecran|moniteur|smartphone|tablette|tablet|refrigerateur|frigo|congelateur|lave[- ]linge|lave[- ]vaisselle|seche[- ]linge|four|oven|climatiseur|air conditioner|chauffage|ventilateur|lampe|ampoule|source lumineuse|pneu|tyre)\b/.test(productType);
   const durabilityApplicable = /\b(tv|tele|television|televiseur|lave[- ]linge|washing machine)\b/.test(productType);
@@ -572,8 +634,14 @@ async function lookupLeclerc(ean, apiKey) {
   const shouldEnrich = !product.image ||
     !product.specs || product.specs.length < 6 ||
     missingMandatoryMeta;
+
   if (shouldEnrich) {
-    product = await enrichWithLeclercPage(product, apiKey);
+    try {
+      product = await enrichWithLeclercPage(product, apiKey);
+    } catch (error) {
+      console.error("E.Leclerc enrichment failed:", error);
+      product.notice = "Produit identifié sur E.Leclerc, mais les informations complémentaires n'ont pas pu être récupérées.";
+    }
   }
   return { product };
 }
@@ -713,7 +781,8 @@ export async function onRequestGet({ request, env }) {
       if (result.error) leclercMessage = result.error;
     } catch (error) {
       console.error("E.Leclerc lookup failed:", error);
-      leclercMessage = "La recherche E.Leclerc est momentanément indisponible.";
+      const detail = String(error && error.message || error).slice(0, 160);
+      leclercMessage = "Erreur technique pendant la recherche E.Leclerc : " + detail + ". Réessayez ou complétez la fiche manuellement.";
     }
   }
 
