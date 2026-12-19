@@ -199,3 +199,4 @@ Implementation note: the current fixed templates are enforced by the API mapping
 - Xiaomi's official specification page is used to complete the exact processor and full camera array (108+8+2 MP rear, 20 MP front), display, charging and connectivity.
 - Leclerc crawler enrichment now merges fixed slots one-by-one; a secondary page can fill a missing characteristic even when the total number of completed slots does not increase.
 - Bumped cached catalogue schema to v17.
+- Complementary semicolon-separated connectivity facts are now merged too, so a page that adds Wi-Fi or NFC can enrich a slot that already contains 5G / Bluetooth / SIM.
