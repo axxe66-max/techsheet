@@ -2,7 +2,7 @@ const VERIFIED_PRODUCTS = {
 
   "4894461985282": {
     ean: "4894461985282",
-    schemaVersion: 31,
+    schemaVersion: 32,
     found: true,
     name: "501",
     brand: "TCL",
@@ -35,7 +35,7 @@ const VERIFIED_PRODUCTS = {
   },
   "3662515086695": {
     ean: "3662515086695",
-    schemaVersion: 31,
+    schemaVersion: 32,
     found: true,
     name: "Reno13 F 5G 256 Go",
     brand: "OPPO",
@@ -66,7 +66,7 @@ const VERIFIED_PRODUCTS = {
   },
   "5901292531300": {
     ean: "5901292531300",
-    schemaVersion: 31,
+    schemaVersion: 32,
     found: true,
     name: "TV TCL 4K QD-Mini LED 65QLED810L",
     brand: "TCL",
@@ -98,7 +98,7 @@ const VERIFIED_PRODUCTS = {
   },
   "4711474426161": {
     ean: "4711474426161",
-    schemaVersion: 31,
+    schemaVersion: 32,
     found: true,
     name: "Acer Swift Lite 16",
     brand: "Acer",
@@ -129,7 +129,7 @@ const VERIFIED_PRODUCTS = {
   },
   "0199274055424": {
     ean: "0199274055424",
-    schemaVersion: 31,
+    schemaVersion: 32,
     found: true,
     name: "IdeaPad Slim 3 15AMN8 15,6 pouces",
     brand: "Lenovo",
@@ -163,7 +163,7 @@ const VERIFIED_PRODUCTS = {
 
   "8806097855040": {
     ean: "8806097855040",
-    schemaVersion: 31,
+    schemaVersion: 32,
     found: true,
     name: "Galaxy Tab A11+ 128 Go Wi-Fi Gris Anthracite",
     brand: "Samsung",
@@ -195,7 +195,7 @@ const VERIFIED_PRODUCTS = {
 
   "0195951378718": {
     ean: "0195951378718",
-    schemaVersion: 31,
+    schemaVersion: 32,
     found: true,
     name: "AirPods 5",
     brand: "Apple",
@@ -227,7 +227,7 @@ const VERIFIED_PRODUCTS = {
   },
   "6932554405632": {
     ean: "6932554405632",
-    schemaVersion: 31,
+    schemaVersion: 32,
     found: true,
     name: "Xiaomi Redmi Note 14 5G 8 Go / 256 Go Midnight Black",
     brand: "Xiaomi",
@@ -259,7 +259,7 @@ const VERIFIED_PRODUCTS = {
   },
   "6939093020425": {
     ean: "6939093020425",
-    schemaVersion: 31,
+    schemaVersion: 32,
     found: true,
     name: "Redmi Note 17 5G 256 Go Noir",
     brand: "Xiaomi",
@@ -291,7 +291,7 @@ const VERIFIED_PRODUCTS = {
   },
   "8806097642671": {
     ean: "8806097642671",
-    schemaVersion: 31,
+    schemaVersion: 32,
     found: true,
     name: "Samsung Galaxy A17 5G noir 128 Go",
     brand: "Samsung",
@@ -325,7 +325,7 @@ const VERIFIED_PRODUCTS = {
 
   "8718863051726": {
     ean: "8718863051726",
-    schemaVersion: 31,
+    schemaVersion: 32,
     found: true,
     name: "TV PHILIPS Ambilight 139 cm 4K 55PUS8001 HDR10+ Dolby Atmos et DTS:X",
     brand: "Philips",
@@ -358,7 +358,7 @@ const VERIFIED_PRODUCTS = {
 
   "6942351429359": {
     ean: "6942351429359",
-    schemaVersion: 31,
+    schemaVersion: 32,
     found: true,
     name: "Hisense SMART TV Full HD 40A4S 40 pouces",
     brand: "Hisense",
@@ -391,7 +391,7 @@ const VERIFIED_PRODUCTS = {
   },
   "8806094908114": {
     ean: "8806094908114",
-    schemaVersion: 31,
+    schemaVersion: 32,
     found: true,
     name: "Samsung TQ65Q80CAT 65 pouces QLED 4K UHD",
     brand: "Samsung",
@@ -421,7 +421,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Classe énergétique G, consommation SDR/HDR et indice de réparabilité repris de la fiche E.Leclerc et de l'étiquette énergie Samsung. Indice de durabilité non indiqué pour cette référence."
   },
   "8806097322672": {
-    ean: "8806097322672", schemaVersion: 31, found: true,
+    ean: "8806097322672", schemaVersion: 32, found: true,
     name: "Samsung The Frame TV 65 pouces QLED 4K (2025)",
     brand: "Samsung", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -439,7 +439,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Caractéristiques reprises en priorité de la fiche E.Leclerc et complétées avec la documentation fabricant."
   },
   "8806099121037": {
-    ean: "8806099121037", schemaVersion: 31, found: true,
+    ean: "8806099121037", schemaVersion: 32, found: true,
     name: "Samsung Neo QLED 65 pouces 4K QN72H (2026)",
     brand: "Samsung", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -457,7 +457,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Caractéristiques recoupées avec la documentation fabricant. Vérifiez la référence exacte avant impression."
   },
   "6942351431710": {
-    ean: "6942351431710", schemaVersion: 31, found: true,
+    ean: "6942351431710", schemaVersion: 32, found: true,
     name: "Hisense 65E7S - TV QLED 4K UHD 65 pouces",
     brand: "Hisense", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -757,10 +757,18 @@ function mapTechnicalSpecs(candidates, productTitle = "", category = "") {
     const storage = pick(/^capacite de stockage(?: interne)?$/, /^stockage interne$/, /^stockage$/);
     let titleRam = "";
     let titleStorage = "";
-    const ramTitleMatch = title.match(/\b([0-9]{1,3})\s*Go\s*RAM\b/i);
-    if (ramTitleMatch) titleRam = ramTitleMatch[1] + " Go RAM";
-    const storageTitleMatch = title.match(/\b([0-9]{2,4})\s*Go\b(?!\s*RAM)/i);
-    if (storageTitleMatch) titleStorage = storageTitleMatch[1] + " Go";
+    const pairedMemoryTitle = title.match(/\b([0-9]{1,3})\s*Go\s+([0-9]{2,4})\s*Go\b/i);
+    if (pairedMemoryTitle) {
+      // Common retailer title format: "2 Go 32 Go" = 2 GB RAM + 32 GB internal storage.
+      titleRam = pairedMemoryTitle[1] + " Go RAM";
+      titleStorage = pairedMemoryTitle[2] + " Go";
+    } else {
+      const ramTitleMatch = title.match(/\b([0-9]{1,3})\s*Go\s*RAM\b/i);
+      if (ramTitleMatch) titleRam = ramTitleMatch[1] + " Go RAM";
+      const titleWithoutOperatingSystem = title.replace(/\bAndroid\s+\d{1,2}\s+Go(?:\s+edition)?\b/ig, "");
+      const storageTitleMatch = titleWithoutOperatingSystem.match(/\b([0-9]{2,4})\s*Go\b(?!\s*RAM)/i);
+      if (storageTitleMatch) titleStorage = storageTitleMatch[1] + " Go";
+    }
     const memory = existingMemory || [
       ram ? withUnit(ram, "Go") + " RAM" : titleRam,
       storage ? withUnit(storage, "Go") : titleStorage
@@ -1374,7 +1382,7 @@ function makeLeclercProduct(raw, ean) {
 
   return {
     ean,
-    schemaVersion: 31,
+    schemaVersion: 32,
     found: true,
     name: cleanTitle || title,
     brand,
@@ -1861,7 +1869,7 @@ function mapDatakick(item, ean) {
     if (typeof feature === "string") add("Détail", feature);
   });
   return {
-    ean, schemaVersion: 31, found: true, name,
+    ean, schemaVersion: 32, found: true, name,
     brand: firstText(item.brand_name, item.brand, item.manufacturer),
     category: "", family: "autre", warranty: "", sparePartsDuration: "",
     image: imageCandidate(item.images || item.image || item.thumbnail),
@@ -1922,7 +1930,7 @@ async function storeProduct(db, product, source) {
 function withCatalogStatus(product, catalogStatus) {
   return {
     ...product,
-    apiRelease: "2026-12-20-tcl-501-smartphone-classification-v31",
+    apiRelease: "2026-12-20-tcl-501-smartphone-classification-v32",
     catalog: catalogStatus
   };
 }
@@ -1960,7 +1968,7 @@ export async function onRequestGet({ request, env }) {
       staleCacheCleared = true;
     }
     return json({
-      apiRelease: "2026-12-20-tcl-501-smartphone-classification-v31",
+      apiRelease: "2026-12-20-tcl-501-smartphone-classification-v32",
       mapperAvailable: typeof makeLeclercProduct === "function",
       requestedEan: ean,
       curatedRecord: Boolean(VERIFIED_PRODUCTS[ean]),
@@ -1981,7 +1989,7 @@ export async function onRequestGet({ request, env }) {
     const normalizedVerified = {
       ...verified,
       image: verified.image || (previousCatalogProduct && previousCatalogProduct.image) || "",
-      schemaVersion: 31,
+      schemaVersion: 32,
       specs: canonicalizeProductSpecs(verified.specs, verified.name, verified.category)
     };
     const catalogStatus = await storeProduct(db, normalizedVerified, "catalogue-vérifié");
@@ -1992,7 +2000,7 @@ export async function onRequestGet({ request, env }) {
   if (db) {
     try {
       const cachedProduct = await readCachedProduct(db, ean);
-      if (cachedProduct && cachedProduct.schemaVersion >= 31 &&
+      if (cachedProduct && cachedProduct.schemaVersion >= 32 &&
           meaningfulSpecCount(cachedProduct.specs) >= 3) {
         return json(cachedProduct, 200, 86400);
       }
@@ -2012,7 +2020,7 @@ export async function onRequestGet({ request, env }) {
       if (transientCachedFailure) {
         await db.prepare("DELETE FROM lookup_cache WHERE ean = ?").bind(ean).run();
       } else if (cachedLookup && (cachedLookup.status !== 200 ||
-          (cachedLookup.data && cachedLookup.data.schemaVersion >= 31 &&
+          (cachedLookup.data && cachedLookup.data.schemaVersion >= 32 &&
            meaningfulSpecCount(cachedLookup.data.specs) >= 3))) {
         return json(cachedLookup.data, cachedLookup.status, 300);
       }
@@ -2064,5 +2072,5 @@ export async function onRequestGet({ request, env }) {
     try { await storeLookup(db, ean, failure, 404, 900); }
     catch (error) { console.error("D1 lookup cache write failed:", error); }
   }
-  return json({ ...failure, apiRelease: "2026-12-20-tcl-501-smartphone-classification-v31" }, transientFailure ? 503 : 404, 0);
+  return json({ ...failure, apiRelease: "2026-12-20-tcl-501-smartphone-classification-v32" }, transientFailure ? 503 : 404, 0);
 }
