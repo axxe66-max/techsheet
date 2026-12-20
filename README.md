@@ -234,3 +234,11 @@ Implementation note: the current fixed templates are enforced by the API mapping
 - Recognized brands use Simple Icons SVG assets when available (`https://cdn.simpleicons.org/:icon_slug`). If unavailable, the tool falls back to the brand website favicon. The brand name remains printed if no image can be retrieved.
 - The image proxy allow-list includes only the Simple Icons CDN and Google favicon hosts for this feature. SVG is accepted only from `cdn.simpleicons.org` and rasterized to PNG in the browser before PDF embedding.
 - Brand resolution uses explicit brand metadata first, then a recognizable brand name in the product title or brand/system specification fields.
+## OPPO Reno13 F 5G — EAN 3662515086695 (schema v30)
+- Added an exact curated record for the E.Leclerc pack `Pack OPPO Reno 13 F 5G 8/256 Graphite Grey + SuperVOOC 45W Power Adapter + Coque`.
+- Brand metadata is inferred from the product title when Piloterr omits its manufacturer field. OPPO and other Android brands are included in smartphone family and technical-template detection.
+- Title is normalized to `Reno13 F 5G 256 Go` with `OPPO` kept in the separate brand field.
+- Six specification slots are populated from OPPO France official specs: 6.67-inch FHD+ AMOLED 120 Hz; Snapdragon 6 Gen 1; 8 GB LPDDR4X/256 GB UFS 3.1; 50+8+2 MP rear and 32 MP front cameras; 5800 mAh/45 W SUPERVOOC; 5G/Wi-Fi 5/Bluetooth 5.1/NFC/dual SIM/USB-C/ColorOS 15.
+- E.Leclerc's product listing confirms the pack contents and energy class B. Repairability index/class and spare-parts duration are intentionally omitted because they were not verified for this exact bundle EAN.
+- Curated response preserves an existing product image from the shared D1 catalogue if the curated record has no image.
+- Product URL extraction now searches nested Piloterr payloads and will not crawl the E.Leclerc homepage when an actual product page URL is missing.
