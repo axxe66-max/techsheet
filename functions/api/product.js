@@ -1,8 +1,41 @@
 const VERIFIED_PRODUCTS = {
 
+  "4894461985282": {
+    ean: "4894461985282",
+    schemaVersion: 31,
+    found: true,
+    name: "501",
+    brand: "TCL",
+    category: "Smartphone",
+    family: "multimedia",
+    warranty: "2 ans",
+    sparePartsDuration: "",
+    image: "",
+    energyClass: "",
+    energyConsumption: "",
+    energyLabelUrl: "",
+    repairabilityIndex: null,
+    durabilityIndex: null,
+    repairabilityClass: "",
+    specs: [
+      { label: "Écran", value: "6,0 pouces IPS TFT ; qHD+ 540 × 1092 pixels ; 60 Hz" },
+      { label: "Processeur", value: "MediaTek Helio G36 (MTK 6765V_XBA) ; 8 cœurs ; jusqu'à 2,2 GHz" },
+      { label: "Mémoire / stockage", value: "2 Go RAM ; 32 Go de stockage ; microSD jusqu'à 1 To" },
+      { label: "Appareils photo", value: "Arrière : 5 MP ; avant : 2 MP" },
+      { label: "Batterie", value: "3 000 mAh" },
+      { label: "Connectivité", value: "4G ; double SIM nano-SIM ; Wi-Fi 5 ; Bluetooth 5.1 ; USB-C ; prise casque 3,5 mm ; Android 14 Go" }
+    ],
+    sources: [
+      { label: "E.Leclerc - fiche produit", url: "https://www.e.leclerc/fp/tcl-50-501-15-2-cm-6-double-sim-android-14-go-edition-4g-usb-type-c-2-go-32-go-3000-mah-noir-4894461985282" },
+      { label: "TCL France - fiche officielle TCL 501", url: "https://www.tcl.com/fr/fr/mobile/tcl-501" },
+      { label: "TCL - notice officielle T433D", url: "https://support-downloads.tcl.com/file/TCTDocument/User%20manual/01BTMKY5Y7RTNL2CQPXBBL4MVNIHXWIHDX/Bee%20one_T433D_UM_EN_V0.5_20240328%20update.pdf" },
+      { label: "Bureau Vallée - fiche technique", url: "https://www.bureau-vallee.fr/tcl-501-smartphone-4g-2-32-go-noir-405240411.html" }
+    ],
+    notice: "Référence E.Leclerc correspondant au TCL 501 2 Go RAM / 32 Go. Caractéristiques recoupées avec TCL France et la notice T433D ; le processeur Helio G36 est confirmé par la fiche technique Bureau Vallée. Classe énergétique et indice de réparabilité laissés vides faute de preuve concordante pour ce code EAN précis."
+  },
   "3662515086695": {
     ean: "3662515086695",
-    schemaVersion: 30,
+    schemaVersion: 31,
     found: true,
     name: "Reno13 F 5G 256 Go",
     brand: "OPPO",
@@ -33,7 +66,7 @@ const VERIFIED_PRODUCTS = {
   },
   "5901292531300": {
     ean: "5901292531300",
-    schemaVersion: 30,
+    schemaVersion: 31,
     found: true,
     name: "TV TCL 4K QD-Mini LED 65QLED810L",
     brand: "TCL",
@@ -65,7 +98,7 @@ const VERIFIED_PRODUCTS = {
   },
   "4711474426161": {
     ean: "4711474426161",
-    schemaVersion: 30,
+    schemaVersion: 31,
     found: true,
     name: "Acer Swift Lite 16",
     brand: "Acer",
@@ -96,7 +129,7 @@ const VERIFIED_PRODUCTS = {
   },
   "0199274055424": {
     ean: "0199274055424",
-    schemaVersion: 30,
+    schemaVersion: 31,
     found: true,
     name: "IdeaPad Slim 3 15AMN8 15,6 pouces",
     brand: "Lenovo",
@@ -130,7 +163,7 @@ const VERIFIED_PRODUCTS = {
 
   "8806097855040": {
     ean: "8806097855040",
-    schemaVersion: 30,
+    schemaVersion: 31,
     found: true,
     name: "Galaxy Tab A11+ 128 Go Wi-Fi Gris Anthracite",
     brand: "Samsung",
@@ -162,7 +195,7 @@ const VERIFIED_PRODUCTS = {
 
   "0195951378718": {
     ean: "0195951378718",
-    schemaVersion: 30,
+    schemaVersion: 31,
     found: true,
     name: "AirPods 5",
     brand: "Apple",
@@ -194,7 +227,7 @@ const VERIFIED_PRODUCTS = {
   },
   "6932554405632": {
     ean: "6932554405632",
-    schemaVersion: 30,
+    schemaVersion: 31,
     found: true,
     name: "Xiaomi Redmi Note 14 5G 8 Go / 256 Go Midnight Black",
     brand: "Xiaomi",
@@ -226,7 +259,7 @@ const VERIFIED_PRODUCTS = {
   },
   "6939093020425": {
     ean: "6939093020425",
-    schemaVersion: 30,
+    schemaVersion: 31,
     found: true,
     name: "Redmi Note 17 5G 256 Go Noir",
     brand: "Xiaomi",
@@ -258,7 +291,7 @@ const VERIFIED_PRODUCTS = {
   },
   "8806097642671": {
     ean: "8806097642671",
-    schemaVersion: 30,
+    schemaVersion: 31,
     found: true,
     name: "Samsung Galaxy A17 5G noir 128 Go",
     brand: "Samsung",
@@ -292,7 +325,7 @@ const VERIFIED_PRODUCTS = {
 
   "8718863051726": {
     ean: "8718863051726",
-    schemaVersion: 30,
+    schemaVersion: 31,
     found: true,
     name: "TV PHILIPS Ambilight 139 cm 4K 55PUS8001 HDR10+ Dolby Atmos et DTS:X",
     brand: "Philips",
@@ -325,7 +358,7 @@ const VERIFIED_PRODUCTS = {
 
   "6942351429359": {
     ean: "6942351429359",
-    schemaVersion: 30,
+    schemaVersion: 31,
     found: true,
     name: "Hisense SMART TV Full HD 40A4S 40 pouces",
     brand: "Hisense",
@@ -358,7 +391,7 @@ const VERIFIED_PRODUCTS = {
   },
   "8806094908114": {
     ean: "8806094908114",
-    schemaVersion: 30,
+    schemaVersion: 31,
     found: true,
     name: "Samsung TQ65Q80CAT 65 pouces QLED 4K UHD",
     brand: "Samsung",
@@ -388,7 +421,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Classe énergétique G, consommation SDR/HDR et indice de réparabilité repris de la fiche E.Leclerc et de l'étiquette énergie Samsung. Indice de durabilité non indiqué pour cette référence."
   },
   "8806097322672": {
-    ean: "8806097322672", schemaVersion: 30, found: true,
+    ean: "8806097322672", schemaVersion: 31, found: true,
     name: "Samsung The Frame TV 65 pouces QLED 4K (2025)",
     brand: "Samsung", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -406,7 +439,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Caractéristiques reprises en priorité de la fiche E.Leclerc et complétées avec la documentation fabricant."
   },
   "8806099121037": {
-    ean: "8806099121037", schemaVersion: 30, found: true,
+    ean: "8806099121037", schemaVersion: 31, found: true,
     name: "Samsung Neo QLED 65 pouces 4K QN72H (2026)",
     brand: "Samsung", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -424,7 +457,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Caractéristiques recoupées avec la documentation fabricant. Vérifiez la référence exacte avant impression."
   },
   "6942351431710": {
-    ean: "6942351431710", schemaVersion: 30, found: true,
+    ean: "6942351431710", schemaVersion: 31, found: true,
     name: "Hisense 65E7S - TV QLED 4K UHD 65 pouces",
     brand: "Hisense", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -482,7 +515,7 @@ function familyFrom(text) {
     .trim();
 
   // Consumer electronics and IT: keep tokens explicit to avoid incidental matches.
-  if (/\b(tv|tele|televiseur|television|smartphone|telephone|iphone|oppo|motorola|honor|huawei|realme|vivo|galaxy|redmi|xiaomi|tablette|tablettes|tablet|ipad|ordinateur|pc|informatique|laptop|notebook|chromebook|xiaomi pad|redmi pad|oneplus pad|honor pad|matepad|lenovo tab|surface pro|surface go|audio|airpods?|casque|ecouteurs?|enceinte|barre de son|console|moniteur|ecran|imprimante|appareil photo|camera|drone|video projecteur|projecteur|gaming|multimedia|clavier|souris|webcam|disque dur|cle usb|carte memoire|hub usb|station d accueil|peripherique)\b/.test(value)) {
+  if (/\b(tv|tele|televiseur|television|smartphone|telephone|iphone|tcl 501|50 501|oppo|motorola|honor|huawei|realme|vivo|galaxy|redmi|xiaomi|tablette|tablettes|tablet|ipad|ordinateur|pc|informatique|laptop|notebook|chromebook|xiaomi pad|redmi pad|oneplus pad|honor pad|matepad|lenovo tab|surface pro|surface go|audio|airpods?|casque|ecouteurs?|enceinte|barre de son|console|moniteur|ecran|imprimante|appareil photo|camera|drone|video projecteur|projecteur|gaming|multimedia|clavier|souris|webcam|disque dur|cle usb|carte memoire|hub usb|station d accueil|peripherique)\b/.test(value)) {
     return "multimedia";
   }
 
@@ -536,6 +569,10 @@ function cleanProductTitle(title, brand = "", category = "") {
   if (!original) return "";
 
   const kind = normalizeTechLabel(category + " " + original);
+  if (/\btcl\s+501\b|\b50\s+501\b/i.test(original)) {
+    return "501";
+  }
+
   if (/\bairpods?\b/i.test(kind)) {
     const model = original.match(/\bAirPods?\s+(Pro\s*\d+|Max(?:\s*\d+)?|\d+)\b/i);
     if (model) return "AirPods " + model[1].replace(/\s+/g, " ").trim();
@@ -668,7 +705,7 @@ function mapTechnicalSpecs(candidates, productTitle = "", category = "") {
   const isDesktop = /pc de bureau|pc fixe|ordinateur de bureau|ordinateur fixe|tour pc|mini pc|desktop|all in one|tout en un/.test(kind);
   const isLaptop = !isDesktop && /ordinateur portable|pc portable|laptop|macbook|notebook|chromebook/.test(kind);
   const isTablet = /tablette|tablettes|tablet|ipad|galaxy\s*tab|\b(?:xiaomi|redmi|oneplus|honor)\s*pad\b|\b(?:huawei\s*)?matepad\b|lenovo\s*tab\s*[a-z]?\d|amazon\s*fire\s*(?:hd\s*)?(?:tablet|tab)|surface\s*(?:pro|go)\b/.test(kind);
-  const isPhone = !isTablet && /smartphone|telephone mobile|telephone portable|\biphone\b|\boppo\b|\bmotorola\b|\bhonor\b|\bhuawei\b|\brealme\b|\bvivo\b|\bgalaxy\b|\bredmi\b|\bxiaomi\b|\bpixel\b|\boneplus\b/.test(kind);
+  const isPhone = !isTablet && /smartphone|telephone mobile|telephone portable|\biphone\b|\btcl\s+501\b|\b50\s+501\b|\boppo\b|\bmotorola\b|\bhonor\b|\bhuawei\b|\brealme\b|\bvivo\b|\bgalaxy\b|\bredmi\b|\bxiaomi\b|\bpixel\b|\boneplus\b/.test(kind);
   const isMonitor = !isTV && /moniteur|monitor|ecran pc|ecran ordinateur|ecran informatique/.test(kind);
   const isAudio = /airpods?|casque|ecouteur|enceinte|barre de son|soundbar|haut parleur|speaker|micro casque|earbuds|headphones/.test(kind);
 
@@ -696,7 +733,7 @@ function mapTechnicalSpecs(candidates, productTitle = "", category = "") {
       const technology = pick(/^technologie d ecran$/, /^type d ecran$/);
       const resolution = pick(/^resolution d ecran(?: en pixels)?$/, /^resolution ecran$/, /^screen resolution$/);
       const refresh = pick(/^taux de rafraichissement$/, /^frequence de rafraichissement$/, /^refresh rate$/);
-      const displayParts = [technology, size, resolution, refresh ? withUnit(refresh, "Hz") : ""].filter(Boolean);
+      const displayParts = [technology, size || titleSizeInches(), resolution, refresh ? withUnit(refresh, "Hz") : ""].filter(Boolean);
       screen = displayParts.join(" ; ");
     }
 
@@ -1262,17 +1299,19 @@ function makeLeclercProduct(raw, ean) {
   );
   if (!title) return null;
 
-  const category = firstText(
+  const brand = firstText(
+    item.brand, item.brand_name, item.brandName, item.manufacturer,
+    raw.brand, raw.brand_name, raw.data_layer && raw.data_layer.brand,
+    inferBrandFromTitle(title)
+  );
+  const normalizedBrandTitle = normalizeTechLabel(brand + " " + title);
+  const isTcl501Phone = /\btcl\s+501\b/.test(normalizedBrandTitle) || /\b50\s+501\b/.test(normalizeTechLabel(title));
+  const category = isTcl501Phone ? "Smartphone" : firstText(
     item.category, item.product_type, item.productType,
     item.category_name, item.categoryName,
     raw.category, raw.product_type, raw.data_layer && raw.data_layer.category,
     (/\b(oppo|motorola|honor|huawei|realme|vivo)\b/i.test(title) && /\b(reno|find|a\d|moto|edge|magic|mate|nova|number|x\d)\b/i.test(title))
       ? "Smartphone" : ""
-  );
-  const brand = firstText(
-    item.brand, item.brand_name, item.brandName, item.manufacturer,
-    raw.brand, raw.brand_name, raw.data_layer && raw.data_layer.brand,
-    inferBrandFromTitle(title)
   );
   const image = imageCandidate(
     item.image || item.image_url || item.imageUrl || item.main_image ||
@@ -1335,7 +1374,7 @@ function makeLeclercProduct(raw, ean) {
 
   return {
     ean,
-    schemaVersion: 30,
+    schemaVersion: 31,
     found: true,
     name: cleanTitle || title,
     brand,
@@ -1822,7 +1861,7 @@ function mapDatakick(item, ean) {
     if (typeof feature === "string") add("Détail", feature);
   });
   return {
-    ean, schemaVersion: 30, found: true, name,
+    ean, schemaVersion: 31, found: true, name,
     brand: firstText(item.brand_name, item.brand, item.manufacturer),
     category: "", family: "autre", warranty: "", sparePartsDuration: "",
     image: imageCandidate(item.images || item.image || item.thumbnail),
@@ -1883,7 +1922,7 @@ async function storeProduct(db, product, source) {
 function withCatalogStatus(product, catalogStatus) {
   return {
     ...product,
-    apiRelease: "2026-12-20-oppo-smartphone-brand-and-specs-v30",
+    apiRelease: "2026-12-20-tcl-501-smartphone-classification-v31",
     catalog: catalogStatus
   };
 }
@@ -1921,7 +1960,7 @@ export async function onRequestGet({ request, env }) {
       staleCacheCleared = true;
     }
     return json({
-      apiRelease: "2026-12-20-oppo-smartphone-brand-and-specs-v30",
+      apiRelease: "2026-12-20-tcl-501-smartphone-classification-v31",
       mapperAvailable: typeof makeLeclercProduct === "function",
       requestedEan: ean,
       curatedRecord: Boolean(VERIFIED_PRODUCTS[ean]),
@@ -1942,7 +1981,7 @@ export async function onRequestGet({ request, env }) {
     const normalizedVerified = {
       ...verified,
       image: verified.image || (previousCatalogProduct && previousCatalogProduct.image) || "",
-      schemaVersion: 30,
+      schemaVersion: 31,
       specs: canonicalizeProductSpecs(verified.specs, verified.name, verified.category)
     };
     const catalogStatus = await storeProduct(db, normalizedVerified, "catalogue-vérifié");
@@ -1953,7 +1992,7 @@ export async function onRequestGet({ request, env }) {
   if (db) {
     try {
       const cachedProduct = await readCachedProduct(db, ean);
-      if (cachedProduct && cachedProduct.schemaVersion >= 30 &&
+      if (cachedProduct && cachedProduct.schemaVersion >= 31 &&
           meaningfulSpecCount(cachedProduct.specs) >= 3) {
         return json(cachedProduct, 200, 86400);
       }
@@ -1973,7 +2012,7 @@ export async function onRequestGet({ request, env }) {
       if (transientCachedFailure) {
         await db.prepare("DELETE FROM lookup_cache WHERE ean = ?").bind(ean).run();
       } else if (cachedLookup && (cachedLookup.status !== 200 ||
-          (cachedLookup.data && cachedLookup.data.schemaVersion >= 30 &&
+          (cachedLookup.data && cachedLookup.data.schemaVersion >= 31 &&
            meaningfulSpecCount(cachedLookup.data.specs) >= 3))) {
         return json(cachedLookup.data, cachedLookup.status, 300);
       }
@@ -2025,5 +2064,5 @@ export async function onRequestGet({ request, env }) {
     try { await storeLookup(db, ean, failure, 404, 900); }
     catch (error) { console.error("D1 lookup cache write failed:", error); }
   }
-  return json({ ...failure, apiRelease: "2026-12-20-oppo-smartphone-brand-and-specs-v30" }, transientFailure ? 503 : 404, 0);
+  return json({ ...failure, apiRelease: "2026-12-20-tcl-501-smartphone-classification-v31" }, transientFailure ? 503 : 404, 0);
 }
