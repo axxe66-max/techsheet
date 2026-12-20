@@ -1,8 +1,39 @@
 const VERIFIED_PRODUCTS = {
 
+  "3662515086695": {
+    ean: "3662515086695",
+    schemaVersion: 30,
+    found: true,
+    name: "Reno13 F 5G 256 Go",
+    brand: "OPPO",
+    category: "Smartphone",
+    family: "multimedia",
+    warranty: "2 ans",
+    sparePartsDuration: "",
+    image: "",
+    energyClass: "B",
+    energyConsumption: "",
+    energyLabelUrl: "",
+    repairabilityIndex: null,
+    durabilityIndex: null,
+    repairabilityClass: "",
+    specs: [
+      { label: "Écran", value: "6,67 pouces AMOLED ; FHD+ 2400 × 1080 pixels ; jusqu'à 120 Hz" },
+      { label: "Processeur", value: "Qualcomm Snapdragon 6 Gen 1 ; 8 cœurs ; GPU Adreno 710" },
+      { label: "Mémoire / stockage", value: "8 Go LPDDR4X ; 256 Go UFS 3.1 ; extension par carte mémoire prise en charge" },
+      { label: "Appareils photo", value: "Arrière : 50 MP avec OIS + ultra grand-angle 8 MP + macro 2 MP ; avant : 32 MP ; vidéo jusqu'à 4K à 30 ips" },
+      { label: "Batterie", value: "5800 mAh ; charge rapide SUPERVOOC 45 W ; pack E.Leclerc avec chargeur 45 W et coque" },
+      { label: "Connectivité", value: "5G ; Wi-Fi 5 double bande ; Bluetooth 5.1 ; NFC ; double SIM ; USB-C ; ColorOS 15" }
+    ],
+    sources: [
+      { label: "E.Leclerc - offre Pack OPPO Reno13 F 5G", url: "https://www.e.leclerc/cat/smartphone-oppo?page=1" },
+      { label: "OPPO France - caractéristiques officielles", url: "https://www.oppo.com/fr/smartphones/series-reno/reno13-f-5g/specs/" }
+    ],
+    notice: "Le modèle est identifié comme OPPO Reno13 F 5G 8/256 Graphite. Les caractéristiques du téléphone proviennent de la fiche officielle OPPO France. La fiche E.Leclerc référence le pack avec chargeur SUPERVOOC 45 W et coque, et affiche la classe énergétique B. L'indice de réparabilité et la disponibilité des pièces détachées ne sont pas renseignés ici faute de confirmation pour ce code EAN précis."
+  },
   "5901292531300": {
     ean: "5901292531300",
-    schemaVersion: 29,
+    schemaVersion: 30,
     found: true,
     name: "TV TCL 4K QD-Mini LED 65QLED810L",
     brand: "TCL",
@@ -34,7 +65,7 @@ const VERIFIED_PRODUCTS = {
   },
   "4711474426161": {
     ean: "4711474426161",
-    schemaVersion: 29,
+    schemaVersion: 30,
     found: true,
     name: "Acer Swift Lite 16",
     brand: "Acer",
@@ -65,7 +96,7 @@ const VERIFIED_PRODUCTS = {
   },
   "0199274055424": {
     ean: "0199274055424",
-    schemaVersion: 29,
+    schemaVersion: 30,
     found: true,
     name: "IdeaPad Slim 3 15AMN8 15,6 pouces",
     brand: "Lenovo",
@@ -99,7 +130,7 @@ const VERIFIED_PRODUCTS = {
 
   "8806097855040": {
     ean: "8806097855040",
-    schemaVersion: 29,
+    schemaVersion: 30,
     found: true,
     name: "Galaxy Tab A11+ 128 Go Wi-Fi Gris Anthracite",
     brand: "Samsung",
@@ -131,7 +162,7 @@ const VERIFIED_PRODUCTS = {
 
   "0195951378718": {
     ean: "0195951378718",
-    schemaVersion: 29,
+    schemaVersion: 30,
     found: true,
     name: "AirPods 5",
     brand: "Apple",
@@ -163,7 +194,7 @@ const VERIFIED_PRODUCTS = {
   },
   "6932554405632": {
     ean: "6932554405632",
-    schemaVersion: 29,
+    schemaVersion: 30,
     found: true,
     name: "Xiaomi Redmi Note 14 5G 8 Go / 256 Go Midnight Black",
     brand: "Xiaomi",
@@ -195,7 +226,7 @@ const VERIFIED_PRODUCTS = {
   },
   "6939093020425": {
     ean: "6939093020425",
-    schemaVersion: 29,
+    schemaVersion: 30,
     found: true,
     name: "Redmi Note 17 5G 256 Go Noir",
     brand: "Xiaomi",
@@ -227,7 +258,7 @@ const VERIFIED_PRODUCTS = {
   },
   "8806097642671": {
     ean: "8806097642671",
-    schemaVersion: 29,
+    schemaVersion: 30,
     found: true,
     name: "Samsung Galaxy A17 5G noir 128 Go",
     brand: "Samsung",
@@ -261,7 +292,7 @@ const VERIFIED_PRODUCTS = {
 
   "8718863051726": {
     ean: "8718863051726",
-    schemaVersion: 29,
+    schemaVersion: 30,
     found: true,
     name: "TV PHILIPS Ambilight 139 cm 4K 55PUS8001 HDR10+ Dolby Atmos et DTS:X",
     brand: "Philips",
@@ -294,7 +325,7 @@ const VERIFIED_PRODUCTS = {
 
   "6942351429359": {
     ean: "6942351429359",
-    schemaVersion: 29,
+    schemaVersion: 30,
     found: true,
     name: "Hisense SMART TV Full HD 40A4S 40 pouces",
     brand: "Hisense",
@@ -327,7 +358,7 @@ const VERIFIED_PRODUCTS = {
   },
   "8806094908114": {
     ean: "8806094908114",
-    schemaVersion: 29,
+    schemaVersion: 30,
     found: true,
     name: "Samsung TQ65Q80CAT 65 pouces QLED 4K UHD",
     brand: "Samsung",
@@ -357,7 +388,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Classe énergétique G, consommation SDR/HDR et indice de réparabilité repris de la fiche E.Leclerc et de l'étiquette énergie Samsung. Indice de durabilité non indiqué pour cette référence."
   },
   "8806097322672": {
-    ean: "8806097322672", schemaVersion: 29, found: true,
+    ean: "8806097322672", schemaVersion: 30, found: true,
     name: "Samsung The Frame TV 65 pouces QLED 4K (2025)",
     brand: "Samsung", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -375,7 +406,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Caractéristiques reprises en priorité de la fiche E.Leclerc et complétées avec la documentation fabricant."
   },
   "8806099121037": {
-    ean: "8806099121037", schemaVersion: 29, found: true,
+    ean: "8806099121037", schemaVersion: 30, found: true,
     name: "Samsung Neo QLED 65 pouces 4K QN72H (2026)",
     brand: "Samsung", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -393,7 +424,7 @@ const VERIFIED_PRODUCTS = {
     notice: "Caractéristiques recoupées avec la documentation fabricant. Vérifiez la référence exacte avant impression."
   },
   "6942351431710": {
-    ean: "6942351431710", schemaVersion: 29, found: true,
+    ean: "6942351431710", schemaVersion: 30, found: true,
     name: "Hisense 65E7S - TV QLED 4K UHD 65 pouces",
     brand: "Hisense", category: "Téléviseur", family: "multimedia",
     warranty: "2 ans", image: "",
@@ -451,7 +482,7 @@ function familyFrom(text) {
     .trim();
 
   // Consumer electronics and IT: keep tokens explicit to avoid incidental matches.
-  if (/\b(tv|tele|televiseur|television|smartphone|telephone|iphone|galaxy|redmi|xiaomi|tablette|tablettes|tablet|ipad|ordinateur|pc|informatique|laptop|notebook|chromebook|xiaomi pad|redmi pad|oneplus pad|honor pad|matepad|lenovo tab|surface pro|surface go|audio|airpods?|casque|ecouteurs?|enceinte|barre de son|console|moniteur|ecran|imprimante|appareil photo|camera|drone|video projecteur|projecteur|gaming|multimedia|clavier|souris|webcam|disque dur|cle usb|carte memoire|hub usb|station d accueil|peripherique)\b/.test(value)) {
+  if (/\b(tv|tele|televiseur|television|smartphone|telephone|iphone|oppo|motorola|honor|huawei|realme|vivo|galaxy|redmi|xiaomi|tablette|tablettes|tablet|ipad|ordinateur|pc|informatique|laptop|notebook|chromebook|xiaomi pad|redmi pad|oneplus pad|honor pad|matepad|lenovo tab|surface pro|surface go|audio|airpods?|casque|ecouteurs?|enceinte|barre de son|console|moniteur|ecran|imprimante|appareil photo|camera|drone|video projecteur|projecteur|gaming|multimedia|clavier|souris|webcam|disque dur|cle usb|carte memoire|hub usb|station d accueil|peripherique)\b/.test(value)) {
     return "multimedia";
   }
 
@@ -469,6 +500,35 @@ function familyFrom(text) {
   }
 
   return "autre";
+}
+
+function inferBrandFromTitle(title) {
+  const value = normalizeTechLabel(title);
+  const known = [
+    ["OPPO", /\boppo\b/],
+    ["Samsung", /\bsamsung\b/],
+    ["Apple", /\bapple\b|\biphone\b|\bairpods?\b|\bmacbook\b/],
+    ["Xiaomi", /\bxiaomi\b|\bredmi\b|\bpoco\b/],
+    ["Motorola", /\bmotorola\b|\bmoto\s+[a-z0-9]/],
+    ["Honor", /\bhonor\b/],
+    ["Huawei", /\bhuawei\b|\bmatepad\b/],
+    ["OnePlus", /\boneplus\b/],
+    ["Google", /\bgoogle\b|\bpixel\b/],
+    ["TCL", /\btcl\b/],
+    ["Hisense", /\bhisense\b/],
+    ["Philips", /\bphilips\b/],
+    ["Acer", /\bacer\b/],
+    ["Lenovo", /\blenovo\b|\bideapad\b|\bthinkpad\b/],
+    ["Asus", /\basus\b|\bvivobook\b|\bzenbook\b/],
+    ["HP", /\bhp\b|\bpavilion\b|\bprobook\b|\belitebook\b/],
+    ["Dell", /\bdell\b|\binspiron\b|\blatitude\b/],
+    ["Sony", /\bsony\b|\bbravia\b/],
+    ["LG", /\blg\b|\bwebos\b/],
+    ["Bosch", /\bbosch\b/],
+    ["Dyson", /\bdyson\b/]
+  ];
+  const match = known.find(([, pattern]) => pattern.test(value));
+  return match ? match[0] : "";
 }
 
 function cleanProductTitle(title, brand = "", category = "") {
@@ -519,6 +579,16 @@ function cleanProductTitle(title, brand = "", category = "") {
     const model = short.match(/\b(?:Galaxy\s+Tab\s+[A-Z]\d+\+?|Redmi\s+Pad(?:\s+Pro)?|Xiaomi\s+Pad\s+\d+|OnePlus\s+Pad(?:\s+\d+)?|Honor\s+Pad\s+\d+|MatePad\s+[A-Z0-9]+|iPad(?:\s+(?:Pro|Air|mini))?|Pad\s+\d+)\b/i);
     if (model) short = model[0].replace(/\s+/g, " ").trim();
     return short.length > 58 ? short.slice(0, 55).trim() + "..." : short;
+  }
+
+  if (/\boppo\b/i.test(kind)) {
+    const reno = original.match(/\bReno\s*(\d{1,2})\s*(F|FS|Pro)?\s*(5G)?\b/i);
+    if (reno) {
+      const storage = original.match(/\b(?:8|12|16)\s*\/\s*(128|256|512|1024)\b/i) ||
+        original.match(/\b(128|256|512|1024)\s*Go\b/i);
+      const model = "Reno" + reno[1] + (reno[2] ? " " + reno[2].toUpperCase() : "") + (reno[3] ? " 5G" : "");
+      return model + (storage ? " " + (storage[1] || storage[0]).replace(/\s*Go$/i, "") + " Go" : "");
+    }
   }
 
   if (/smartphone|telephone mobile|iphone|galaxy|redmi|xiaomi/.test(kind)) {
@@ -598,7 +668,7 @@ function mapTechnicalSpecs(candidates, productTitle = "", category = "") {
   const isDesktop = /pc de bureau|pc fixe|ordinateur de bureau|ordinateur fixe|tour pc|mini pc|desktop|all in one|tout en un/.test(kind);
   const isLaptop = !isDesktop && /ordinateur portable|pc portable|laptop|macbook|notebook|chromebook/.test(kind);
   const isTablet = /tablette|tablettes|tablet|ipad|galaxy\s*tab|\b(?:xiaomi|redmi|oneplus|honor)\s*pad\b|\b(?:huawei\s*)?matepad\b|lenovo\s*tab\s*[a-z]?\d|amazon\s*fire\s*(?:hd\s*)?(?:tablet|tab)|surface\s*(?:pro|go)\b/.test(kind);
-  const isPhone = !isTablet && /smartphone|telephone mobile|telephone portable|\biphone\b|\bgalaxy\b|\bredmi\b|\bxiaomi\b|\bpixel\b|\boneplus\b/.test(kind);
+  const isPhone = !isTablet && /smartphone|telephone mobile|telephone portable|\biphone\b|\boppo\b|\bmotorola\b|\bhonor\b|\bhuawei\b|\brealme\b|\bvivo\b|\bgalaxy\b|\bredmi\b|\bxiaomi\b|\bpixel\b|\boneplus\b/.test(kind);
   const isMonitor = !isTV && /moniteur|monitor|ecran pc|ecran ordinateur|ecran informatique/.test(kind);
   const isAudio = /airpods?|casque|ecouteur|enceinte|barre de son|soundbar|haut parleur|speaker|micro casque|earbuds|headphones/.test(kind);
 
@@ -1137,6 +1207,39 @@ function mergeCanonicalProductSpecs(primarySpecs, secondarySpecs, title, categor
   });
 }
 
+function findLeclercProductUrl(value, depth = 0) {
+  if (depth > 5 || value == null) return "";
+  if (typeof value === "string") {
+    const match = value.match(/https:\/\/(?:www\.)?e\.leclerc\/[^"'\\\s<>]+/i);
+    if (!match) return "";
+    const url = match[0].replace(/[),.;]+$/, "");
+    return /\/(?:fp|p|produit|product)\//i.test(url) ? url : "";
+  }
+  if (Array.isArray(value)) {
+    for (const item of value) {
+      const found = findLeclercProductUrl(item, depth + 1);
+      if (found) return found;
+    }
+    return "";
+  }
+  if (typeof value === "object") {
+    const priority = ["product_url", "productUrl", "canonical_url", "canonicalUrl", "url", "href", "link", "slug", "product", "offer", "elected_offer", "data", "result"];
+    for (const key of priority) {
+      if (value[key] !== undefined) {
+        const found = findLeclercProductUrl(value[key], depth + 1);
+        if (found) return found;
+      }
+    }
+    for (const [key, nested] of Object.entries(value)) {
+      if (!priority.includes(key)) {
+        const found = findLeclercProductUrl(nested, depth + 1);
+        if (found) return found;
+      }
+    }
+  }
+  return "";
+}
+
 function makeLeclercProduct(raw, ean) {
   if (!raw || typeof raw !== "object") return null;
 
@@ -1162,11 +1265,14 @@ function makeLeclercProduct(raw, ean) {
   const category = firstText(
     item.category, item.product_type, item.productType,
     item.category_name, item.categoryName,
-    raw.category, raw.product_type, raw.data_layer && raw.data_layer.category
+    raw.category, raw.product_type, raw.data_layer && raw.data_layer.category,
+    (/\b(oppo|motorola|honor|huawei|realme|vivo)\b/i.test(title) && /\b(reno|find|a\d|moto|edge|magic|mate|nova|number|x\d)\b/i.test(title))
+      ? "Smartphone" : ""
   );
   const brand = firstText(
     item.brand, item.brand_name, item.brandName, item.manufacturer,
-    raw.brand, raw.brand_name, raw.data_layer && raw.data_layer.brand
+    raw.brand, raw.brand_name, raw.data_layer && raw.data_layer.brand,
+    inferBrandFromTitle(title)
   );
   const image = imageCandidate(
     item.image || item.image_url || item.imageUrl || item.main_image ||
@@ -1180,7 +1286,8 @@ function makeLeclercProduct(raw, ean) {
   const slug = firstText(electedOffer.slug, item.slug, item.product_slug, item.productSlug);
   let productUrl = firstText(
     item.product_url, item.productUrl, item.canonical_url, item.canonicalUrl,
-    item.url, raw.product_url, raw.productUrl, raw.canonical_url, raw.url
+    item.url, raw.product_url, raw.productUrl, raw.canonical_url, raw.url,
+    findLeclercProductUrl(raw)
   );
   if (!productUrl && slug) {
     try { productUrl = new URL(slug, "https://www.e.leclerc/").toString(); } catch {}
@@ -1188,8 +1295,9 @@ function makeLeclercProduct(raw, ean) {
   if (productUrl && productUrl.startsWith("/")) {
     productUrl = new URL(productUrl, "https://www.e.leclerc/").toString();
   }
-  if (!productUrl || !/^https:\/\/(?:www\.)?e\.leclerc\//i.test(productUrl)) {
-    productUrl = "https://www.e.leclerc/";
+  if (!productUrl || !/^https:\/\/(?:www\.)?e\.leclerc\//i.test(productUrl) ||
+      !/\/(?:fp|p|produit|product)\//i.test(productUrl)) {
+    productUrl = "";
   }
 
   const cleanTitle = cleanProductTitle(title, brand, category);
@@ -1227,7 +1335,7 @@ function makeLeclercProduct(raw, ean) {
 
   return {
     ean,
-    schemaVersion: 29,
+    schemaVersion: 30,
     found: true,
     name: cleanTitle || title,
     brand,
@@ -1714,7 +1822,7 @@ function mapDatakick(item, ean) {
     if (typeof feature === "string") add("Détail", feature);
   });
   return {
-    ean, schemaVersion: 29, found: true, name,
+    ean, schemaVersion: 30, found: true, name,
     brand: firstText(item.brand_name, item.brand, item.manufacturer),
     category: "", family: "autre", warranty: "", sparePartsDuration: "",
     image: imageCandidate(item.images || item.image || item.thumbnail),
@@ -1775,7 +1883,7 @@ async function storeProduct(db, product, source) {
 function withCatalogStatus(product, catalogStatus) {
   return {
     ...product,
-    apiRelease: "2026-12-19-universal-leclerc-extraction-fix-v29",
+    apiRelease: "2026-12-20-oppo-smartphone-brand-and-specs-v30",
     catalog: catalogStatus
   };
 }
@@ -1813,7 +1921,7 @@ export async function onRequestGet({ request, env }) {
       staleCacheCleared = true;
     }
     return json({
-      apiRelease: "2026-12-19-universal-leclerc-extraction-fix-v29",
+      apiRelease: "2026-12-20-oppo-smartphone-brand-and-specs-v30",
       mapperAvailable: typeof makeLeclercProduct === "function",
       requestedEan: ean,
       curatedRecord: Boolean(VERIFIED_PRODUCTS[ean]),
@@ -1830,9 +1938,11 @@ export async function onRequestGet({ request, env }) {
   // can repair an earlier product response that contained only a title.
   const verified = VERIFIED_PRODUCTS[ean];
   if (verified) {
+    const previousCatalogProduct = db ? await readCachedProduct(db, ean).catch(() => null) : null;
     const normalizedVerified = {
       ...verified,
-      schemaVersion: 29,
+      image: verified.image || (previousCatalogProduct && previousCatalogProduct.image) || "",
+      schemaVersion: 30,
       specs: canonicalizeProductSpecs(verified.specs, verified.name, verified.category)
     };
     const catalogStatus = await storeProduct(db, normalizedVerified, "catalogue-vérifié");
@@ -1843,7 +1953,7 @@ export async function onRequestGet({ request, env }) {
   if (db) {
     try {
       const cachedProduct = await readCachedProduct(db, ean);
-      if (cachedProduct && cachedProduct.schemaVersion >= 29 &&
+      if (cachedProduct && cachedProduct.schemaVersion >= 30 &&
           meaningfulSpecCount(cachedProduct.specs) >= 3) {
         return json(cachedProduct, 200, 86400);
       }
@@ -1863,7 +1973,7 @@ export async function onRequestGet({ request, env }) {
       if (transientCachedFailure) {
         await db.prepare("DELETE FROM lookup_cache WHERE ean = ?").bind(ean).run();
       } else if (cachedLookup && (cachedLookup.status !== 200 ||
-          (cachedLookup.data && cachedLookup.data.schemaVersion >= 29 &&
+          (cachedLookup.data && cachedLookup.data.schemaVersion >= 30 &&
            meaningfulSpecCount(cachedLookup.data.specs) >= 3))) {
         return json(cachedLookup.data, cachedLookup.status, 300);
       }
@@ -1915,5 +2025,5 @@ export async function onRequestGet({ request, env }) {
     try { await storeLookup(db, ean, failure, 404, 900); }
     catch (error) { console.error("D1 lookup cache write failed:", error); }
   }
-  return json({ ...failure, apiRelease: "2026-12-19-universal-leclerc-extraction-fix-v29" }, transientFailure ? 503 : 404, 0);
+  return json({ ...failure, apiRelease: "2026-12-20-oppo-smartphone-brand-and-specs-v30" }, transientFailure ? 503 : 404, 0);
 }
