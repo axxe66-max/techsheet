@@ -242,3 +242,9 @@ Implementation note: the current fixed templates are enforced by the API mapping
 - E.Leclerc's product listing confirms the pack contents and energy class B. Repairability index/class and spare-parts duration are intentionally omitted because they were not verified for this exact bundle EAN.
 - Curated response preserves an existing product image from the shared D1 catalogue if the curated record has no image.
 - Product URL extraction now searches nested Piloterr payloads and will not crawl the E.Leclerc homepage when an actual product page URL is missing.
+## TCL 501 — EAN 4894461985282 (schema v31)
+- This EAN is classified as `Smartphone` / `multimedia` even when Piloterr labels the product as `Autre` and the title begins `50 501` without repeating the TCL brand.
+- The long title is normalized to `501`; the brand remains a separate `TCL` field/logo.
+- Six stable smartphone criteria are populated from the exact E.Leclerc listing and TCL's official product page/manual: 6-inch IPS TFT qHD+ 540×1092 60 Hz; MediaTek Helio G36/MTK 6765V_XBA octa-core up to 2.2 GHz; 2 GB RAM/32 GB storage/microSD to 1 TB; rear 5 MP/front 2 MP; 3000 mAh; 4G dual nano-SIM, Wi-Fi 5, Bluetooth 5.1, USB-C, 3.5 mm jack and Android 14 Go.
+- E.Leclerc lists the exact EAN and a two-year legal warranty. Energy class and repairability index/class remain blank because no matching exact-EAN authoritative value was confirmed (secondary sources disagree on the repairability score).
+- If the previous shared D1 catalogue contains the valid product image, the curated response keeps it when this new curated record is saved.
